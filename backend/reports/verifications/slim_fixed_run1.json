@@ -1,0 +1,274 @@
+{
+  "row": {
+    "name": "slim_fixed_run1",
+    "verdict": "FAIL",
+    "measured_s": 79.73,
+    "margin_s": 40.27,
+    "accuracy_percent": 86.67,
+    "correct": 52,
+    "total": 60,
+    "throughput_qpm": 45.15,
+    "missing": 1,
+    "errors": 0,
+    "wrong_count": 8,
+    "wrong_questions": [
+      {
+        "question_id": "q13",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "D"
+        ]
+      },
+      {
+        "question_id": "q23",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "q28",
+        "type": "multiple_choice",
+        "gold": [
+          "A",
+          "C"
+        ],
+        "got": [
+          "A"
+        ]
+      },
+      {
+        "question_id": "q31",
+        "type": "multiple_choice",
+        "gold": [
+          "A",
+          "C"
+        ],
+        "got": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "q38",
+        "type": "true_false",
+        "gold": [
+          "A"
+        ],
+        "got": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "q46",
+        "type": "fill_blank",
+        "gold": [
+          "1024"
+        ],
+        "got": [
+          "10000000000"
+        ]
+      },
+      {
+        "question_id": "q56",
+        "type": "short_answer",
+        "gold": [],
+        "got": []
+      },
+      {
+        "question_id": "q58",
+        "type": "short_answer",
+        "gold": [],
+        "got": [
+          "继续加热时，水分子的平均动能不变，但水分子的无规则运动加剧，导致水沸腾后温度不再升高。"
+        ]
+      }
+    ],
+    "config": {
+      "speed_preset": "slim",
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "compact_prompt": true,
+      "compact_answer_format": true,
+      "use_json_format": true,
+      "use_native_api": true,
+      "num_ctx": 2048,
+      "max_tokens": 0,
+      "concurrency": 1,
+      "chunk_size": 5
+    },
+    "wall_s_including_warmup": 84.4
+  },
+  "verify": {
+    "verdict": "FAIL",
+    "checks": {
+      "speed": {
+        "ok": true,
+        "measured_s": 79.73,
+        "limit_s": 120.0,
+        "margin_s": 40.27,
+        "needed_speedup": 1.0
+      },
+      "accuracy": {
+        "ok": false,
+        "measured_percent": 86.67,
+        "limit_percent": 90.0,
+        "correct": 52,
+        "total": 60
+      }
+    },
+    "target": {
+      "definition": "一小时限时题量的卷子，必须在目标用时内高质量完成",
+      "volume_questions": 60,
+      "target_seconds": 120.0,
+      "required_throughput_questions_per_min": 30.0,
+      "required_seconds_per_question": 2.0,
+      "accuracy_target_percent": 90.0,
+      "rule": "实测整卷墙钟用时 <= target_seconds 且 正确率 >= accuracy_target_percent",
+      "baseline_qpm": 12.7,
+      "needed_speedup_vs_baseline": 2.36,
+      "note": "题量定义可配置。若实际卷子题量不同，请用 volume 参数重算门槛。"
+    },
+    "measurement": {
+      "volume": 60,
+      "source": "volume60",
+      "elapsed_ms": 79730.1,
+      "elapsed_s": 79.73,
+      "throughput_questions_per_min": 45.15,
+      "seconds_per_question": 1.329,
+      "warmup_ms_excluded": 4657.3,
+      "chunks": 12,
+      "missing_answers": 1,
+      "errors": [],
+      "config": {
+        "speed_preset": "slim",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      }
+    },
+    "accuracy": {
+      "accuracy": 86.67,
+      "correct": 52,
+      "total": 60,
+      "by_type": {
+        "single_choice": {
+          "total": 24,
+          "correct": 22,
+          "accuracy": 91.7
+        },
+        "multiple_choice": {
+          "total": 10,
+          "correct": 8,
+          "accuracy": 80.0
+        },
+        "true_false": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "fill_blank": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "short_answer": {
+          "total": 6,
+          "correct": 4,
+          "accuracy": 66.7
+        }
+      }
+    },
+    "wrong_questions": [
+      {
+        "question_id": "q13",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "D"
+        ]
+      },
+      {
+        "question_id": "q23",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "q28",
+        "type": "multiple_choice",
+        "gold": [
+          "A",
+          "C"
+        ],
+        "got": [
+          "A"
+        ]
+      },
+      {
+        "question_id": "q31",
+        "type": "multiple_choice",
+        "gold": [
+          "A",
+          "C"
+        ],
+        "got": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "q38",
+        "type": "true_false",
+        "gold": [
+          "A"
+        ],
+        "got": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "q46",
+        "type": "fill_blank",
+        "gold": [
+          "1024"
+        ],
+        "got": [
+          "10000000000"
+        ]
+      },
+      {
+        "question_id": "q56",
+        "type": "short_answer",
+        "gold": [],
+        "got": []
+      },
+      {
+        "question_id": "q58",
+        "type": "short_answer",
+        "gold": [],
+        "got": [
+          "继续加热时，水分子的平均动能不变，但水分子的无规则运动加剧，导致水沸腾后温度不再升高。"
+        ]
+      }
+    ],
+    "note": "整卷实测，无外推；题集为本项目自主编写，测试类答案仅来自模型推理。"
+  }
+}

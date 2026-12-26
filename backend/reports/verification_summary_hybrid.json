@@ -1,0 +1,276 @@
+{
+  "measured_at": "2026-11-28 16:13:29",
+  "target": {
+    "volume": 60,
+    "seconds": 120.0,
+    "accuracy_percent": 90.0
+  },
+  "runs": [
+    {
+      "name": "hybrid_run1",
+      "verdict": "PASS",
+      "measured_s": 97.03,
+      "margin_s": 22.97,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "throughput_qpm": 37.1,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 5,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q28",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "A"
+          ]
+        },
+        {
+          "question_id": "q31",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "C"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 102.1
+    },
+    {
+      "name": "hybrid_run2",
+      "verdict": "PASS",
+      "measured_s": 94.07,
+      "margin_s": 25.93,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "throughput_qpm": 38.27,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 5,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q28",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "A"
+          ]
+        },
+        {
+          "question_id": "q31",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "C"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 97.3
+    },
+    {
+      "name": "hybrid_run3",
+      "verdict": "PASS",
+      "measured_s": 89.07,
+      "margin_s": 30.93,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "throughput_qpm": 40.42,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 5,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q28",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "A"
+          ]
+        },
+        {
+          "question_id": "q31",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "C"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 92.3
+    }
+  ],
+  "stability": {
+    "hybrid": {
+      "runs": 3,
+      "pass_count": 3,
+      "pass_rate_percent": 100.0,
+      "time": {
+        "mean_s": 93.39,
+        "min_s": 89.07,
+        "worst_s": 97.03,
+        "max_margin_s": 22.97
+      },
+      "accuracy": {
+        "mean_percent": 91.67,
+        "min_percent": 91.67,
+        "max_percent": 91.67
+      },
+      "all_pass": true
+    }
+  },
+  "note": "严格串行；每次 verify 内部独立 warmup 隔离冷启动；临时配置不落盘。"
+}

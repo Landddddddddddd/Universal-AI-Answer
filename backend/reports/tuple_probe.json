@@ -1,0 +1,30 @@
+{
+  "measured_at": "2026-11-28 15:32:07",
+  "question_count": 10,
+  "variants": [
+    {
+      "variant": "A_current_compact",
+      "wall_ms": 14748.8,
+      "output_tokens": 171,
+      "decode_tok_s": 11.74,
+      "prompt_eval_ms": 86.8,
+      "missing": 0,
+      "accuracy": 90.0,
+      "raw_output": "{\"answers\": [{\"question_id\": \"t01\", \"answer\": [\"B\"]}, {\"question_id\": \"t02\", \"answer\": [\"B\"]}, {\"question_id\": \"t03\", \"answer\": [\"C\"]}, {\"question_id\": \"t04\", \"answer\": [\"B\"]}, {\"question_id\": \"t05\", \"answer\": [\"D\"]}, {\"question_id\": \"t06\", \"answer\": [\"C\"]}, {\"question_id\": \"t07\", \"answer\": [\"B\"]}, {\"question_id\": \"t08\", \"answer\": [\"B\"]}, {\"question_id\": \"t09\", \"answer\": [\"A\", \"C\"]}, {\"question_id"
+    },
+    {
+      "variant": "B_tuple",
+      "wall_ms": 5711.1,
+      "output_tokens": 70,
+      "decode_tok_s": 12.6,
+      "prompt_eval_ms": 77.4,
+      "missing": 0,
+      "accuracy": 80.0,
+      "raw_output": "{\"a\":[[\"t01\",\"B\"],[\"t02\",\"B\"],[\"t03\",\"C\"],[\"t04\",\"B\"],[\"t05\",\"D\"],[\"t06\",\"C\"],[\"t07\",\"B\"],[\"t08\",\"C\"],[\"t09\",\"A\",\"C\"],[\"t10\",\"A\",\"C\"]]}"
+    }
+  ],
+  "token_reduction_percent": 59.1,
+  "wall_reduction_percent": 61.3,
+  "accuracy_delta": -10.0,
+  "verdict_feasible": false
+}

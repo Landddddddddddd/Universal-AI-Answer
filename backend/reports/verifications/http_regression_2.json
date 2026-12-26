@@ -1,0 +1,136 @@
+{
+  "wall_s": 105.0,
+  "verify": {
+    "verdict": "PASS",
+    "checks": {
+      "speed": {
+        "ok": true,
+        "measured_s": 93.53,
+        "limit_s": 120.0,
+        "margin_s": 26.47,
+        "needed_speedup": 1.0
+      },
+      "accuracy": {
+        "ok": true,
+        "measured_percent": 93.33,
+        "limit_percent": 90.0,
+        "correct": 56,
+        "total": 60
+      }
+    },
+    "target": {
+      "definition": "一小时限时题量的卷子，必须在目标用时内高质量完成",
+      "volume_questions": 60,
+      "target_seconds": 120.0,
+      "required_throughput_questions_per_min": 30.0,
+      "required_seconds_per_question": 2.0,
+      "accuracy_target_percent": 90.0,
+      "rule": "实测整卷墙钟用时 <= target_seconds 且 正确率 >= accuracy_target_percent",
+      "baseline_qpm": 12.7,
+      "needed_speedup_vs_baseline": 2.36,
+      "note": "题量定义可配置。若实际卷子题量不同，请用 volume 参数重算门槛。"
+    },
+    "measurement": {
+      "volume": 60,
+      "source": "volume60",
+      "elapsed_ms": 93534.7,
+      "elapsed_s": 93.53,
+      "throughput_questions_per_min": 38.49,
+      "seconds_per_question": 1.559,
+      "warmup_ms_excluded": 11447.7,
+      "chunks": 13,
+      "missing_answers": 0,
+      "errors": [],
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      }
+    },
+    "accuracy": {
+      "accuracy": 93.33,
+      "correct": 56,
+      "total": 60,
+      "by_type": {
+        "single_choice": {
+          "total": 24,
+          "correct": 22,
+          "accuracy": 91.7
+        },
+        "multiple_choice": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "true_false": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "fill_blank": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 100.0
+        }
+      }
+    },
+    "wrong_questions": [
+      {
+        "question_id": "q13",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "D"
+        ]
+      },
+      {
+        "question_id": "q23",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "q31",
+        "type": "multiple_choice",
+        "gold": [
+          "A",
+          "C"
+        ],
+        "got": [
+          "C"
+        ]
+      },
+      {
+        "question_id": "q38",
+        "type": "true_false",
+        "gold": [
+          "A"
+        ],
+        "got": [
+          "B"
+        ]
+      }
+    ],
+    "note": "整卷实测，无外推；题集为本项目自主编写，测试类答案仅来自模型推理。"
+  }
+}

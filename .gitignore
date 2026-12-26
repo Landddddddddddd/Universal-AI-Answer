@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 本机配置（含可能的 API Key / 个人画像，不入库；首次启动自动生成）
+*.local.json
+
+# 屏幕阅览抓帧
+backend/data/captures/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

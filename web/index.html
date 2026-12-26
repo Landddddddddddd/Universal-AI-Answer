@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Universal AI Answer · 本地网页版</title>
+<style>
+  :root {
+    --bg: #f6f8fa; --card: #fff; --border: #d8dee4; --text: #1f2328;
+    --muted: #656d76; --accent: #0969da; --ok: #1a7f37; --danger: #cf222e;
+    --warn: #bf8700;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; background: var(--bg); color: var(--text);
+    font: 14px/1.6 "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  h1 { font-size: 20px; margin: 0; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #ddf4ff; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 12px; margin-bottom: 18px; }
+
+  .banner { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 8px;
+            padding: 10px 12px; font-size: 12px; margin-bottom: 16px; line-height: 1.6; }
+  .banner b { color: #7d4e00; }
+
+  .grid { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 14px; margin: 0 0 3px; }
+  .card .desc { color: var(--muted); font-size: 11px; margin-bottom: 12px; }
+
+  label.f { display: block; font-size: 12px; margin-bottom: 10px; }
+  label.f b { display: block; margin-bottom: 4px; font-weight: 600; }
+  select, input[type="text"], input[type="password"], textarea {
+    width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px 9px;
+    font-size: 13px; background: #fff; color: var(--text);
+    font-family: inherit;
+  }
+  textarea { resize: vertical; line-height: 1.5; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chk { display: flex; align-items: center; gap: 7px; font-size: 12px; margin-bottom: 8px; }
+  .chk input { width: 15px; height: 15px; }
+
+  button {
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+    border-radius: 6px; padding: 9px 14px; cursor: pointer; font-size: 13px;
+    min-height: 38px; touch-action: manipulation;
+  }
+  button.ghost { background: #fff; color: var(--accent); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+  .status { font-size: 12px; color: var(--muted); margin-top: 10px; white-space: pre-wrap; line-height: 1.6; }
+  .notice { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 8px; padding: 9px 11px; font-size: 11px; margin-top: 10px; line-height: 1.6; }
+  .notice b { color: #7d4e00; }
+  .status.ok { color: var(--ok); } .status.err { color: var(--danger); }
+
+  .tabs { display: flex; gap: 5px; margin-bottom: 12px; }
+  .tab { flex: 1; text-align: center; padding: 8px; font-size: 12px; border-radius: 6px;
+         background: #eaeef2; color: var(--muted); cursor: pointer; }
+  .tab.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+  .q { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--accent);
+       border-radius: 8px; padding: 10px 12px; margin-bottom: 9px; }
+  .q.low { border-left-color: var(--warn); }
+  .q .h { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+  .qid { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .type { font-size: 10px; padding: 1px 7px; border-radius: 9px; color: #fff; background: var(--accent); }
+  .conf { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .stem { font-size: 13px; line-height: 1.55; margin-bottom: 5px; }
+  .stem.empty { color: var(--warn); font-style: italic; }
+  .opts { font-size: 12px; color: var(--muted); line-height: 1.65; }
+  .ans { font-size: 14px; font-weight: 600; color: var(--ok); margin-top: 6px; }
+  .ans.miss { color: var(--danger); }
+  .why { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  pre.raw { display: none; white-space: pre-wrap; font-size: 11px; max-height: 300px;
+            overflow: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .pill { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #eaeef2; color: var(--muted); }
+
+  /* 手机端：单栏、加大触控尺寸 */
+  @media (max-width: 560px) {
+    body { padding: 12px; }
+    h1 { font-size: 17px; }
+    .card { padding: 12px; }
+    .row2 { grid-template-columns: 1fr; }
+    button { flex: 1 1 100%; min-height: 44px; font-size: 14px; }
+    .tab { padding: 10px 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Universal AI Answer <span class="badge">本地网页版 v0.3</span></h1>
+    <span class="pill" id="connPill">未连接后端</span>
+  </header>
+  <div class="sub">电脑端本地网页形态；同一份页面响应式适配 Pad 与手机浏览器。数据默认只在本机流转。</div>
+
+  <div class="banner">
+    <b>权限与数据流向告知</b><br>
+    · 本页面仅与本机 <code>http://127.0.0.1:8000</code> 通信；本地模型（Ollama）模式下数据不出本机。<br>
+    · 选择「自带 API Key」时，题目与画像会发往你填写的外部端点；Key 只存本机后端，不写入本页代码。<br>
+    · 自动交卷默认关闭，开启需本次确认，仅用于你有权操作的练习、模拟卷与问卷；不处理验证码、不规避监考或平台规则。<br>
+    · 不使用任何联网题库或搜索；测试类答案仅来自模型自身推理。
+  </div>
+
+  <div class="grid">
+    <!-- 左侧：设置区（所有选项供用户选择） -->
+    <div>
+      <div class="card">
+        <h2>运行选项 <span class="pill">全部可选</span></h2>
+        <div class="desc">每一组「既可以 A 又可以 B」都做成了可切换选项。</div>
+
+        <label class="f"><b>识别范围（网页版：题源）</b>
+          <select id="scope">
+            <option value="tab">单个页面 / 粘贴当前题目</option>
+            <option value="site">当前应用 / 整卷文本</option>
+            <option value="all">所有题目（一次批量）</option>
+          </select>
+        </label>
+
+        <label class="f"><b>答案交付方式</b>
+          <select id="delivery">
+            <option value="auto">自动操作填写（写入下方表单）</option>
+            <option value="manual">只提供答案，我自己填</option>
+          </select>
+        </label>
+
+        <label class="f"><b>取题通道</b>
+          <select id="captureMode">
+            <option value="dom">页面结构 / 文本导入（无需拖文件）</option>
+            <option value="screen">屏幕阅览（主动授权捕获一帧）</option>
+          </select>
+        </label>
+
+        <label class="f"><b>模型来源</b>
+          <select id="provider">
+            <option value="ollama">本地免费模型（Ollama，我来跑）</option>
+            <option value="byok">自带 API Key（外部端点）</option>
+          </select>
+        </label>
+
+        <div id="byokFields" style="display:none">
+          <label class="f"><b>端点 Base URL</b><input type="text" id="byokBase" placeholder="https://.../v1"></label>
+          <label class="f"><b>API Key</b><input type="password" id="byokKey" placeholder="只提交到本机后端"></label>
+          <label class="f"><b>模型名</b><input type="text" id="byokModel" placeholder="例如 gpt-4o"></label>
+        </div>
+
+        <div class="row2">
+          <label class="f"><b>并发档位</b>
+            <select id="concurrency">
+              <option value="4">4（本地小模型更稳）</option>
+              <option value="8" selected>8</option>
+              <option value="16">16（需较强硬件）</option>
+            </select>
+          </label>
+          <label class="f"><b>答题类型</b>
+            <select id="examMode">
+              <option value="true">测试类（禁搜题）</option>
+              <option value="false">问卷类</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="f"><b>问卷作答策略</b>
+          <select id="surveyStrategy">
+            <option value="free">自由发挥</option>
+            <option value="profile">按我的喜好/观点</option>
+          </select>
+        </label>
+
+        <label class="f"><b>画像来源</b>
+          <select id="profileSource">
+            <option value="manual">我自己设置</option>
+            <option value="interactive">主动了解我</option>
+          </select>
+        </label>
+        <div id="profileFields" class="card" style="padding:10px; margin-bottom:10px">
+          <div class="desc">画像只影响表达风格，不预设政治立场、不存真实身份信息。</div>
+          <div id="profileInputs"></div>
+          <button class="ghost" id="btnDiscovery" style="display:none">加载引导问题</button>
+          <div id="discoveryGrid"></div>
+          <button class="ghost" id="btnLearn" style="display:none;margin-top:8px">生成画像</button>
+        </div>
+
+        <label class="chk"><input type="checkbox" id="autoSubmit"> 允许自动交卷（需二次确认）</label>
+        <label class="chk"><input type="checkbox" id="screenReview"> 允许屏幕阅览授权</label>
+
+        <div class="btns">
+          <button class="ghost" id="btnConn">检测后端</button>
+          <button class="ghost" id="btnModels">刷新模型</button>
+        </div>
+        <div class="status" id="configStatus"></div>
+      </div>
+    </div>
+
+    <!-- 右侧：题源 / 流程 / 结果 -->
+    <div>
+      <div class="card">
+        <h2>题源输入</h2>
+        <div class="desc">粘贴题目文本，或把整卷 JSON 贴进来；也可载入自带模拟卷。无需拖文件。</div>
+        <textarea id="source" rows="5" placeholder="示例：
+1. 水的化学式是？ A. CO2  B. H2O  C. O2
+或粘贴 JSON 数组 [{"question_id":"q1","type":"single_choice",...}]"></textarea>
+        <div class="btns">
+          <button class="ghost" id="btnLoadBench">载入自带模拟卷</button>
+          <button class="ghost" id="btnParseText">解析题目</button>
+          <button class="ghost" id="btnScreen">屏幕阅览取题</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>执行</h2>
+        <div class="btns">
+          <button id="btnAnswer">AI 答题</button>
+          <button id="btnDeliver" class="ghost">交付答案</button>
+          <button id="btnEval" class="ghost">正确率评测</button>
+        </div>
+        <div class="btns">
+          <button id="btnPerm" class="ghost">权限告知清单</button>
+          <button id="btnRaw" class="ghost">显示原始 JSON</button>
+        </div>
+        <div class="status" id="status">等待操作。</div>
+      </div>
+
+      <div class="card">
+        <h2>速度达标验收 <span class="pill">可复现实测</span></h2>
+        <div class="desc">目标：一小时卷量在 2 分钟内完成且正确率 ≥90%。五档方案均可切换；判定只认真实 60 题整卷实测 + 重复验收 PASS 率，不做外推，快但不准一律 FAIL。</div>
+        <label class="f"><b>速度档位</b>
+          <select id="speedPreset">
+            <option value="quality">质量优先（基线对照）</option>
+            <option value="balanced">均衡（正确率稳定 93.33% · 偏慢）</option>
+            <option value="turbo">大分块（整卷 FAIL · 反例）</option>
+            <option value="slim">紧凑极速（66–80s · 正确率不达标）</option>
+            <option value="hybrid" selected>按题型分流（推荐默认 · 累计 4/5 PASS，未稳定达标）</option>
+          </select>
+        </label>
+        <div class="btns">
+          <button class="ghost" id="btnSpeedTarget">换算门槛</button>
+          <button class="ghost" id="btnSpeedVerify">整卷验收（60 题）</button>
+          <button class="ghost" id="btnSpeedReport">实测报告</button>
+        </div>
+        <div class="status" id="speedStatus">未运行。</div>
+        <div id="speedOut" style="font-size:11px;line-height:1.7;margin-top:6px"></div>
+        <div class="notice"><b>运行告知：</b>整卷验收会在本机 CPU 上连续推理 60 道自编题目，约 1~2 分钟，期间本机可能变慢。题目只保存在本机，不联网搜题、不上传（除非已切换自带 API Key）。切换速度档位不需要新的浏览器权限。</div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <div class="tab active" data-t="questions">题目</div>
+          <div class="tab" data-t="answers">答案</div>
+        </div>
+        <div id="panel"><div class="opts">暂无题目。</div></div>
+        <pre class="raw" id="raw"></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BACKEND = "http://127.0.0.1:8000";
+const TYPE_LABEL = { single_choice: "单选题", multiple_choice: "多选题", true_false: "判断题",
+                     fill_blank: "填空题", short_answer: "简答题" };
+const FIELD_LABELS = { verbosity: "详略偏好", tone: "口吻", rating_bias: "量表倾向",
+                       innovation: "对新事物态度", detail: "开放题风格", language: "作答语言" };
+const $ = id => document.getElementById(id);
+let QUESTIONS = [], ANSWERS = [], TAB = "questions", MODELS = null, PROFILE = { fields: {} };
+
+async function api(path, options = {}) {
+  const r = await fetch(BACKEND + path, {
+    ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+  });
+  if (!r.ok) throw new Error(`后端 ${path} 返回 ${r.status}`);
+  return r.json();
+}
+
+function status(text, cls = "") { $("status").textContent = text; $("status").className = "status " + cls; }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function settings() {
+  return {
+    scope: $("scope").value, delivery: $("delivery").value,
+    captureMode: $("captureMode").value, provider: $("provider").value,
+    concurrency: Number($("concurrency").value),
+    examMode: $("examMode").value === "true",
+    surveyStrategy: $("surveyStrategy").value,
+    profileSource: $("profileSource").value,
+    autoSubmit: $("autoSubmit").checked, screenReview: $("screenReview").checked,
+  };
+}
+
+function renderProfileInputs() {
+  $("profileInputs").innerHTML = Object.entries(FIELD_LABELS).map(([k, label]) =>
+    `<label class="f"><b>${label}</b><input type="text" data-key="${k}" value="${esc(PROFILE.fields?.[k] || "")}" placeholder="可留空"></label>`
+  ).join("");
+}
+function collectProfile() {
+  const f = {};
+  document.querySelectorAll("#profileInputs input[data-key]").forEach(i => {
+    if (i.value.trim()) f[i.dataset.key] = i.value.trim();
+  });
+  return f;
+}
+
+async function syncConfig() {
+  const s = settings();
+  const body = { provider: s.provider, concurrency: s.concurrency };
+  if (s.provider === "byok") {
+    body.byok_base_url = $("byokBase").value.trim();
+    body.byok_api_key = $("byokKey").value.trim();
+    body.byok_model = $("byokModel").value.trim();
+    if (!(body.byok_base_url && body.byok_api_key && body.byok_model))
+      throw new Error("自带 Key 模式需要填写端点、Key 与模型名");
+  }
+  return api("/config", { method: "POST", body: JSON.stringify(body) });
+}
+
+async function checkConn() {
+  try {
+    const h = await api("/health");
+    $("connPill").textContent = `已连接 · ${h.provider} / ${h.model}`;
+    $("connPill").style.background = "#dafbe1";
+    $("configStatus").textContent = `后端正常 · 无联网搜题 · 本地 Ollama ${h.local_ollama_reachable ? "可达" : "不可达"}`;
+    $("configStatus").className = "status ok";
+    return true;
+  } catch (e) {
+    $("connPill").textContent = "未连接后端";
+    $("configStatus").textContent = "连接失败：" + e.message + "（请先启动 backend）";
+    $("configStatus").className = "status err";
+    return false;
+  }
+}
+
+async function refreshModels() {
+  try {
+    MODELS = await api("/models");
+    $("configStatus").textContent =
+      `当前来源 ${MODELS.active}；本地可用模型：${(MODELS.ollama.models || []).join(", ") || "无"}`;
+    $("configStatus").className = "status ok";
+  } catch (e) { $("configStatus").textContent = "模型列表获取失败：" + e.message; }
+}
+
+// 简单文本解析：支持 "1. 题干 A. .. B. .." 和纯文本行；也支持整卷 JSON
+function parseSource(text) {
+  const t = text.trim();
+  if (!t) return [];
+  if (t.startsWith("[") || t.startsWith("{")) {
+    try {
+      const j = JSON.parse(t);
+      return Array.isArray(j) ? j : (j.questions || []);
+    } catch (e) { /* 继续按文本解析 */ }
+  }
+  const lines = t.split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const out = [];
+  for (const line of lines) {
+    const m = line.match(/^(?:\d+[.、)．]\s*)?(.*?)\s+([A-D])[.、)．]\s*(.+?)(?:\s+([A-D])[.、)．]\s*(.+))?$/);
+    if (m && m[3]) {
+      const options = [{ option_id: "A", label: (m[2] === "A" ? m[3] : m[3]).trim() }];
+      // 通用做法：按字母切分
+      const parts = line.split(/(?:^|\s+)([A-D])[.、)．]\s*/).filter(Boolean);
+      const stem = parts[0].replace(/^\d+[.、)．]\s*/, "").trim();
+      const opts = [];
+      for (let i = 1; i < parts.length; i += 2) {
+        opts.push({ option_id: parts[i], label: (parts[i + 1] || "").trim() });
+      }
+      out.push({
+        question_id: "q" + (out.length + 1),
+        type: opts.length ? "single_choice" : "short_answer",
+        stem: stem || line,
+        options: opts,
+        target: { name: "", input_type: opts.length ? "radio" : "text", count: opts.length },
+      });
+    } else {
+      out.push({
+        question_id: "q" + (out.length + 1),
+        type: line.includes("____") || line.includes("＿＿") ? "fill_blank" : "short_answer",
+        stem: line.replace(/^\d+[.、)．]\s*/, ""),
+        options: [], target: { name: "", input_type: "text", count: 1 },
+      });
+    }
+  }
+  return out;
+}
+
+function render() {
+  if (TAB === "questions") {
+    $("panel").innerHTML = QUESTIONS.length ? QUESTIONS.map(q => {
+      const opts = (q.options || []).map(o => `${esc(o.option_id)}. ${esc(o.label)}`).join(" ｜ ");
+      return `<div class="q"><div class="h"><span class="qid">${esc(q.question_id)}</span>
+        <span class="type">${TYPE_LABEL[q.type] || esc(q.type)}</span></div>
+        <div class="stem ${q.stem ? "" : "empty"}">${esc(q.stem) || "（未识别到题干）"}</div>
+        ${opts ? `<div class="opts">${opts}</div>` : ""}</div>`;
+    }).join("") : '<div class="opts">暂无题目。</div>';
+  } else {
+    const qmap = {}; QUESTIONS.forEach(q => qmap[q.question_id] = q);
+    $("panel").innerHTML = ANSWERS.length ? ANSWERS.map(a => {
+      const q = qmap[a.question_id] || {};
+      const low = (a.confidence ?? 0) < 0.6;
+      return `<div class="q ${low ? "low" : ""}"><div class="h"><span class="qid">${esc(a.question_id)}</span>
+        <span class="type">${TYPE_LABEL[q.type] || ""}</span>
+        <span class="conf">置信度 ${(a.confidence ?? 0).toFixed(2)}</span></div>
+        <div class="stem">${esc(q.stem)}</div>
+        <div class="ans ${a.answer?.length ? "" : "miss"}">${a.answer?.length ? "答案：" + esc((a.answer || []).join("、")) : "未生成答案"}</div>
+        ${a.explanation ? `<div class="why">${esc(a.explanation)}</div>` : ""}
+        ${low ? '<div class="why">⚠ 置信度较低，建议人工复核</div>' : ""}</div>`;
+    }).join("") : '<div class="opts">暂无答案。</div>';
+  }
+}
+
+const SAMPLE_QUESTIONS = [
+  { question_id: "q1", type: "single_choice", stem: "下列哪个词与 meticulous 意思最接近？",
+    options: [{ option_id: "A", label: "careless" }, { option_id: "B", label: "thorough" },
+              { option_id: "C", label: "rapid" }, { option_id: "D", label: "vague" }],
+    target: { name: "", input_type: "radio", count: 4 } },
+  { question_id: "q2", type: "true_false", stem: "判断：光在真空中的速度约为 3×10^8 米/秒。",
+    options: [{ option_id: "A", label: "正确" }, { option_id: "B", label: "错误" }],
+    target: { name: "", input_type: "radio", count: 2 } },
+  { question_id: "q3", type: "fill_blank", stem: "2 的 10 次方等于____。",
+    options: [], target: { name: "", input_type: "text", count: 1 } },
+  { question_id: "q4", type: "short_answer", stem: "用一句话说明什么是光合作用。",
+    options: [], target: { name: "", input_type: "textarea", count: 1 } },
+];
+
+async function doAnswer() {
+  if (!QUESTIONS.length) return status("请先解析题目。", "err");
+  const s = settings();
+  try {
+    await syncConfig();
+    status(`正在答题（${QUESTIONS.length} 题，${s.provider === "ollama" ? "本地模型" : "外部端点"}）…`);
+    const body = {
+      questions: QUESTIONS.map(q => ({ question_id: q.question_id, type: q.type,
+                                      stem: q.stem, options: q.options || [] })),
+      mode: s.examMode ? "exam" : "survey",
+      strategy: s.surveyStrategy,
+      use_profile: s.surveyStrategy === "profile",
+    };
+    if (s.surveyStrategy === "profile") {
+      await api("/profile", { method: "POST", body: JSON.stringify({ source: s.profileSource, fields: collectProfile() }) });
+    }
+    const d = await api("/answer", { method: "POST", body: JSON.stringify(body) });
+    ANSWERS = d.answers || [];
+    const low = ANSWERS.filter(a => (a.confidence ?? 0) < 0.6).length;
+    status(`完成 ${d.question_count} 题 · 耗时 ${(d.elapsed_ms / 1000).toFixed(1)}s · 模型 ${d.model}` +
+      (low ? ` · ${low} 题置信度偏低` : "") + (d.errors?.length ? ` · ${d.errors.length} 个分块出错` : ""), "ok");
+    $("raw").textContent = JSON.stringify(d, null, 2);
+    TAB = "answers"; setTab("answers"); render();
+  } catch (e) { status("答题失败：" + e.message, "err"); }
+}
+
+async function doDeliver() {
+  if (!ANSWERS.length) return status("请先点「AI 答题」。", "err");
+  const s = settings();
+  if (s.delivery === "manual") {
+    TAB = "answers"; setTab("answers"); render();
+    return status(`已列出 ${ANSWERS.length} 条答案与解析，请自行填写（未写入任何控件）。`, "ok");
+  }
+  // 网页版「自动填写」演示：把答案写入下方可编辑表单（本地网页无第三方页面可注入）
+  if (s.autoSubmit) {
+    const ok = confirm("【交卷确认】\n\n将模拟执行一次提交动作。请确认这是你有权操作的练习/模拟卷/问卷，不用于正式考试或受监考测评。\n\n是否继续？");
+    if (!ok) return status("已取消自动交卷。");
+  }
+  const html = ANSWERS.map(a => {
+    const q = QUESTIONS.find(x => x.question_id === a.question_id) || {};
+    return `<div class="q"><div class="h"><span class="qid">${esc(a.question_id)}</span>
+      <span class="type">${TYPE_LABEL[q.type] || ""}</span></div>
+      <div class="stem">${esc(q.stem)}</div>
+      <input type="text" value="${esc((a.answer || []).join("、"))}" data-qid="${esc(a.question_id)}" style="margin-top:6px">
+      </div>`;
+  }).join("");
+  $("panel").innerHTML = html;
+  $("raw").textContent = JSON.stringify({ delivery: "auto", filled: ANSWERS.length,
+    note: "本地网页版将答案写入本页可编辑输入框；浏览器插件版会写回真实页面控件。",
+    autoSubmit: s.autoSubmit }, null, 2);
+  status(`已把 ${ANSWERS.length} 条答案写入下方可编辑框（自动填写路径）。${s.autoSubmit ? "已执行交卷确认。" : "自动交卷未开启。"}
+浏览器插件版可把答案直接写回真实网页控件；两条路径都已实现，可在左侧切换。`, "ok");
+}
+
+async function doEval() {
+  try {
+    await syncConfig();
+    status("正在跑 25 题正确率评测（约 1~2 分钟）…");
+    const d = await api("/evaluate", { method: "POST" });
+    status(`正确率 ${d.accuracy}%（${d.correct}/${d.total}）· 目标 ${d.target}% · ${d.target_met ? "已达标" : "未达标"}
+耗时 ${(d.elapsed_ms / 1000).toFixed(1)}s · 吞吐 ${d.throughput_questions_per_min} 题/分
+${d.target_met ? "" : "未达标时可切换到更强的自带 Key 模型。"}`, d.target_met ? "ok" : "err");
+    $("raw").textContent = JSON.stringify(d, null, 2);
+  } catch (e) { status("评测失败：" + e.message, "err"); }
+}
+
+// ---------- 速度达标验收 ----------
+function speedStatus(t, cls = "") {
+  $("speedStatus").textContent = t; $("speedStatus").className = "status " + cls;
+}
+
+async function applySpeedPreset() {
+  const name = $("speedPreset").value;
+  try {
+    await api("/speed/preset", { method: "POST", body: JSON.stringify({ name }) });
+    speedStatus(`已应用档位「${name}」，可点「整卷验收」实测。`, "ok");
+  } catch (e) { speedStatus("应用失败：" + e.message, "err"); }
+}
+
+async function speedTarget() {
+  try {
+    const t = await api("/speed/target");
+    speedStatus(`${t.volume_questions} 题 / ${t.target_seconds}s → 需 ${t.required_throughput_questions_per_min} 题/分，正确率 ≥${t.accuracy_target_percent}%；相对基线需提速 ${t.needed_speedup_vs_baseline} 倍。`);
+    $("speedOut").innerHTML = `<pre class="raw" style="display:block">${esc(JSON.stringify(t, null, 2))}</pre>`;
+  } catch (e) { speedStatus("换算失败：" + e.message, "err"); }
+}
+
+async function speedVerify() {
+  await applySpeedPreset();
+  const b = $("btnSpeedVerify"); b.disabled = true;
+  speedStatus("正在跑 60 题整卷验收（约 1~2 分钟，请勿关闭页面）…");
+  try {
+    const d = await api("/speed/verify", { method: "POST",
+      body: JSON.stringify({ source: "volume60", warmup: true }) });
+    speedStatus(`结论 ${d.verdict} · 用时 ${d.checks.speed.measured_s}s / ${d.checks.speed.limit_s}s · 正确率 ${d.checks.accuracy.measured_percent}%`,
+                d.verdict === "PASS" ? "ok" : "err");
+    $("speedOut").innerHTML = `<div style="border:1px solid var(--border);border-radius:8px;padding:10px">
+      <b>${d.verdict === "PASS" ? "达标" : "未达标"}</b>
+      <div>速度 ${d.checks.speed.measured_s}s（余量 ${d.checks.speed.margin_s}s，仍需提速 ${d.checks.speed.needed_speedup} 倍）</div>
+      <div>正确率 ${d.checks.accuracy.measured_percent}%（${d.checks.accuracy.correct}/${d.checks.accuracy.total}）</div>
+      <div>吞吐 ${d.measurement.throughput_questions_per_min} 题/分 · ${d.measurement.chunks} 块 · 缺答 ${d.measurement.missing_answers} · 错误 ${d.measurement.errors.length}</div>
+      <div style="margin-top:6px;color:var(--muted)">${esc(JSON.stringify(d.measurement.config))}</div>
+    </div>`;
+    $("raw").textContent = JSON.stringify(d, null, 2);
+  } catch (e) { speedStatus("验收失败：" + e.message, "err"); }
+  finally { b.disabled = false; }
+}
+
+async function speedReport() {
+  try {
+    const h = await api("/speed/history");
+    if (!h.available) return speedStatus("暂无报告：请在后端运行 python bench.py --grid --verify --score");
+    const g = h.data.grid || [];
+    const vs = h.verifications || [];
+    const vrows = vs.map(x => {
+      const c = x.verify.checks;
+      return `<tr><td>${esc(x.label)}</td><td>${x.verify.verdict}</td><td>${c.speed.measured_s}s / ${c.speed.limit_s}s</td><td>${c.accuracy.measured_percent}%</td></tr>`;
+    }).join("");
+    const st = h.stability || {};
+    const ov = h.hybrid_overall;
+    const ovRow = ov ? `<div style="margin:6px 0;padding:6px 8px;border:1px solid var(--border);border-radius:6px"><b>hybrid 累计（全部 ${ov.runs} 次 60 题整卷）</b>：PASS ${ov.pass_count}/${ov.runs}（${esc(String(ov.pass_rate_percent))}%），最慢 ${esc(String(ov.worst_s))}s，最低正确率 ${esc(String(ov.min_accuracy_percent))}% → <b>${ov.all_pass ? "稳定达标" : "未稳定达标"}</b></div>` : "";
+    const strows = Object.entries(st).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.runs ?? "-"}</td><td>${v.pass_rate_percent ?? "-"}%</td><td>${v.worst_s ?? "-"}s</td><td>${v.min_accuracy_percent ?? "-"}%</td><td>${v.all_pass ? "该组全 PASS（子集）" : "—"}</td></tr>`).join("");
+    $("speedOut").innerHTML = `<div style="border:1px solid var(--border);border-radius:8px;padding:10px">
+      ${ovRow}
+      <b>整卷验收（60 题 · CLI 串行 3 次，属子集）</b>
+      <table style="width:100%;font-size:11px;margin:6px 0"><tr><th align="left">档位</th><th align="left">结论</th><th align="left">用时</th><th align="left">正确率</th></tr>${vrows || '<tr><td colspan="4">暂无</td></tr>'}</table>
+      <b>各阶段稳定性统计（分组口径，勿单独引用）</b>
+      <table style="width:100%;font-size:11px;margin:6px 0"><tr><th align="left">阶段·档位</th><th align="left">次数</th><th align="left">PASS率</th><th align="left">最慢</th><th align="left">最低正确率</th><th align="left">结论</th></tr>${strows || '<tr><td colspan="6">暂无</td></tr>'}</table>
+      <b>历史实测矩阵（${esc(h.data.environment?.measured_at || "")}）</b>
+      <table style="width:100%;font-size:11px;margin-top:6px"><tr><th align="left">配置</th><th align="left">用时(s)</th><th align="left">题/分</th><th align="left">正确率</th></tr>
+      ${g.map(r => `<tr><td>${esc(r.label)}</td><td>${r.elapsed_s ?? "-"}</td><td>${r.qpm ?? "-"}</td><td>${r.accuracy ?? "-"}</td></tr>`).join("")}</table>
+      <div style="margin-top:6px;color:var(--muted)">推荐档位：<b>${esc(h.recommended_preset || "hybrid")}</b> · ${esc(h.recommended_note || "")}</div>
+      <div style="margin-top:6px;color:var(--muted)">完整报告：${esc(h.report_md || "docs/speed/REPORT.md")}</div></div>`;
+    const ho = h.hybrid_overall || {};
+    speedStatus(`已载入实测报告（hybrid 累计 ${ho.runs ?? "—"} 次：PASS 率 ${ho.pass_rate_percent ?? "—"}%，${ho.all_pass ? "全次达标" : "未稳定达标"}）`, "ok");
+  } catch (e) { speedStatus("读取失败：" + e.message, "err"); }
+}
+
+async function doScreen() {
+  const ok = confirm("【权限告知】屏幕阅览需要屏幕捕获权限（风险：高）\n\n· 每次都由你在浏览器原生选择器中主动选择共享对象并确认\n· 插件/网页不会静默截屏，无法控制系统级鼠标键盘\n· 画面仅保存在本机；当前本地模型为纯文本模型，未配置视觉模型时只保存预览\n\n是否继续？");
+  if (!ok) return;
+  if (!navigator.mediaDevices?.getDisplayMedia) return status("当前浏览器不支持屏幕捕获。", "err");
+  try {
+    const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+    const video = document.createElement("video");
+    video.srcObject = stream; await video.play();
+    await new Promise(r => video.onloadedmetadata = r);
+    const c = document.createElement("canvas");
+    c.width = video.videoWidth; c.height = video.videoHeight;
+    c.getContext("2d").drawImage(video, 0, 0);
+    stream.getTracks().forEach(t => t.stop());
+    const d = await api("/vision", { method: "POST", body: JSON.stringify({ image_base64: c.toDataURL("image/png") }) });
+    status(d.recognized ? "屏幕内容已识别" : `帧已保存在本机：${d.saved}\n${d.reason}\n${d.next_step}`, "ok");
+    $("raw").textContent = JSON.stringify(d, null, 2);
+  } catch (e) {
+    status(/NotAllowed|Abort/i.test(e.name || "") ? "已取消屏幕共享。" : "屏幕捕获失败：" + e.message, "err");
+  }
+}
+
+async function loadDiscovery() {
+  try {
+    const d = await api("/profile/questions");
+    $("discoveryGrid").innerHTML = (d.questions || []).map(q =>
+      `<label class="f"><b>${esc(q.question)}</b><select data-key="${esc(q.key)}">
+        <option value="">（跳过）</option>${q.options.map(o => `<option value="${esc(o)}">${esc(o)}</option>`).join("")}
+      </select></label>`).join("");
+  } catch (e) { status("引导问题加载失败：" + e.message, "err"); }
+}
+async function learnProfile() {
+  const answers = {};
+  document.querySelectorAll("#discoveryGrid select[data-key]").forEach(s => { if (s.value) answers[s.dataset.key] = s.value; });
+  try {
+    const p = await api("/profile/learn", { method: "POST", body: JSON.stringify({ answers }) });
+    PROFILE = p; renderProfileInputs();
+    status("画像已生成（本机保存）。", "ok");
+  } catch (e) { status("生成失败：" + e.message, "err"); }
+}
+
+function setTab(t) {
+  TAB = t;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x.dataset.t === t));
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  renderProfileInputs();
+  await checkConn();
+  await refreshModels();
+  try { const c = await api("/config"); $("speedPreset").value = c.speed_preset || "hybrid"; } catch (e) { /* 后端未连 */ }
+
+  $("speedPreset").addEventListener("change", applySpeedPreset);
+  $("btnSpeedTarget").addEventListener("click", speedTarget);
+  $("btnSpeedVerify").addEventListener("click", speedVerify);
+  $("btnSpeedReport").addEventListener("click", speedReport);
+
+  $("provider").addEventListener("change", e => {
+    $("byokFields").style.display = e.target.value === "byok" ? "block" : "none";
+  });
+  $("profileSource").addEventListener("change", e => {
+    const inter = e.target.value === "interactive";
+    $("btnDiscovery").style.display = inter ? "inline-block" : "none";
+    $("btnLearn").style.display = inter ? "inline-block" : "none";
+    if (inter) loadDiscovery();
+    else $("discoveryGrid").innerHTML = "";
+  });
+  $("captureMode").addEventListener("change", e => {
+    if (e.target.value === "screen") $("screenReview").checked = true;
+  });
+
+  $("btnConn").addEventListener("click", checkConn);
+  $("btnModels").addEventListener("click", refreshModels);
+  $("btnLoadBench").addEventListener("click", () => {
+    $("source").value = JSON.stringify(SAMPLE_QUESTIONS, null, 2);
+    QUESTIONS = SAMPLE_QUESTIONS; ANSWERS = [];
+    TAB = "questions"; setTab("questions"); render();
+    status(`已载入 ${QUESTIONS.length} 道示例题。完整 25 题请点「正确率评测」。`, "ok");
+  });
+  $("btnParseText").addEventListener("click", () => {
+    QUESTIONS = parseSource($("source").value); ANSWERS = [];
+    TAB = "questions"; setTab("questions"); render();
+    status(`解析到 ${QUESTIONS.length} 道题目。`, QUESTIONS.length ? "ok" : "err");
+    $("raw").textContent = JSON.stringify(QUESTIONS, null, 2);
+  });
+  $("btnAnswer").addEventListener("click", doAnswer);
+  $("btnDeliver").addEventListener("click", doDeliver);
+  $("btnEval").addEventListener("click", doEval);
+  $("btnScreen").addEventListener("click", doScreen);
+  $("btnDiscovery").addEventListener("click", loadDiscovery);
+  $("btnLearn").addEventListener("click", learnProfile);
+  $("btnPerm").addEventListener("click", () => {
+    alert("权限告知清单（完整版见 docs/PERMISSIONS.md）\n\n" +
+      "基础：activeTab / scripting / storage / 本机 127.0.0.1:8000\n" +
+      "可选：tabs（标签页信息）、<all_urls>（所有网站）、desktopCapture（屏幕捕获）\n" +
+      "网络：自带 API Key 时题目会发往外部端点\n\n" +
+      "不申请：摄像头、麦克风、地理位置、系统级键鼠控制、静默截屏。");
+  });
+  $("btnRaw").addEventListener("click", () => {
+    const r = $("raw"); const v = r.style.display === "block";
+    r.style.display = v ? "none" : "block";
+    $("btnRaw").textContent = v ? "显示原始 JSON" : "隐藏原始 JSON";
+  });
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => { setTab(t.dataset.t); render(); }));
+});
+</script>
+</body>
+</html>

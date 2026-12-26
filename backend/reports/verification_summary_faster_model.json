@@ -1,0 +1,87 @@
+{
+  "measured_at": "2026-12-20 12:32:00",
+  "experiment": "换更快模型复现 run7：qwen2.5:3b -> qwen2.5:1.5b",
+  "motivation": "run7（3b 冷态首跑）125.02s FAIL 暴露冷启动速度风险；用户要求换更快模型验证能否压住该风险。",
+  "target": {
+    "volume": 60,
+    "seconds": 120.0,
+    "accuracy_percent": 90.0
+  },
+  "model": "qwen2.5:1.5b",
+  "model_size": "986 MB (Q4_K_M, 1.5B)",
+  "config_same_as_3b": {
+    "speed_preset": "hybrid",
+    "provider": "ollama",
+    "compact_prompt": true,
+    "compact_answer_format": false,
+    "hybrid_answer_format": true,
+    "use_json_format": true,
+    "use_native_api": true,
+    "num_ctx": 2048,
+    "max_tokens": 0,
+    "concurrency": 1,
+    "chunk_size": 5,
+    "note": "除 ollama_model 外全部配置与 3b 的 hybrid 验收逐字段相同（通过 UAA_MODEL 环境变量切换，不落盘）；只换模型权重做单变量对照。"
+  },
+  "runs": [
+    {
+      "name": "faster_1_5b_cold",
+      "state": "cold",
+      "state_signal": "调用前 /api/ps 为空；warmup 15.22s",
+      "verdict": "FAIL",
+      "fail_reason": "accuracy（speed 单项 PASS）",
+      "measured_s": 59.8,
+      "margin_s": 60.2,
+      "accuracy_percent": 81.67,
+      "correct": 49,
+      "total": 60,
+      "throughput_qpm": 60.2,
+      "warmup_ms_excluded": 15223.4,
+      "chunks": 13,
+      "missing": 1,
+      "errors": 0,
+      "by_type": {
+        "single_choice": "21/24 = 87.5%",
+        "multiple_choice": "9/10 = 90.0%",
+        "true_false": "4/10 = 40.0%",
+        "fill_blank": "9/10 = 90.0%",
+        "short_answer": "6/6 = 100.0%"
+      },
+      "wall_s": 75.55,
+      "source": "reports/verifications/faster_qwen2_5_1_5b_cold.json"
+    },
+    {
+      "name": "faster_1_5b_warm",
+      "state": "warm",
+      "state_signal": "调用前 /api/ps 已驻留 qwen2.5:1.5b（1.1GB, 100% CPU）；warmup 2.77s",
+      "verdict": "FAIL",
+      "fail_reason": "accuracy（speed 单项 PASS）",
+      "measured_s": 29.13,
+      "margin_s": 90.87,
+      "accuracy_percent": 78.33,
+      "correct": 47,
+      "total": 60,
+      "throughput_qpm": 123.57,
+      "warmup_ms_excluded": 2772.7,
+      "chunks": 13,
+      "missing": 2,
+      "errors": 0,
+      "by_type": {
+        "single_choice": "21/24 = 87.5%",
+        "multiple_choice": "7/10 = 70.0%",
+        "true_false": "4/10 = 40.0%",
+        "fill_blank": "9/10 = 90.0%",
+        "short_answer": "6/6 = 100.0%"
+      },
+      "wall_s": 32.39,
+      "source": "reports/verifications/faster_qwen2_5_1_5b_warm.json"
+    }
+  ],
+  "conclusion": {
+    "speed": "冷启动速度风险被彻底消除：冷态 59.8s、热态 29.13s，均远低于 120s 门槛（余量 +60.2s / +90.87s）。对照 run7 的 3b 冷态 125.02s FAIL，换 1.5b 后同样冷态条件下速度 PASS。",
+    "accuracy": "正确率系统性不达标：冷态 81.67%、热态 78.33%，均远低于 90% 门槛。两次一致的根因是判断题仅 4/10=40%（3b 为 90%），属小模型能力不足，不是冷态噪声；多选、填空/简答也较 3b 下降。",
+    "verdict": "整体仍 FAIL，但失败原因由 run7 的『速度』转移为『正确率』。换更快模型只解决了速度一头，未同时守住正确率双门槛。",
+    "tradeoff": "这正是报告长期强调的速度-正确率取舍：1.5b 比 3b 快约 2-4 倍，但正确率跌破门槛约 8-12 个百分点。单变量对照（仅换模型）证明该跌幅来自模型权重本身。",
+    "recommendation": "若目标是双门槛达标，1.5b 不可用；应回到 3b（正确率 91.67%-93.33% 达标）并另寻压住冷启动速度的办法（更大 keep_alive / 服务预热 / 更快硬件）。换模型路线要成立，需找到既比 3b 快、又能守住判断题正确率的模型（如更大参数配 GPU，或 BYOK 云端强模型），纯本地 CPU 上 1.5b 不满足。"
+  }
+}

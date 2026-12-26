@@ -1,0 +1,431 @@
+{
+  "measured_at": "2026-11-28 15:47:42",
+  "target": {
+    "volume": 60,
+    "seconds": 120.0,
+    "accuracy_percent": 90.0
+  },
+  "runs": [
+    {
+      "name": "slim_run1",
+      "verdict": "FAIL",
+      "measured_s": 107.69,
+      "margin_s": 12.31,
+      "accuracy_percent": 75.0,
+      "correct": 45,
+      "total": 60,
+      "throughput_qpm": 33.43,
+      "missing": 1,
+      "errors": 0,
+      "wrong_count": 15,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q31",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "['C']"
+          ]
+        },
+        {
+          "question_id": "q32",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "D"
+          ],
+          "got": [
+            "['A', 'D']"
+          ]
+        },
+        {
+          "question_id": "q33",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "['A', 'C']"
+          ]
+        },
+        {
+          "question_id": "q34",
+          "type": "multiple_choice",
+          "gold": [
+            "B",
+            "D"
+          ],
+          "got": [
+            "['B', 'D']"
+          ]
+        },
+        {
+          "question_id": "q35",
+          "type": "true_false",
+          "gold": [
+            "B"
+          ],
+          "got": [
+            "['B']"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q41",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "['A']"
+          ]
+        },
+        {
+          "question_id": "q42",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "['A']"
+          ]
+        },
+        {
+          "question_id": "q43",
+          "type": "true_false",
+          "gold": [
+            "B"
+          ],
+          "got": [
+            "['B']"
+          ]
+        },
+        {
+          "question_id": "q44",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "['A']"
+          ]
+        },
+        {
+          "question_id": "q46",
+          "type": "fill_blank",
+          "gold": [
+            "1024"
+          ],
+          "got": [
+            "['10000000000']"
+          ]
+        },
+        {
+          "question_id": "q56",
+          "type": "short_answer",
+          "gold": [],
+          "got": []
+        },
+        {
+          "question_id": "q58",
+          "type": "short_answer",
+          "gold": [],
+          "got": [
+            "继续加热时，水分子的内能增加，但水分子间的距离增加，内能无法转化为温度的升高。"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "slim",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 115.3
+    },
+    {
+      "name": "balanced_run1",
+      "verdict": "FAIL",
+      "measured_s": 226.23,
+      "margin_s": -106.23,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 15.91,
+      "missing": 0,
+      "errors": 1,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q42",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "balanced",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 229.3
+    },
+    {
+      "name": "balanced_run2",
+      "verdict": "FAIL",
+      "measured_s": 128.11,
+      "margin_s": -8.11,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 28.1,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q42",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "balanced",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 135.9
+    },
+    {
+      "name": "balanced_run3",
+      "verdict": "FAIL",
+      "measured_s": 128.79,
+      "margin_s": -8.79,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 27.95,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q42",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "balanced",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 133.2
+    }
+  ],
+  "stability": {
+    "slim": {
+      "runs": 1,
+      "pass_count": 0,
+      "pass_rate_percent": 0.0,
+      "time": {
+        "mean_s": 107.69,
+        "min_s": 107.69,
+        "worst_s": 107.69,
+        "max_margin_s": 12.31
+      },
+      "accuracy": {
+        "mean_percent": 75.0,
+        "min_percent": 75.0,
+        "max_percent": 75.0
+      },
+      "all_pass": false
+    },
+    "balanced": {
+      "runs": 3,
+      "pass_count": 0,
+      "pass_rate_percent": 0.0,
+      "time": {
+        "mean_s": 161.04,
+        "min_s": 128.11,
+        "worst_s": 226.23,
+        "max_margin_s": -106.23
+      },
+      "accuracy": {
+        "mean_percent": 93.33,
+        "min_percent": 93.33,
+        "max_percent": 93.33
+      },
+      "all_pass": false
+    }
+  },
+  "note": "严格串行；每次 verify 内部独立 warmup 隔离冷启动；临时配置不落盘。"
+}

@@ -1,0 +1,573 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cores": 16,
+    "gpu": "无 NVIDIA GPU（纯 CPU 推理）",
+    "python": "3.13.14",
+    "measured_at": "2026-11-27 21:04:37"
+  },
+  "model": "qwen2.5:3b",
+  "provider": "ollama",
+  "source": "sample",
+  "target": {
+    "definition": "一小时限时题量的卷子，必须在目标用时内高质量完成",
+    "volume_questions": 60,
+    "target_seconds": 120.0,
+    "required_throughput_questions_per_min": 30.0,
+    "required_seconds_per_question": 2.0,
+    "accuracy_target_percent": 90.0,
+    "rule": "实测整卷墙钟用时 <= target_seconds 且 正确率 >= accuracy_target_percent",
+    "baseline_qpm": 12.7,
+    "needed_speedup_vs_baseline": 2.36,
+    "note": "题量定义可配置。若实际卷子题量不同，请用 volume 参数重算门槛。"
+  },
+  "grid": [
+    {
+      "label": "A_quality_完整提示词",
+      "volume": 25,
+      "elapsed_s": 122.85,
+      "qpm": 12.21,
+      "seconds_per_question": 4.914,
+      "chunks": 5,
+      "missing_answers": 0,
+      "error_count": 0,
+      "warmup_ms_excluded": 11862.7,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": false,
+        "use_json_format": false,
+        "use_native_api": true,
+        "num_ctx": 4096,
+        "max_tokens": 0,
+        "concurrency": 2,
+        "chunk_size": 5
+      },
+      "accuracy": 96.0,
+      "correct": 24,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 100.0
+        }
+      }
+    },
+    {
+      "label": "B_balanced_c1_s5",
+      "volume": 25,
+      "elapsed_s": 66.34,
+      "qpm": 22.61,
+      "seconds_per_question": 2.654,
+      "chunks": 5,
+      "missing_answers": 0,
+      "error_count": 1,
+      "warmup_ms_excluded": 7668.1,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "accuracy": 92.0,
+      "correct": 23,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 100.0
+        }
+      }
+    },
+    {
+      "label": "C_turbo_c1_s10",
+      "volume": 25,
+      "elapsed_s": 49.34,
+      "qpm": 30.4,
+      "seconds_per_question": 1.974,
+      "chunks": 3,
+      "missing_answers": 0,
+      "error_count": 0,
+      "warmup_ms_excluded": 3632.9,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 10
+      },
+      "accuracy": 92.0,
+      "correct": 23,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 100.0
+        }
+      }
+    },
+    {
+      "label": "D_turbo_c1_s15",
+      "volume": 25,
+      "elapsed_s": 53.99,
+      "qpm": 27.78,
+      "seconds_per_question": 2.16,
+      "chunks": 2,
+      "missing_answers": 2,
+      "error_count": 0,
+      "warmup_ms_excluded": 2645.9,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 15
+      },
+      "accuracy": 88.0,
+      "correct": 22,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 1,
+          "accuracy": 33.3
+        }
+      }
+    },
+    {
+      "label": "E_balanced_c2_s5",
+      "volume": 25,
+      "elapsed_s": 44.79,
+      "qpm": 33.49,
+      "seconds_per_question": 1.792,
+      "chunks": 5,
+      "missing_answers": 0,
+      "error_count": 1,
+      "warmup_ms_excluded": 2629.6,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 2,
+        "chunk_size": 5
+      },
+      "accuracy": 92.0,
+      "correct": 23,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 100.0
+        }
+      }
+    },
+    {
+      "label": "F_balanced_c4_s5",
+      "volume": 25,
+      "elapsed_s": 44.79,
+      "qpm": 33.49,
+      "seconds_per_question": 1.792,
+      "chunks": 5,
+      "missing_answers": 0,
+      "error_count": 1,
+      "warmup_ms_excluded": 3419.7,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 4,
+        "chunk_size": 5
+      },
+      "accuracy": 92.0,
+      "correct": 23,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 100.0
+        }
+      }
+    },
+    {
+      "label": "G_balanced_ctx1024",
+      "volume": 25,
+      "elapsed_s": 65.22,
+      "qpm": 23.0,
+      "seconds_per_question": 2.609,
+      "chunks": 5,
+      "missing_answers": 0,
+      "error_count": 1,
+      "warmup_ms_excluded": 7429.8,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 1024,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "accuracy": 92.0,
+      "correct": 23,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 100.0
+        }
+      }
+    },
+    {
+      "label": "H_balanced_无format_json",
+      "volume": 25,
+      "elapsed_s": 115.0,
+      "qpm": 13.04,
+      "seconds_per_question": 4.6,
+      "chunks": 5,
+      "missing_answers": 6,
+      "error_count": 0,
+      "warmup_ms_excluded": 7593.1,
+      "config": {
+        "speed_preset": "custom",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": false,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "accuracy": 72.0,
+      "correct": 18,
+      "by_type": {
+        "single_choice": {
+          "total": 10,
+          "correct": 6,
+          "accuracy": 60.0
+        },
+        "multiple_choice": {
+          "total": 4,
+          "correct": 3,
+          "accuracy": 75.0
+        },
+        "true_false": {
+          "total": 4,
+          "correct": 2,
+          "accuracy": 50.0
+        },
+        "fill_blank": {
+          "total": 4,
+          "correct": 4,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 3,
+          "correct": 3,
+          "accuracy": 100.0
+        }
+      }
+    }
+  ],
+  "verify": {
+    "verdict": "PASS",
+    "checks": {
+      "speed": {
+        "ok": true,
+        "measured_s": 113.6,
+        "limit_s": 120.0,
+        "margin_s": 6.4,
+        "needed_speedup": 1.0
+      },
+      "accuracy": {
+        "ok": true,
+        "measured_percent": 93.33,
+        "limit_percent": 90.0,
+        "correct": 56,
+        "total": 60
+      }
+    },
+    "target": {
+      "definition": "一小时限时题量的卷子，必须在目标用时内高质量完成",
+      "volume_questions": 60,
+      "target_seconds": 120.0,
+      "required_throughput_questions_per_min": 30.0,
+      "required_seconds_per_question": 2.0,
+      "accuracy_target_percent": 90.0,
+      "rule": "实测整卷墙钟用时 <= target_seconds 且 正确率 >= accuracy_target_percent",
+      "baseline_qpm": 12.7,
+      "needed_speedup_vs_baseline": 2.36,
+      "note": "题量定义可配置。若实际卷子题量不同，请用 volume 参数重算门槛。"
+    },
+    "measurement": {
+      "volume": 60,
+      "source": "volume60",
+      "elapsed_ms": 113601.5,
+      "elapsed_s": 113.6,
+      "throughput_questions_per_min": 31.69,
+      "seconds_per_question": 1.893,
+      "warmup_ms_excluded": 3794.8,
+      "chunks": 12,
+      "missing_answers": 0,
+      "errors": [],
+      "config": {
+        "speed_preset": "balanced",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      }
+    },
+    "accuracy": {
+      "accuracy": 93.33,
+      "correct": 56,
+      "total": 60,
+      "by_type": {
+        "single_choice": {
+          "total": 24,
+          "correct": 22,
+          "accuracy": 91.7
+        },
+        "multiple_choice": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "true_false": {
+          "total": 10,
+          "correct": 8,
+          "accuracy": 80.0
+        },
+        "fill_blank": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 100.0
+        }
+      }
+    },
+    "wrong_questions": [
+      {
+        "question_id": "q13",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "D"
+        ]
+      },
+      {
+        "question_id": "q23",
+        "type": "single_choice",
+        "gold": [
+          "C"
+        ],
+        "got": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "q38",
+        "type": "true_false",
+        "gold": [
+          "A"
+        ],
+        "got": [
+          "B"
+        ]
+      },
+      {
+        "question_id": "q42",
+        "type": "true_false",
+        "gold": [
+          "A"
+        ],
+        "got": [
+          "B"
+        ]
+      }
+    ],
+    "note": "整卷实测，无外推；题集为本项目自主编写，测试类答案仅来自模型推理。"
+  }
+}

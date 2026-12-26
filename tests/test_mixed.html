@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>UAA 测试页 - 混合题型</title>
+  <style>
+    body { font-family: "Microsoft YaHei", Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #222; }
+    fieldset { border: 1px solid #ddd; border-radius: 8px; margin-bottom: 24px; padding: 16px 20px; }
+    legend { font-weight: bold; padding: 0 8px; }
+    .question { margin-bottom: 8px; font-weight: 500; }
+    label { display: block; margin: 4px 0; cursor: pointer; }
+    textarea { width: 100%; min-height: 60px; box-sizing: border-box; }
+    input[type="text"] { width: 300px; }
+  </style>
+</head>
+<body>
+  <h1>UAA 测试页（单选 / 多选 / 判断 / 填空 / 简答）</h1>
+
+  <fieldset>
+    <legend>第 1 题 · 单选题</legend>
+    <div class="question">人工智能一词最早在哪一年被正式提出？</div>
+    <label><input type="radio" name="q1" value="A"> 1946 年</label>
+    <label><input type="radio" name="q1" value="B"> 1956 年</label>
+    <label><input type="radio" name="q1" value="C"> 1966 年</label>
+    <label><input type="radio" name="q1" value="D"> 1976 年</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>第 2 题 · 多选题</legend>
+    <div class="question">以下哪些属于机器学习的常见范式？（多选）</div>
+    <label><input type="checkbox" name="q2" value="A"> 监督学习</label>
+    <label><input type="checkbox" name="q2" value="B"> 无监督学习</label>
+    <label><input type="checkbox" name="q2" value="C"> 强化学习</label>
+    <label><input type="checkbox" name="q2" value="D"> 光合学习</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>第 3 题 · 判断题</legend>
+    <div class="question">深度神经网络层数越多，效果一定越好。</div>
+    <label><input type="radio" name="q3" value="true"> 正确</label>
+    <label><input type="radio" name="q3" value="false"> 错误</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>第 4 题 · 填空题</legend>
+    <div class="question">Transformer 架构的核心机制叫做＿＿＿＿。</div>
+    <input type="text" name="q4" placeholder="请输入答案">
+  </fieldset>
+
+  <fieldset>
+    <legend>第 5 题 · 简答题</legend>
+    <div class="question">简述大语言模型「预训练 + 微调」两阶段的基本思想。</div>
+    <textarea name="q5" placeholder="请输入你的回答"></textarea>
+  </fieldset>
+
+  <fieldset>
+    <legend>干扰项（不应被识别为题目）</legend>
+    <label>搜索框：<input type="text" id="search" placeholder="搜索..."></label>
+    <label>邮箱：<input type="email" name="email" placeholder="you@example.com"></label>
+  </fieldset>
+</body>
+</html>

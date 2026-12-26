@@ -1,0 +1,106 @@
+{
+  "measured_at": "2026-11-28 15:28:48",
+  "sample": {
+    "volume": 20,
+    "types": {
+      "single_choice": 8,
+      "multiple_choice": 4,
+      "true_false": 3,
+      "fill_blank": 3,
+      "short_answer": 2
+    }
+  },
+  "kv_cache": [
+    {
+      "run": 1,
+      "wall_ms": 12794.5,
+      "prompt_eval_ms": 5290.4,
+      "eval_ms": 7303.5,
+      "eval_tokens": 85
+    },
+    {
+      "run": 2,
+      "wall_ms": 7408.6,
+      "prompt_eval_ms": 110.5,
+      "eval_ms": 7234.6,
+      "eval_tokens": 85
+    },
+    {
+      "run": 3,
+      "wall_ms": 7465.9,
+      "prompt_eval_ms": 118.9,
+      "eval_ms": 7274.1,
+      "eval_tokens": 85
+    }
+  ],
+  "chunk_sweep": [
+    {
+      "chunk_size": 2,
+      "elapsed_s": 45.36,
+      "qpm": 26.46,
+      "chunks": 10,
+      "missing": 0,
+      "errors": 0,
+      "accuracy": 75.0,
+      "correct": 15,
+      "by_type": {
+        "single_choice": 87.5,
+        "multiple_choice": 25.0,
+        "true_false": 66.7,
+        "fill_blank": 100.0,
+        "short_answer": 100.0
+      }
+    },
+    {
+      "chunk_size": 3,
+      "elapsed_s": 47.48,
+      "qpm": 25.27,
+      "chunks": 7,
+      "missing": 0,
+      "errors": 0,
+      "accuracy": 90.0,
+      "correct": 18,
+      "by_type": {
+        "single_choice": 87.5,
+        "multiple_choice": 100.0,
+        "true_false": 66.7,
+        "fill_blank": 100.0,
+        "short_answer": 100.0
+      }
+    },
+    {
+      "chunk_size": 4,
+      "elapsed_s": 47.03,
+      "qpm": 25.52,
+      "chunks": 5,
+      "missing": 0,
+      "errors": 0,
+      "accuracy": 85.0,
+      "correct": 17,
+      "by_type": {
+        "single_choice": 87.5,
+        "multiple_choice": 75.0,
+        "true_false": 66.7,
+        "fill_blank": 100.0,
+        "short_answer": 100.0
+      }
+    },
+    {
+      "chunk_size": 5,
+      "elapsed_s": 41.1,
+      "qpm": 29.2,
+      "chunks": 4,
+      "missing": 0,
+      "errors": 0,
+      "accuracy": 80.0,
+      "correct": 16,
+      "by_type": {
+        "single_choice": 87.5,
+        "multiple_choice": 50.0,
+        "true_false": 100.0,
+        "fill_blank": 100.0,
+        "short_answer": 50.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "measured_at": "2026-12-18 20:05:00",
+  "target": {
+    "volume": 60,
+    "seconds": 120.0,
+    "accuracy_percent": 90.0
+  },
+  "runs": [
+    {
+      "name": "http_regression_1",
+      "verdict": "FAIL",
+      "measured_s": 158.13,
+      "margin_s": -38.13,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": "—",
+      "missing": "—",
+      "errors": "—",
+      "wrong_count": 4,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 165.6,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置）。首次回归未落盘完整响应，仅记录终端输出摘要，故 throughput / missing / errors 记为「—」，不作推测。"
+    },
+    {
+      "name": "http_regression_2",
+      "verdict": "PASS",
+      "measured_s": 93.53,
+      "margin_s": 26.47,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 38.49,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {"question_id": "q13"},
+        {"question_id": "q23"},
+        {"question_id": "q31"},
+        {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 11447.7,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 105.0,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，旧单分支 warmup）。运行前 Ollama /api/ps 为空（模型已按 keep_alive=10m 卸载），warmup 11.45 秒被排除在计时外，仍得到 93.53 秒 PASS，说明模型加载本身可被 warmup 吸收。完整响应存 reports/verifications/http_regression_2.json。"
+    },
+    {
+      "name": "http_regression_3_dualwarmup",
+      "verdict": "PASS",
+      "measured_s": 89.85,
+      "margin_s": 30.15,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 40.07,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {"question_id": "q13"},
+        {"question_id": "q23"},
+        {"question_id": "q31"},
+        {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 12375.7,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 102.2,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。warmup 已升级为双分支预热（2 道选择题走 tuple + 1 道填空走标准格式，覆盖 hybrid 两套 system prompt），warmup 12.38 秒被排除在计时外。完整响应存 reports/verifications/http_regression_3_dualwarmup.json。错题与第二次回归完全一致（q13/q23/q31/q38）。"
+    },
+    {
+      "name": "http_regression_4_dualwarmup",
+      "verdict": "PASS",
+      "measured_s": 117.85,
+      "margin_s": 2.15,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "throughput_qpm": 30.55,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 5,
+      "wrong_questions": [
+        {"question_id": "q13"}, {"question_id": "q23"}, {"question_id": "q28"},
+        {"question_id": "q31"}, {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 22026.8,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 139.9,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。后端重启后冷态首跑：模型按 keep_alive=10m 已卸载，warmup 22.03 秒（模型加载 + num_ctx 切换重载 + 双分支 KV cache）全部排除在计时外，仍 117.85 秒 PASS 但余量仅 2.15 秒。完整响应存 reports/verifications/http_regression_4_dualwarmup.json。属冷态分层样本。"
+    },
+    {
+      "name": "http_regression_5_dualwarmup",
+      "verdict": "PASS",
+      "measured_s": 99.7,
+      "margin_s": 20.3,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "throughput_qpm": 36.11,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 5,
+      "wrong_questions": [
+        {"question_id": "q13"}, {"question_id": "q23"}, {"question_id": "q28"},
+        {"question_id": "q31"}, {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 7245.7,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 107.0,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。错题与第 4 次完全一致（含 q28），run4/run5 说明 q28 偶发判错与速度波动无关联。属热态分层样本（warmup 7.25 秒）。完整响应存 reports/verifications/http_regression_5_dualwarmup.json。"
+    },
+    {
+      "name": "http_regression_6_dualwarmup",
+      "verdict": "PASS",
+      "measured_s": 60.03,
+      "margin_s": 59.97,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 59.97,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {"question_id": "q13"}, {"question_id": "q23"},
+        {"question_id": "q31"}, {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 5608.6,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 65.7,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。连续多轮运行后模型常驻、KV cache 充分复用的最快一次：60.03 秒、余量 59.97 秒；不能当作常态预期。属热态分层样本。完整响应存 reports/verifications/http_regression_6_dualwarmup.json。"
+    },
+    {
+      "name": "http_regression_7_dualwarmup",
+      "verdict": "FAIL",
+      "measured_s": 125.02,
+      "margin_s": -5.02,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "throughput_qpm": 28.8,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 5,
+      "wrong_questions": [
+        {"question_id": "q13"}, {"question_id": "q23"}, {"question_id": "q28"},
+        {"question_id": "q31"}, {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 18068.5,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 143.1,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。隔天冷启动首跑：warmup 18.07 秒（模型按 keep_alive=10m 卸载后重新加载 + num_ctx 切换 + 双分支 KV cache），虽已排除在计时外，正式计时仍 125.02 秒 FAIL（超门槛 5.02 秒）。紧随其后的 run8/run9/run10 在模型常驻热态下为 62.15/57.48/58.74 秒 PASS、warmup 仅 2.9–5.2 秒，证实冷/热态分层。正确率 91.67% 仍达标（错 q28 多选漏选），FAIL 仅由速度造成。完整响应存 reports/verifications/http_regression_7_dualwarmup.json。"
+    },
+    {
+      "name": "http_regression_8_dualwarmup",
+      "verdict": "PASS",
+      "measured_s": 62.15,
+      "margin_s": 57.85,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 57.92,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {"question_id": "q13"}, {"question_id": "q23"},
+        {"question_id": "q31"}, {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 5228.6,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 67.5,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。run7 冷启动之后的第 2 次运行，模型已常驻：warmup 5.23 秒，62.15 秒 PASS。完整响应存 reports/verifications/http_regression_8_dualwarmup.json。属热态分层样本。"
+    },
+    {
+      "name": "http_regression_9_dualwarmup",
+      "verdict": "PASS",
+      "measured_s": 57.48,
+      "margin_s": 62.52,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 62.63,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {"question_id": "q13"}, {"question_id": "q23"},
+        {"question_id": "q31"}, {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 2986.3,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 60.5,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。热态第 3 次：warmup 2.99 秒，57.48 秒 PASS（累计最快之一）。完整响应存 reports/verifications/http_regression_9_dualwarmup.json。属热态分层样本。"
+    },
+    {
+      "name": "http_regression_10_dualwarmup",
+      "verdict": "PASS",
+      "measured_s": 58.74,
+      "margin_s": 61.26,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 61.29,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {"question_id": "q13"}, {"question_id": "q23"},
+        {"question_id": "q31"}, {"question_id": "q38"}
+      ],
+      "chunks": 13,
+      "warmup_ms_excluded": 2936.3,
+      "config": {
+        "speed_preset": "hybrid",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "hybrid_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 61.7,
+      "source": "POST /speed/verify 真实 HTTP 链路（落盘 hybrid 配置，双分支 warmup）。热态第 4 次：warmup 2.94 秒，58.74 秒 PASS。错题恢复为 q13/q23/q31/q38 四题集合，q28 偶发判错未再现，进一步说明 q28 属噪声。完整响应存 reports/verifications/http_regression_10_dualwarmup.json。属热态分层样本。"
+    }
+  ],
+  "stability": {
+    "hybrid_http": {
+      "runs": 10,
+      "pass_count": 8,
+      "pass_rate_percent": 80.0,
+      "time": {
+        "mean_s": 92.25,
+        "min_s": 57.48,
+        "worst_s": 158.13,
+        "max_margin_s": -38.13
+      },
+      "accuracy": {
+        "mean_percent": 92.83,
+        "min_percent": 91.67,
+        "max_percent": 93.33
+      },
+      "all_pass": false
+    },
+    "hybrid_http_dualwarmup_era": {
+      "runs": 8,
+      "pass_count": 7,
+      "pass_rate_percent": 87.5,
+      "time": {
+        "mean_s": 83.85,
+        "min_s": 57.48,
+        "worst_s": 125.02,
+        "max_margin_s": -5.02
+      },
+      "accuracy": {
+        "mean_percent": 92.71,
+        "min_percent": 91.67,
+        "max_percent": 93.33
+      },
+      "all_pass": false,
+      "note": "双分支 warmup 修复后的时代样本（run3–run10）：8 次中 7 PASS / 1 FAIL。此前 4/4 PASS 的结论在隔天冷启动 run7（125.02s FAIL）后不再成立。"
+    },
+    "hybrid_cold_start": {
+      "runs": 2,
+      "pass_count": 1,
+      "pass_rate_percent": 50.0,
+      "time": {
+        "mean_s": 121.44,
+        "min_s": 117.85,
+        "worst_s": 125.02,
+        "max_margin_s": -5.02
+      },
+      "accuracy": {
+        "mean_percent": 91.67,
+        "min_percent": 91.67,
+        "max_percent": 91.67
+      },
+      "all_pass": false,
+      "note": "冷态分层：warmup_ms_excluded >= 15000ms（模型按 keep_alive=10m 卸载后重新加载）。样本 run4（warmup 22.03s→117.85s PASS，余量 2.15s）与 run7（warmup 18.07s→125.02s FAIL）。两次都贴着 120s 门槛，1 次 FAIL，是当前最主要的稳定性风险。"
+    },
+    "hybrid_warm_resident": {
+      "runs": 6,
+      "pass_count": 6,
+      "pass_rate_percent": 100.0,
+      "time": {
+        "mean_s": 71.33,
+        "min_s": 57.48,
+        "worst_s": 99.70,
+        "max_margin_s": 20.3
+      },
+      "accuracy": {
+        "mean_percent": 93.05,
+        "min_percent": 91.67,
+        "max_percent": 93.33
+      },
+      "all_pass": true,
+      "note": "热态分层：双分支 warmup 时代中 warmup_ms_excluded < 15000ms（模型常驻、KV cache 复用）。样本 run3/run5/run6/run8/run9/run10 共 6 次全部 PASS，最慢 99.70s、余量 20.3s。冷/热态差异是速度波动的主因。"
+    }
+  },
+  "note": "同一落盘 hybrid 配置、同一 60 题整卷、真实 HTTP 端点：累计 10 次 = 158.13 FAIL / 93.53 / 89.85 / 117.85 / 99.70 / 60.03 / 125.02 FAIL / 62.15 / 57.48 / 58.74（8 PASS / 2 FAIL，PASS 率 80.0%）。其中双分支 warmup 修复后 8 次（run3–run10）为 7 PASS / 1 FAIL。关键发现是冷/热态分层：两次冷态首跑（warmup 18–22 秒，模型重新加载）分别为 117.85s（余量仅 2.15s）和 125.02s（FAIL），而 6 次热态常驻运行全部 PASS（57.48–99.70s）。此前「冷启动可被 warmup 吸收」「修复后 4/4 PASS、再无超门槛慢次」的表述已被 run7 推翻，本版予以修正。冷启动的最大影响无法被 warmup 计时隔离完全消除，是当前最需要加固的风险点。累计判定仍以 REPORT.md 第六节为准。"
+}

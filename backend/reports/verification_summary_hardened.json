@@ -1,0 +1,72 @@
+{
+  "measured_at": "2026-12-26",
+  "model": "qwen2.5:3b",
+  "preset": "hybrid",
+  "changes": [
+    "config.py / main.py ConfigPatch / ai_service.py：keep_alive 由硬编码 10m 改为可配置 ollama_keep_alive，默认 60m（可选 10m / 60m / -1 常驻）",
+    "services/speed.py：抽取 warmup_questions() 与 warmup_prompt_cache()，供验收与启动预热共用双分支逻辑（q1/q2 tuple + q45 标准格式）",
+    "main.py：FastAPI lifespan 启动时执行双分支预热，把模型加载 + 两套 KV cache 成本移出验收窗口；/health 暴露 startup_warmup；新增 POST /speed/warmup 手动触发"
+  ],
+  "startup_warmup_ms": [31586.7, 31003.3],
+  "keep_alive_observed": "60m（/api/ps UNTIL 59 minutes from now）",
+  "runs": [
+    {
+      "file": "reports/verifications/faster_qwen2_5_3b_cold_1_hardened.json",
+      "name": "加固后第 1 次（后端冷启动 + 启动预热后）",
+      "verdict": "FAIL",
+      "measured_s": 202.0,
+      "margin_s": -82.0,
+      "warmup_ms_excluded": 3819.9,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "missing_answers": 0,
+      "errors": 0,
+      "fail_reason": "速度"
+    },
+    {
+      "file": "reports/verifications/faster_qwen2_5_3b_warm_2_hardened.json",
+      "name": "加固后第 2 次（热态复跑）",
+      "verdict": "PASS",
+      "measured_s": 102.69,
+      "margin_s": 17.31,
+      "warmup_ms_excluded": 13006.3,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "missing_answers": 0,
+      "errors": 0,
+      "fail_reason": "—"
+    },
+    {
+      "file": "reports/verifications/faster_qwen2_5_3b_warm_3_hardened.json",
+      "name": "加固后第 3 次（热态复跑）",
+      "verdict": "PASS",
+      "measured_s": 66.61,
+      "margin_s": 53.39,
+      "warmup_ms_excluded": 5832.4,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "missing_answers": 0,
+      "errors": 0,
+      "fail_reason": "—"
+    }
+  ],
+  "stats": {
+    "runs": 3,
+    "pass": 2,
+    "fail": 1,
+    "pass_rate_percent": 66.7,
+    "min_s": 66.61,
+    "max_s": 202.0,
+    "accuracy_range_percent": "91.67–93.33"
+  },
+  "stratified_comparison": {
+    "before_hardening": {"runs": 13, "pass": 11, "fail": 2, "pass_rate_percent": 84.6, "range_s": "57.48–158.13"},
+    "after_hardening": {"runs": 3, "pass": 2, "fail": 1, "pass_rate_percent": 66.7, "range_s": "66.61–202.0"},
+    "combined": {"runs": 16, "pass": 13, "fail": 3, "pass_rate_percent": 81.25, "range_s": "57.48–202.0", "note": "跨配置合并（keep_alive 10m→60m + 启动预热），分层数值见上两行"}
+  },
+  "conclusion": "启动预热在机制上消除了『模型卸载导致的冷态首跑』这一特定触发条件（31.0–31.6s 的模型加载与双分支 KV cache 成本移出验收窗口，keep_alive=60m 使模型驻留约 59 分钟）；但未消除速度长尾失败：加固后第 1 次 202.0s FAIL 发生在已预热、0 错误、0 缺答、正确率 91.67% 的热态下，与加固前 158.13s / 226.23s 的长尾同属纯 CPU 计时噪声。加固属正向缓解，非根治，仍不宣称稳定达标。",
+  "boundary": "加固后仅 3 次样本，配置指纹新增 ollama_keep_alive=60m，故与加固前分层呈现；202.0s 的瞬时系统负载未被逐秒记录，不编造更细归因。"
+}

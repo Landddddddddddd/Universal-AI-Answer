@@ -1,0 +1,110 @@
+[
+  {
+    "name": "A_基线_完整提示词",
+    "options": {},
+    "format_json": false,
+    "wall_ms": 41335.3,
+    "total_ms": 41193.6,
+    "load_ms": 8829.2,
+    "prompt_tokens": 794,
+    "prompt_eval_ms": 6985.6,
+    "output_tokens": 296,
+    "eval_ms": 25347.7,
+    "tok_per_s": 11.7,
+    "correct": 5,
+    "parsed": true,
+    "raw_len": 913
+  },
+  {
+    "name": "B_精简提示词_只输出答案",
+    "options": {},
+    "format_json": false,
+    "wall_ms": 11188.2,
+    "total_ms": 11094.0,
+    "load_ms": 22.5,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 5723.9,
+    "output_tokens": 71,
+    "eval_ms": 5317.8,
+    "tok_per_s": 13.4,
+    "correct": 0,
+    "parsed": false,
+    "raw_len": 209
+  },
+  {
+    "name": "C_精简+num_predict80",
+    "options": {
+      "num_predict": 80
+    },
+    "format_json": false,
+    "wall_ms": 5144.9,
+    "total_ms": 5061.7,
+    "load_ms": 12.4,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 69.8,
+    "output_tokens": 66,
+    "eval_ms": 4969.0,
+    "tok_per_s": 13.3,
+    "correct": 0,
+    "parsed": false,
+    "raw_len": 219
+  },
+  {
+    "name": "D_精简+ctx2048+num_predict80",
+    "options": {
+      "num_predict": 80,
+      "num_ctx": 2048
+    },
+    "format_json": false,
+    "wall_ms": 14699.2,
+    "total_ms": 14620.7,
+    "load_ms": 2521.4,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 5950.8,
+    "output_tokens": 80,
+    "eval_ms": 6150.9,
+    "tok_per_s": 13.0,
+    "correct": 5,
+    "parsed": true,
+    "raw_len": 213
+  },
+  {
+    "name": "E_精简+ctx2048+format_json",
+    "options": {
+      "num_predict": 80,
+      "num_ctx": 2048
+    },
+    "format_json": true,
+    "wall_ms": 6208.0,
+    "total_ms": 6141.7,
+    "load_ms": 18.1,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 114.5,
+    "output_tokens": 80,
+    "eval_ms": 5997.8,
+    "tok_per_s": 13.3,
+    "correct": 5,
+    "parsed": true,
+    "raw_len": 213
+  },
+  {
+    "name": "F_精简+ctx1024+numbatch512",
+    "options": {
+      "num_predict": 80,
+      "num_ctx": 1024,
+      "num_batch": 512
+    },
+    "format_json": false,
+    "wall_ms": 15899.2,
+    "total_ms": 15816.3,
+    "load_ms": 2317.2,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 6327.7,
+    "output_tokens": 80,
+    "eval_ms": 7155.8,
+    "tok_per_s": 11.2,
+    "correct": 5,
+    "parsed": true,
+    "raw_len": 213
+  }
+]

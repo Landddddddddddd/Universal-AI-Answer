@@ -1,0 +1,36 @@
+{
+  "name": "UAA 自编模拟卷 v1（托福风格 + 通用学术，非题库、非搜索所得）",
+  "version": "1.0",
+  "note": "全部题目由本项目自主编写，答案唯一明确，用于 /evaluate 实测正确率。",
+  "questions": [
+    {"question_id": "q1", "type": "single_choice", "stem": "下列哪个词与 meticulous 意思最接近？", "options": [{"option_id": "A", "label": "careless"}, {"option_id": "B", "label": "thorough"}, {"option_id": "C", "label": "rapid"}, {"option_id": "D", "label": "vague"}], "gold": ["B"], "keywords": ["thorough"]},
+    {"question_id": "q2", "type": "single_choice", "stem": "If I ___ you, I would accept the offer. 空格应填：", "options": [{"option_id": "A", "label": "am"}, {"option_id": "B", "label": "was"}, {"option_id": "C", "label": "were"}, {"option_id": "D", "label": "be"}], "gold": ["C"], "keywords": ["were"]},
+    {"question_id": "q3", "type": "single_choice", "stem": "若 3x + 7 = 22，则 x 等于？", "options": [{"option_id": "A", "label": "3"}, {"option_id": "B", "label": "5"}, {"option_id": "C", "label": "7"}, {"option_id": "D", "label": "15"}], "gold": ["B"], "keywords": ["5"]},
+    {"question_id": "q4", "type": "single_choice", "stem": "水的化学式是？", "options": [{"option_id": "A", "label": "CO2"}, {"option_id": "B", "label": "H2O"}, {"option_id": "C", "label": "O2"}, {"option_id": "D", "label": "NaCl"}], "gold": ["B"], "keywords": ["h2o"]},
+    {"question_id": "q5", "type": "single_choice", "stem": "短文：绿色植物通过叶绿体吸收光能，把二氧化碳和水转化为有机物并释放氧气。根据短文，该过程主要依赖的能量来源是？", "options": [{"option_id": "A", "label": "热能"}, {"option_id": "B", "label": "光能"}, {"option_id": "C", "label": "化学键能"}, {"option_id": "D", "label": "风能"}], "gold": ["B"], "keywords": ["光能"]},
+    {"question_id": "q6", "type": "single_choice", "stem": "CPU 的完整英文名称是？", "options": [{"option_id": "A", "label": "Central Processing Unit"}, {"option_id": "B", "label": "Computer Personal Unit"}, {"option_id": "C", "label": "Central Program Utility"}, {"option_id": "D", "label": "Control Processing Unit"}], "gold": ["A"], "keywords": ["central processing unit"]},
+    {"question_id": "q7", "type": "single_choice", "stem": "下列哪个数是质数？", "options": [{"option_id": "A", "label": "21"}, {"option_id": "B", "label": "27"}, {"option_id": "C", "label": "29"}, {"option_id": "D", "label": "33"}], "gold": ["C"], "keywords": ["29"]},
+    {"question_id": "q8", "type": "single_choice", "stem": "abundant 的反义词是？", "options": [{"option_id": "A", "label": "plentiful"}, {"option_id": "B", "label": "scarce"}, {"option_id": "C", "label": "ample"}, {"option_id": "D", "label": "rich"}], "gold": ["B"], "keywords": ["scarce"]},
+    {"question_id": "q9", "type": "single_choice", "stem": "平面三角形的内角和等于？", "options": [{"option_id": "A", "label": "90°"}, {"option_id": "B", "label": "180°"}, {"option_id": "C", "label": "270°"}, {"option_id": "D", "label": "360°"}], "gold": ["B"], "keywords": ["180"]},
+    {"question_id": "q10", "type": "single_choice", "stem": "Although it rained, we went out. 句中 Although 表示什么逻辑关系？", "options": [{"option_id": "A", "label": "因果"}, {"option_id": "B", "label": "让步"}, {"option_id": "C", "label": "条件"}, {"option_id": "D", "label": "目的"}], "gold": ["B"], "keywords": ["让步"]},
+
+    {"question_id": "q11", "type": "multiple_choice", "stem": "以下哪些数是偶数？（多选）", "options": [{"option_id": "A", "label": "2"}, {"option_id": "B", "label": "3"}, {"option_id": "C", "label": "4"}, {"option_id": "D", "label": "7"}], "gold": ["A", "C"], "keywords": []},
+    {"question_id": "q12", "type": "multiple_choice", "stem": "以下哪些属于可再生能源？（多选）", "options": [{"option_id": "A", "label": "太阳能"}, {"option_id": "B", "label": "煤炭"}, {"option_id": "C", "label": "风能"}, {"option_id": "D", "label": "石油"}], "gold": ["A", "C"], "keywords": []},
+    {"question_id": "q13", "type": "multiple_choice", "stem": "以下哪些是编程语言？（多选）", "options": [{"option_id": "A", "label": "Python"}, {"option_id": "B", "label": "English"}, {"option_id": "C", "label": "Java"}, {"option_id": "D", "label": "Mandarin"}], "gold": ["A", "C"], "keywords": []},
+    {"question_id": "q14", "type": "multiple_choice", "stem": "以下哪些是太阳系的行星？（多选）", "options": [{"option_id": "A", "label": "火星"}, {"option_id": "B", "label": "月球"}, {"option_id": "C", "label": "木星"}, {"option_id": "D", "label": "太阳"}], "gold": ["A", "C"], "keywords": []},
+
+    {"question_id": "q15", "type": "true_false", "stem": "判断：地球是太阳系中体积最大的行星。", "options": [{"option_id": "A", "label": "正确"}, {"option_id": "B", "label": "错误"}], "gold": ["B"], "keywords": []},
+    {"question_id": "q16", "type": "true_false", "stem": "判断：光在真空中的速度约为 3×10^8 米/秒。", "options": [{"option_id": "A", "label": "正确"}, {"option_id": "B", "label": "错误"}], "gold": ["A"], "keywords": []},
+    {"question_id": "q17", "type": "true_false", "stem": "判断：所有偶数都能被 4 整除。", "options": [{"option_id": "A", "label": "正确"}, {"option_id": "B", "label": "错误"}], "gold": ["B"], "keywords": []},
+    {"question_id": "q18", "type": "true_false", "stem": "判断：DNA 的中文名称是脱氧核糖核酸。", "options": [{"option_id": "A", "label": "正确"}, {"option_id": "B", "label": "错误"}], "gold": ["A"], "keywords": []},
+
+    {"question_id": "q19", "type": "fill_blank", "stem": "中国的首都是____。", "options": [], "gold": ["北京"], "keywords": ["北京", "beijing"]},
+    {"question_id": "q20", "type": "fill_blank", "stem": "2 的 10 次方等于____。", "options": [], "gold": ["1024"], "keywords": ["1024"]},
+    {"question_id": "q21", "type": "fill_blank", "stem": "英文单词 library 的中文意思是____。", "options": [], "gold": ["图书馆"], "keywords": ["图书馆"]},
+    {"question_id": "q22", "type": "fill_blank", "stem": "太阳系中距离太阳最近的行星是____。", "options": [], "gold": ["水星"], "keywords": ["水星", "mercury"]},
+
+    {"question_id": "q23", "type": "short_answer", "stem": "用一句话简述牛顿第一定律的内容。", "options": [], "gold": [], "keywords": ["惯性", "匀速直线", "静止", "外力"]},
+    {"question_id": "q24", "type": "short_answer", "stem": "用一句话说明什么是光合作用。", "options": [], "gold": [], "keywords": ["光能", "二氧化碳", "有机物", "氧气", "叶绿体"]},
+    {"question_id": "q25", "type": "short_answer", "stem": "简述为什么北半球夏季白天比冬季长。", "options": [], "gold": [], "keywords": ["地轴", "倾斜", "公转", "直射", "北半球"]}
+  ]
+}

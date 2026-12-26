@@ -1,0 +1,140 @@
+[
+  {
+    "tag": "诊断_无format_json",
+    "wall_ms": 13655.9,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 4888.8,
+    "output_tokens": 80,
+    "eval_ms": 6119.2,
+    "load_ms": 2561.1,
+    "correct": 5,
+    "parsed": true,
+    "raw": "{\"answers\": [{\"question_id\": \"q1\", \"answer\": [\"B\"]}, {\"question_id\": \"q2\", \"answer\": [\"C\"]}, {\"question_id\": \"q3\", \"answer\": [\"B\"]}, {\"question_id\": \"q4\", \"answer\": [\"B\"]}, {\"question_id\": \"q5\", \"answer\": [\"B\"]}]}"
+  },
+  {
+    "tag": "预热_第1次",
+    "wall_ms": 6968.8,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 96.2,
+    "output_tokens": 80,
+    "eval_ms": 6823.6,
+    "load_ms": 22.8,
+    "correct": 5,
+    "parsed": true
+  },
+  {
+    "tag": "预热_第2次",
+    "wall_ms": 6595.3,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 104.0,
+    "output_tokens": 80,
+    "eval_ms": 6470.3,
+    "load_ms": 9.0,
+    "correct": 5,
+    "parsed": true
+  },
+  {
+    "tag": "并发1_汇总",
+    "wall_ms": 6751.6,
+    "sum_individual_ms": 6751.3,
+    "requests": 1,
+    "correct_total": 5,
+    "per_request_avg_ms": 6751.3,
+    "parallel_speedup": 1.0
+  },
+  {
+    "tag": "并发1_0",
+    "wall_ms": 6751.3,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 107.9,
+    "output_tokens": 80,
+    "eval_ms": 6616.9,
+    "load_ms": 11.4,
+    "correct": 5,
+    "parsed": true
+  },
+  {
+    "tag": "并发2_汇总",
+    "wall_ms": 17734.4,
+    "sum_individual_ms": 24648.699999999997,
+    "requests": 2,
+    "correct_total": 10,
+    "per_request_avg_ms": 12324.3,
+    "parallel_speedup": 1.39
+  },
+  {
+    "tag": "并发2_0",
+    "wall_ms": 6915.1,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 102.7,
+    "output_tokens": 80,
+    "eval_ms": 6786.5,
+    "load_ms": 9.8,
+    "correct": 5,
+    "parsed": true
+  },
+  {
+    "tag": "并发2_1",
+    "wall_ms": 17733.6,
+    "prompt_tokens": 596,
+    "prompt_eval_ms": 4490.4,
+    "output_tokens": 81,
+    "eval_ms": 6312.9,
+    "load_ms": 21.4,
+    "correct": 5,
+    "parsed": true
+  },
+  {
+    "tag": "并发4_汇总",
+    "wall_ms": 37357.2,
+    "sum_individual_ms": 82068.6,
+    "requests": 4,
+    "correct_total": 15,
+    "per_request_avg_ms": 20517.2,
+    "parallel_speedup": 2.2
+  },
+  {
+    "tag": "并发4_0",
+    "wall_ms": 6557.2,
+    "prompt_tokens": 621,
+    "prompt_eval_ms": 94.5,
+    "output_tokens": 80,
+    "eval_ms": 6397.0,
+    "load_ms": 21.2,
+    "correct": 5,
+    "parsed": true
+  },
+  {
+    "tag": "并发4_1",
+    "wall_ms": 13858.4,
+    "prompt_tokens": 596,
+    "prompt_eval_ms": 95.1,
+    "output_tokens": 90,
+    "eval_ms": 7184.5,
+    "load_ms": 42.3,
+    "correct": 5,
+    "parsed": true
+  },
+  {
+    "tag": "并发4_2",
+    "wall_ms": 37355.9,
+    "prompt_tokens": 555,
+    "prompt_eval_ms": 4462.1,
+    "output_tokens": 94,
+    "eval_ms": 8581.1,
+    "load_ms": 49.8,
+    "correct": 3,
+    "parsed": true
+  },
+  {
+    "tag": "并发4_3",
+    "wall_ms": 24297.1,
+    "prompt_tokens": 395,
+    "prompt_eval_ms": 2498.7,
+    "output_tokens": 96,
+    "eval_ms": 7924.4,
+    "load_ms": 45.1,
+    "correct": 2,
+    "parsed": true
+  }
+]

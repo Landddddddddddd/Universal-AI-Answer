@@ -1,0 +1,100 @@
+{
+  "measured_at": "2026-11-28 15:23:42",
+  "true_false_bias": {
+    "questions": 10,
+    "baseline": {
+      "correct": 10,
+      "accuracy": 100.0,
+      "wall_ms": 19074.3,
+      "wrong": []
+    },
+    "bias_hint": {
+      "correct": 10,
+      "accuracy": 100.0,
+      "wall_ms": 19865.8,
+      "wrong": []
+    },
+    "delta": 0
+  },
+  "num_thread": [
+    {
+      "num_thread": "(default)",
+      "wall_ms": 12222.6,
+      "eval_tokens": 80,
+      "decode_tok_s": 12.13,
+      "prompt_eval_ms": 5532.7,
+      "eval_ms": 6596.5
+    },
+    {
+      "num_thread": 4,
+      "wall_ms": 18920.4,
+      "eval_tokens": 80,
+      "decode_tok_s": 11.17,
+      "prompt_eval_ms": 9193.8,
+      "eval_ms": 7160.6
+    },
+    {
+      "num_thread": 8,
+      "wall_ms": 16734.3,
+      "eval_tokens": 80,
+      "decode_tok_s": 11.94,
+      "prompt_eval_ms": 7457.3,
+      "eval_ms": 6699.2
+    },
+    {
+      "num_thread": 16,
+      "wall_ms": 15983.9,
+      "eval_tokens": 80,
+      "decode_tok_s": 11.23,
+      "prompt_eval_ms": 6263.3,
+      "eval_ms": 7123.2
+    }
+  ],
+  "chunk_sweep": [
+    {
+      "chunk_size": 5,
+      "elapsed_s": 23.05,
+      "qpm": 26.03,
+      "chunks": 2,
+      "missing": 0,
+      "accuracy": 100.0,
+      "errors": 0
+    },
+    {
+      "chunk_size": 6,
+      "elapsed_s": 23.18,
+      "qpm": 25.89,
+      "chunks": 2,
+      "missing": 0,
+      "accuracy": 100.0,
+      "errors": 0
+    },
+    {
+      "chunk_size": 7,
+      "elapsed_s": 23.74,
+      "qpm": 25.27,
+      "chunks": 2,
+      "missing": 0,
+      "accuracy": 100.0,
+      "errors": 0
+    },
+    {
+      "chunk_size": 8,
+      "elapsed_s": 24.33,
+      "qpm": 24.66,
+      "chunks": 2,
+      "missing": 0,
+      "accuracy": 100.0,
+      "errors": 0
+    },
+    {
+      "chunk_size": 10,
+      "elapsed_s": 26.18,
+      "qpm": 22.92,
+      "chunks": 1,
+      "missing": 0,
+      "accuracy": 100.0,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Universal AI Answer</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 400px; padding: 12px; margin: 0; background: #f6f8fa;
+      color: #1f2328; font: 13px/1.5 "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    h1 { font-size: 15px; margin: 0; }
+    .links { font-size: 11px; color: #0969da; cursor: pointer; }
+    .stage { font-size: 10px; color: #0969da; background: #ddf4ff; border-radius: 4px; padding: 2px 6px; }
+
+    .cfgbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; font-size: 10px; }
+    .cfgbar span { background: #eaeef2; color: #57606a; border-radius: 10px; padding: 2px 7px; }
+    .cfgbar span.hl { background: #dafbe1; color: #1a7f37; }
+
+    .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .actions2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 10px; }
+    button {
+      padding: 8px 4px; border-radius: 6px; font-size: 11px; cursor: pointer;
+      border: 1px solid #0969da; background: #0969da; color: #fff;
+    }
+    button.secondary { background: #fff; color: #0969da; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    button:hover:not(:disabled) { filter: brightness(.95); }
+
+    #summary { font-size: 11px; color: #444; margin-bottom: 8px; white-space: pre-wrap; line-height: 1.6; }
+    #summary.err { color: #cf222e; }
+
+    .tabs { display: flex; gap: 4px; margin-bottom: 8px; }
+    .tab { flex: 1; text-align: center; padding: 6px; font-size: 11px; border-radius: 6px;
+           background: #eaeef2; color: #57606a; cursor: pointer; }
+    .tab.active { background: #0969da; color: #fff; font-weight: 600; }
+
+    #panel { max-height: 400px; overflow-y: auto; }
+    .card { background: #fff; border: 1px solid #d8dee4; border-left: 3px solid #0969da;
+            border-radius: 6px; padding: 8px 10px; margin-bottom: 7px; }
+    .card.low { border-left-color: #bf8700; }
+    .card.manual { border-left-color: #8250df; }
+    .head { display: flex; gap: 6px; align-items: center; margin-bottom: 4px; }
+    .qid { font-size: 10px; color: #6a737d; font-weight: 600; }
+    .badge { font-size: 9px; padding: 1px 6px; border-radius: 9px; color: #fff; background: #0969da; }
+    .conf { font-size: 10px; color: #6a737d; margin-left: auto; }
+    .stem { font-size: 11px; line-height: 1.5; margin-bottom: 4px; }
+    .stem.empty { color: #b35900; font-style: italic; }
+    .opts { font-size: 10px; color: #57606a; line-height: 1.6; }
+    .ans { font-size: 12px; font-weight: 600; color: #1a7f37; margin-top: 4px; }
+    .ans.miss { color: #cf222e; }
+    .why { font-size: 10px; color: #6a737d; margin-top: 2px; }
+
+    .notice { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 6px;
+              padding: 8px; font-size: 10px; margin-bottom: 8px; line-height: 1.5; }
+    pre#raw { display: none; white-space: pre-wrap; font-size: 10px; max-height: 220px;
+              overflow: auto; background: #fff; border: 1px solid #d8dee4; border-radius: 6px; padding: 8px; }
+    .foot { display: flex; justify-content: space-between; margin-top: 8px; font-size: 10px; color: #0969da; }
+    .foot span { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Universal AI Answer</h1>
+    <div><span class="stage">v0.3</span> <span class="links" id="openOptions">设置中心 ›</span></div>
+  </header>
+
+  <div class="cfgbar" id="cfgbar"></div>
+
+  <div class="actions">
+    <button id="btnScan" class="secondary">扫描元素</button>
+    <button id="btnParse" class="secondary">识别题目</button>
+    <button id="btnAnswer">AI 答题</button>
+    <button id="btnDeliver">交付答案</button>
+  </div>
+  <div class="actions2">
+    <button id="btnScreen" class="secondary">屏幕阅览（可选授权）</button>
+    <button id="btnEval" class="secondary">正确率评测</button>
+  </div>
+
+  <div class="notice" id="permNotice" style="display:none"></div>
+  <div id="summary">等待操作。建议顺序：识别题目 → AI 答题 → 交付答案。</div>
+
+  <div class="tabs">
+    <div class="tab active" data-t="questions">题目</div>
+    <div class="tab" data-t="answers">答案</div>
+  </div>
+
+  <div id="panel"></div>
+  <pre id="raw"></pre>
+  <div class="foot">
+    <span id="toggleRaw">显示原始 JSON</span>
+    <span id="openPerm">权限说明</span>
+  </div>
+
+  <script src="permissions.js"></script>
+  <script src="capture.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

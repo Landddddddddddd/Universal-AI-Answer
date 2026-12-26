@@ -1,0 +1,56 @@
+{
+  "measured_at": "2026-12-25",
+  "model": "qwen2.5:1.5b",
+  "scope": "仅 10 道判断题（volume60.json q35-q44）的提示词/输出格式诊断，不是整卷验收，不可据此推断全卷正确率",
+  "purpose": "区分 1.5b 判断题 40% 正确率的根因是输出格式/提示词语义歧义，还是小模型能力不足",
+  "tool": "backend/tools/diag_tf_prompt.py",
+  "evaluation": "Ollama /api/chat 原生接口，format=json，num_ctx=2048，keep_alive=10m；逐题按 option_id 与 gold 精确比对",
+  "variants": [
+    {
+      "id": "A",
+      "name": "hybrid 生产 tuple 格式",
+      "correct": 3,
+      "total": 10,
+      "accuracy_percent": 30.0,
+      "missing": 4,
+      "wrong": ["q35", "q36", "q37", "q38", "q39", "q42", "q44"],
+      "raw_head": "{\"a\":[[\"q38\",\"B\"],[\"q40\",\"B\"],[\"q41\",\"A\"],[\"q42\",\"B\"],[\"q43\",\"B\"],[\"q44\",\"B\"]]}",
+      "note": "10 题仅输出 6 条，漏答 4 题；tuple 格式对 1.5b 不稳定"
+    },
+    {
+      "id": "B",
+      "name": "标准 JSON compact 格式",
+      "correct": 7,
+      "total": 10,
+      "accuracy_percent": 70.0,
+      "missing": 0,
+      "wrong": ["q39", "q42", "q44"],
+      "raw_head": "{\"answers\": [{\"question_id\": \"q35\", \"answer\": [\"B\"]}, ...]}",
+      "note": "无漏答；错题为基础常识题（水沸点 100℃、dog 复数 dogs、皮肤是最大器官）"
+    },
+    {
+      "id": "C",
+      "name": "tuple + 判断题 A/B 语义澄清",
+      "correct": 5,
+      "total": 10,
+      "accuracy_percent": 50.0,
+      "missing": 2,
+      "wrong": ["q35", "q36", "q37", "q40", "q44"],
+      "raw_head": "{\"a\":[[\"q36\",\"B\"],[\"q37\",\"A\"],...]}",
+      "note": "显式说明 A=正确/B=错误 后仍漏答 2 题，tuple 格式问题未被语义澄清消除"
+    },
+    {
+      "id": "D",
+      "name": "完整提示词（含 confidence/explanation）",
+      "correct": 7,
+      "total": 10,
+      "accuracy_percent": 70.0,
+      "missing": 0,
+      "wrong": ["q37", "q42", "q44"],
+      "raw_head": "{\"answers\":[{\"question_id\":\"q35\",\"answer\":[\"B\"],\"confidence\":0.92,\"explanation\":\"根据一般常识，地球的体积确实比太阳系中的其他行星（如火星、木星等）要大。因此判断正确。\"},...]}",
+      "note": "q35 的 explanation 得出「判断正确」却输出 B（错误），存在解释与答案自相矛盾"
+    }
+  ],
+  "conclusion": "输出格式对 1.5b 有显著影响（tuple 30% → 标准 JSON 70%），但即便最优格式也只有 70%，距 90% 门槛仍差 2 题；错题集中在基础常识，且出现解释与答案矛盾，属小模型能力不足而非单纯的提示词/解析问题。1.5b 不可用。",
+  "boundary": "原计划追加的『1.5b 标准 JSON 全卷整卷对照』被用户中断，未产生结果，不作推测；1.5b 的整卷结论仍以已落盘的冷态 81.67% / 热态 78.33% 两次 FAIL 为准。"
+}

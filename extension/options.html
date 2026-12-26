@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>UAA 设置中心</title>
+  <style>
+    :root {
+      --bg: #f6f8fa; --card: #fff; --border: #d8dee4; --text: #1f2328;
+      --muted: #656d76; --accent: #0969da; --danger: #cf222e;
+      --warn-bg: #fff8c5; --ok: #1a7f37;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 20px 60px; background: var(--bg);
+      color: var(--text); font: 14px/1.6 "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .sub { color: var(--muted); margin-bottom: 22px; font-size: 13px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 18px 20px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 15px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+    .card .desc { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+    .tag { font-size: 11px; padding: 1px 7px; border-radius: 10px; background: #ddf4ff; color: #0969da; }
+    .tag.both { background: #dafbe1; color: var(--ok); }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+    .row > label.lbl { min-width: 130px; font-weight: 600; font-size: 13px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt {
+      border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px;
+      cursor: pointer; background: #fff; font-size: 13px; min-width: 120px;
+      transition: all .15s;
+    }
+    .opt:hover { border-color: var(--accent); }
+    .opt.active { border-color: var(--accent); background: #ddf4ff; font-weight: 600; }
+    .opt small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; margin-top: 2px; }
+
+    select, input[type="text"], input[type="password"], input[type="number"] {
+      border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px;
+      font-size: 13px; background: #fff; color: var(--text); max-width: 100%;
+    }
+    input[type="text"], input[type="password"] { width: 320px; }
+    input[type="number"] { width: 100px; }
+
+    .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .switch input { width: 16px; height: 16px; }
+
+    .notice {
+      background: var(--warn-bg); border: 1px solid #d4a72c; border-radius: 8px;
+      padding: 10px 12px; font-size: 12px; margin-top: 10px; line-height: 1.6;
+    }
+    .notice b { color: #7d4e00; }
+    .notice ul { margin: 6px 0 0; padding-left: 20px; }
+
+    button.btn {
+      border: 1px solid var(--accent); background: var(--accent); color: #fff;
+      border-radius: 6px; padding: 8px 14px; cursor: pointer; font-size: 13px;
+    }
+    button.btn.ghost { background: #fff; color: var(--accent); }
+    button.btn.warn { background: #fff; color: var(--danger); border-color: var(--danger); }
+    button.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+    .status { font-size: 12px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+    .status.ok { color: var(--ok); } .status.err { color: var(--danger); }
+
+    .footer { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+    .pill { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #eaeef2; color: var(--muted); }
+
+    .qgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 10px; }
+    .qitem { border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; }
+    .qitem b { display: block; margin-bottom: 6px; font-size: 12px; }
+    .qitem select { width: 100%; }
+
+    .profile-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .profile-fields label { font-size: 12px; display: block; }
+    .profile-fields input { width: 100%; }
+
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 40px; }
+      .row > label.lbl { min-width: 100%; }
+      input[type="text"], input[type="password"] { width: 100%; }
+      .opt { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Universal AI Answer · 设置中心</h1>
+  <div class="sub">每一组「既可以 A 又可以 B」都已实现为两条可选路径。修改即时生效；涉及权限的选项会先告知再申请。</div>
+
+  <!-- 1. 识别范围 -->
+  <div class="card">
+    <h2>1. 识别范围 <span class="tag">三档全做 · 用户选</span></h2>
+    <div class="desc">决定插件在多大范围内识别题目。扩大范围需要额外权限，见下方告知。</div>
+    <div class="row">
+      <label class="lbl">范围</label>
+      <div class="opts" id="scopeOpts">
+        <div class="opt" data-v="tab">单个页面<small>仅当前标签页 · 默认</small></div>
+        <div class="opt" data-v="site">当前应用/站点<small>同一域名的所有标签页</small></div>
+        <div class="opt" data-v="all">所有页面<small>全部标签页 · 需最高权限</small></div>
+      </div>
+    </div>
+    <div class="notice" id="scopeNotice" style="display:none"></div>
+    <div class="status" id="scopeStatus"></div>
+  </div>
+
+  <!-- 2. 交卷 -->
+  <div class="card">
+    <h2>2. 自动交卷 <span class="tag both">开关 · 两种都支持</span></h2>
+    <div class="desc">关闭时只填写、由你手动交卷；开启时填写完成后自动提交（仍需本次确认 + 站点白名单）。</div>
+    <div class="row">
+      <label class="lbl">自动交卷</label>
+      <label class="switch"><input type="checkbox" id="autoSubmit"> 允许自动点击提交</label>
+    </div>
+    <div class="row">
+      <label class="lbl">站点白名单</label>
+      <input type="text" id="siteWhitelist" placeholder="例：127.0.0.1:8080, example.com（留空=仅本次确认后生效）">
+    </div>
+    <div class="notice"><b>权限与风险告知：</b>自动交卷会触发页面提交动作。仅用于你明确有权操作的练习、模拟卷与问卷；不用于正式考试、受监考测评或任何需要绕过平台规则的场景。系统不处理验证码、不做反检测规避。</div>
+  </div>
+
+  <!-- 3. 答案交付 -->
+  <div class="card">
+    <h2>3. 答案交付方式 <span class="tag both">两条路径都做 · 用户选</span></h2>
+    <div class="desc">两种模式共用同一份答案数据，切换无需重新答题。</div>
+    <div class="row">
+      <label class="lbl">交付方式</label>
+      <div class="opts" id="deliveryOpts">
+        <div class="opt" data-v="auto">自动操作填写<small>写回页面控件并校验</small></div>
+        <div class="opt" data-v="manual">只提供答案<small>列出答案/解析，你自己填</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 取题通道 -->
+  <div class="card">
+    <h2>4. 取题通道 <span class="tag both">两条通道都做 · 用户选</span></h2>
+    <div class="desc">「不用拖文件就能看到题」：插件直接读页面结构并送到本机模型；图片题/非 DOM 界面可选用屏幕阅览。</div>
+    <div class="row">
+      <label class="lbl">通道</label>
+      <div class="opts" id="captureModeOpts">
+        <div class="opt" data-v="dom">页面结构抓取<small>DOM 文本 → 结构化题目 · 默认</small></div>
+        <div class="opt" data-v="screen">屏幕阅览<small>用户主动共享屏幕 → 捕获一帧</small></div>
+      </div>
+    </div>
+    <div class="row">
+      <label class="lbl">屏幕阅览授权</label>
+      <label class="switch"><input type="checkbox" id="screenReview"> 允许使用屏幕捕获</label>
+      <button class="btn ghost" id="btnPermScreen">查看/申请权限</button>
+    </div>
+    <div class="notice" id="screenNotice"><b>权限与风险告知：</b>屏幕捕获每次都由你在浏览器原生选择器中主动选择共享对象并确认，插件不会静默截屏、无法控制系统级鼠标键盘。画面仅保存在本机；当前本地模型为纯文本模型，未配置视觉模型时只保存预览、不做识别。</div>
+  </div>
+
+  <!-- 5. 模型来源 -->
+  <div class="card">
+    <h2>5. 模型来源 <span class="tag both">两条通道都做 · 用户选</span></h2>
+    <div class="desc">本地免费模型无需账号/密钥/实名；自带 Key 由后端代理调用，题目会发往你填写的外部端点。</div>
+    <div class="row">
+      <label class="lbl">来源</label>
+      <div class="opts" id="providerOpts">
+        <div class="opt" data-v="ollama">本地免费模型<small>Ollama · 数据不出本机 · 默认</small></div>
+        <div class="opt" data-v="byok">自带 API Key<small>OpenAI 兼容端点 · 更强模型</small></div>
+      </div>
+    </div>
+    <div class="row">
+      <label class="lbl">可用模型</label>
+      <select id="modelSelect"></select>
+      <button class="btn ghost" id="btnRefreshModels">刷新列表</button>
+    </div>
+    <div id="byokFields" style="display:none">
+      <div class="row"><label class="lbl">端点 Base URL</label>
+        <input type="text" id="byokBase" placeholder="https://.../v1"></div>
+      <div class="row"><label class="lbl">API Key</label>
+        <input type="password" id="byokKey" placeholder="只存本机后端，不进插件前端"></div>
+      <div class="row"><label class="lbl">模型名</label>
+        <input type="text" id="byokModel" placeholder="例如 gpt-4o / deepseek-chat"></div>
+      <div class="notice"><b>数据流向告知：</b>启用自带 Key 后，题目文本、选项与画像会发送到你填写的外部端点。API Key 仅写入本机后端配置文件，绝不会出现在插件前端代码中。可随时切回本地模型。</div>
+    </div>
+    <div class="row">
+      <label class="lbl">答题类型</label>
+      <select id="examMode">
+        <option value="true">测试类（只靠推理，禁止搜题）</option>
+        <option value="false">问卷类（可自由发挥/按喜好）</option>
+      </select>
+      <span class="pill">并发/分块等速度参数在第 6 项统一管理</span>
+    </div>
+    <div class="footer">
+      <button class="btn ghost" id="btnHealth">检测后端</button>
+      <button class="btn ghost" id="btnEval">跑正确率评测</button>
+      <span class="status" id="backendStatus"></span>
+    </div>
+    <div class="status" id="evalStatus"></div>
+  </div>
+
+  <!-- 6. 速度达标方案 -->
+  <div class="card">
+    <h2>6. 速度达标方案 <span class="tag both">五档全做 · 可实测验收</span></h2>
+    <div class="desc">目标：一小时限时题量的卷子在 2 分钟内高质量做完。五档均为可运行的真实配置，切换后立即生效；达标与否只认 60 题整卷实测 + 重复验收 PASS 率，不用小样本外推。正确率门槛 90% 是硬门槛，快但不准一律判 FAIL。</div>
+    <div class="row">
+      <label class="lbl">速度档位</label>
+      <div class="opts" id="speedPresetOpts">
+        <div class="opt" data-v="quality">质量优先<small>完整提示词+解析 · 最慢 · 对照基线</small></div>
+        <div class="opt" data-v="balanced">均衡<small>标准格式 · 正确率最稳 93.33% · 用时 126–129s 偏慢</small></div>
+        <div class="opt" data-v="turbo">大分块<small>整卷实测 FAIL：122.3s / 88.33% · 反例对照</small></div>
+        <div class="opt" data-v="slim">紧凑极速<small>66–80s 很快 · 但正确率 86.67% 不达标</small></div>
+        <div class="opt" data-v="hybrid">按题型分流（推荐默认 · 当前最优）<small>累计 16 次 13 PASS（81.2%）：57–202s / 最低 91.67%，加固后仍有 CPU 长尾噪声，未稳定达标</small></div>
+      </div>
+    </div>
+    <div class="row">
+      <label class="lbl">卷子题量</label>
+      <input type="number" id="volQuestions" min="1" max="300" value="60">
+      <label class="lbl">目标用时(秒)</label>
+      <input type="number" id="targetSec" min="10" max="3600" value="120">
+      <button class="btn ghost" id="btnSpeedTarget">换算门槛 / 保存</button>
+    </div>
+    <div class="status" id="speedTargetText"></div>
+    <div class="row" style="margin-top:8px">
+      <label class="lbl">高级参数</label>
+      <span style="font-size:12px">并发</span><input type="number" id="advConcurrency" min="1" max="32" value="1" style="width:70px">
+      <span style="font-size:12px">分块</span><input type="number" id="advChunk" min="1" max="30" value="5" style="width:70px">
+      <span style="font-size:12px">上下文</span><input type="number" id="advCtx" min="512" max="32768" step="512" value="2048" style="width:95px">
+      <button class="btn ghost" id="btnAdvApply">应用自定义参数</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <label class="lbl">模型驻留</label>
+      <select id="advKeepAlive" style="width:130px">
+        <option value="10m">10 分钟（省内存）</option>
+        <option value="60m">60 分钟（默认）</option>
+        <option value="-1">常驻（不卸载）</option>
+      </select>
+      <button class="btn ghost" id="btnKeepAlive">应用驻留</button>
+      <button class="btn ghost" id="btnSpeedWarmup">预热模型</button>
+      <span style="font-size:12px" id="warmupStatus"></span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn" id="btnSpeedVerify">跑整卷验收（真实 60 题）</button>
+      <button class="btn ghost" id="btnSpeedBench">跑吞吐基准（25 题）</button>
+      <button class="btn ghost" id="btnSpeedReport">查看实测报告</button>
+    </div>
+    <div class="status" id="speedStatus"></div>
+    <div id="speedResult" style="margin-top:10px;font-size:12px;line-height:1.7"></div>
+    <div class="notice"><b>运行与权限告知：</b>验收会在本机 CPU 上连续推理 60 道自编题目，约 1~2 分钟，期间本机可能变慢。题目由项目自主编写且只保存在本机，<b>不会联网搜题、不会上传题目到外部服务</b>（除非你在第 5 项切换为「自带 API Key」，那时题目会发往你填写的端点）。切换速度档位不需要任何新的浏览器权限。</div>
+  </div>
+
+  <!-- 7. 问卷策略与画像 -->
+  <div class="card">
+    <h2>7. 问卷作答策略 <span class="tag both">两条策略 + 两种画像来源都做</span></h2>
+    <div class="row">
+      <label class="lbl">作答策略</label>
+      <div class="opts" id="strategyOpts">
+        <div class="opt" data-v="free">自由发挥<small>模型自行给出合理回答</small></div>
+        <div class="opt" data-v="profile">按我的喜好<small>注入画像后作答</small></div>
+      </div>
+    </div>
+    <div class="row">
+      <label class="lbl">画像来源</label>
+      <div class="opts" id="profileSourceOpts">
+        <div class="opt" data-v="manual">我自己设置<small>直接填写偏好字段</small></div>
+        <div class="opt" data-v="interactive">主动了解我<small>回答一组引导问题</small></div>
+      </div>
+    </div>
+
+    <div id="manualFields">
+      <div class="desc" style="margin-top:12px">画像只影响表达风格与一般偏好（详略、口吻、量表倾向等），不预设政治立场、不存储真实身份信息。</div>
+      <div class="profile-fields" id="profileInputs"></div>
+    </div>
+
+    <div id="interactiveFields" style="display:none">
+      <div class="desc" style="margin-top:12px">回答下列问题（可全部跳过），系统会归纳成画像；全部在本机处理。</div>
+      <div class="qgrid" id="discoveryGrid"></div>
+      <button class="btn ghost" id="btnLearn" style="margin-top:10px">生成我的画像</button>
+    </div>
+    <div class="status" id="profileStatus"></div>
+  </div>
+
+  <!-- 保存 -->
+  <div class="card">
+    <h2>保存设置</h2>
+    <div class="footer">
+      <button class="btn" id="btnSave">保存全部设置</button>
+      <button class="btn ghost" id="btnReset">恢复默认</button>
+      <span class="pill" id="versionPill">v0.5.0</span>
+    </div>
+    <div class="status" id="saveStatus"></div>
+  </div>
+</div>
+
+<script src="permissions.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

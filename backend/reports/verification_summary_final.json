@@ -1,0 +1,395 @@
+{
+  "measured_at": "2026-11-28 15:55:31",
+  "target": {
+    "volume": 60,
+    "seconds": 120.0,
+    "accuracy_percent": 90.0
+  },
+  "runs": [
+    {
+      "name": "slim_fixed_run1",
+      "verdict": "FAIL",
+      "measured_s": 79.73,
+      "margin_s": 40.27,
+      "accuracy_percent": 86.67,
+      "correct": 52,
+      "total": 60,
+      "throughput_qpm": 45.15,
+      "missing": 1,
+      "errors": 0,
+      "wrong_count": 8,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q28",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "A"
+          ]
+        },
+        {
+          "question_id": "q31",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "C"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q46",
+          "type": "fill_blank",
+          "gold": [
+            "1024"
+          ],
+          "got": [
+            "10000000000"
+          ]
+        },
+        {
+          "question_id": "q56",
+          "type": "short_answer",
+          "gold": [],
+          "got": []
+        },
+        {
+          "question_id": "q58",
+          "type": "short_answer",
+          "gold": [],
+          "got": [
+            "继续加热时，水分子的平均动能不变，但水分子的无规则运动加剧，导致水沸腾后温度不再升高。"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "slim",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 84.4
+    },
+    {
+      "name": "slim_fixed_run2",
+      "verdict": "FAIL",
+      "measured_s": 66.82,
+      "margin_s": 53.18,
+      "accuracy_percent": 86.67,
+      "correct": 52,
+      "total": 60,
+      "throughput_qpm": 53.88,
+      "missing": 1,
+      "errors": 0,
+      "wrong_count": 8,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q28",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "A"
+          ]
+        },
+        {
+          "question_id": "q31",
+          "type": "multiple_choice",
+          "gold": [
+            "A",
+            "C"
+          ],
+          "got": [
+            "C"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q46",
+          "type": "fill_blank",
+          "gold": [
+            "1024"
+          ],
+          "got": [
+            "10000000000"
+          ]
+        },
+        {
+          "question_id": "q56",
+          "type": "short_answer",
+          "gold": [],
+          "got": []
+        },
+        {
+          "question_id": "q58",
+          "type": "short_answer",
+          "gold": [],
+          "got": [
+            "继续加热时，水分子的平均动能不变，但水分子的无规则运动加剧，导致水沸腾后温度不再升高。"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "slim",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": true,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 68.9
+    },
+    {
+      "name": "balanced_hardened_run1",
+      "verdict": "FAIL",
+      "measured_s": 126.58,
+      "margin_s": -6.58,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 28.44,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q42",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "balanced",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 130.8
+    },
+    {
+      "name": "balanced_hardened_run2",
+      "verdict": "FAIL",
+      "measured_s": 129.18,
+      "margin_s": -9.18,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "throughput_qpm": 27.87,
+      "missing": 0,
+      "errors": 0,
+      "wrong_count": 4,
+      "wrong_questions": [
+        {
+          "question_id": "q13",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "D"
+          ]
+        },
+        {
+          "question_id": "q23",
+          "type": "single_choice",
+          "gold": [
+            "C"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q38",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        },
+        {
+          "question_id": "q42",
+          "type": "true_false",
+          "gold": [
+            "A"
+          ],
+          "got": [
+            "B"
+          ]
+        }
+      ],
+      "config": {
+        "speed_preset": "balanced",
+        "provider": "ollama",
+        "model": "qwen2.5:3b",
+        "compact_prompt": true,
+        "compact_answer_format": false,
+        "use_json_format": true,
+        "use_native_api": true,
+        "num_ctx": 2048,
+        "max_tokens": 0,
+        "concurrency": 1,
+        "chunk_size": 5
+      },
+      "wall_s_including_warmup": 133.5
+    }
+  ],
+  "stability": {
+    "slim": {
+      "runs": 2,
+      "pass_count": 0,
+      "pass_rate_percent": 0.0,
+      "time": {
+        "mean_s": 73.28,
+        "min_s": 66.82,
+        "worst_s": 79.73,
+        "max_margin_s": 40.27
+      },
+      "accuracy": {
+        "mean_percent": 86.67,
+        "min_percent": 86.67,
+        "max_percent": 86.67
+      },
+      "all_pass": false
+    },
+    "balanced": {
+      "runs": 2,
+      "pass_count": 0,
+      "pass_rate_percent": 0.0,
+      "time": {
+        "mean_s": 127.88,
+        "min_s": 126.58,
+        "worst_s": 129.18,
+        "max_margin_s": -9.18
+      },
+      "accuracy": {
+        "mean_percent": 93.33,
+        "min_percent": 93.33,
+        "max_percent": 93.33
+      },
+      "all_pass": false
+    }
+  },
+  "note": "严格串行；每次 verify 内部独立 warmup 隔离冷启动；临时配置不落盘。"
+}
