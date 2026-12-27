@@ -85,6 +85,7 @@ def main():
     p_fast = load(REPORTS / "verification_summary_faster_model.json")
     p_diag = load(REPORTS / "diag_tf_prompt_1_5b.json")
     p_hard = load(REPORTS / "verification_summary_hardened.json")
+    p_cpu = load(REPORTS / "verification_summary_cpu_options.json")
 
     env = matrix.get("environment", {})
     t = matrix.get("target", {})
@@ -204,6 +205,10 @@ def main():
         # 加固后（keep_alive=60m + 启动预热）的 3 次同档位整卷验收并入累计口径，
         # 分层数值与配置差异在下文「冷启动加固实验」中单独列出。
         hyb_all += [("加固后", r) for r in p_hard.get("runs", [])]
+    if p_cpu:
+        # 仅逐字段等于 hybrid 默认配置的基线对照并入累计口径；
+        # 自定义 overrides 的 chunk8/chunk10/fixedtok 探针不计入。
+        hyb_all += [("参数对照基线", r) for r in p_cpu.get("runs", [])]
     hyb_n = len(hyb_all)
     hyb_pass = sum(1 for _, r in hyb_all if r["verdict"] == "PASS")
     hyb_rate = round(hyb_pass / hyb_n * 100, 1) if hyb_n else 0.0
@@ -225,7 +230,8 @@ def main():
           f"给出过「稳定达标」的结论；改用真实 HTTP 端点 `POST /speed/verify` 后累计追加 10 次回归："
           "158.13 秒 FAIL、93.53 / 89.85 秒 PASS，双分支 warmup 修复后 117.85 / 99.70 / 60.03 秒 PASS，"
           "隔天冷启动 run7 125.02 秒 FAIL，随后热态 run8 / run9 / run10 为 62.15 / 57.48 / 58.74 秒 PASS；"
-          "冷启动加固（`keep_alive=60m` + 后端启动预热）后追加 3 次：202.0 秒 FAIL、102.69 / 66.61 秒 PASS。"
+          "冷启动加固（`keep_alive=60m` + 后端启动预热）后追加 3 次：202.0 秒 FAIL、102.69 / 66.61 秒 PASS；"
+          "CPU 参数排查的同配置基线对照 2 次：84.04 / 53.41 秒 PASS。"
           f"样本从 3 次扩到 {hyb_n} 次后，"
           f"PASS 率由 100% 降到 {hyb_rate}%，最慢一次超出 120 秒门槛 {round(hyb_worst - 120.0, 2)} 秒，"
           "三次 FAIL 分别超出 38.13 / 5.02 / 82.0 秒。")
@@ -312,13 +318,47 @@ def main():
           f"（{sc.get('after_hardening', {}).get('pass_rate_percent')}%，{sc.get('after_hardening', {}).get('range_s')} 秒）；"
           f"跨配置累计 {sc.get('combined', {}).get('runs')} 次 "
           f"{sc.get('combined', {}).get('pass')} PASS / {sc.get('combined', {}).get('fail')} FAIL"
-          f"（{sc.get('combined', {}).get('pass_rate_percent')}%，{sc.get('combined', {}).get('range_s')} 秒）。")
+          f"（{sc.get('combined', {}).get('pass_rate_percent')}%，{sc.get('combined', {}).get('range_s')} 秒；"
+          "此为加固前后分层对比口径，不含随后参数排查的同配置基线对照 2 次，全量累计见第六节）。")
         A("")
         A(f"- **结论**：{p_hard.get('conclusion')}")
         A(f"- **边界**：{p_hard.get('boundary')}")
         A("")
         A("证据：`reports/verification_summary_hardened.json` 与 "
           "`reports/verifications/faster_qwen2_5_3b_{cold_1,warm_2,warm_3}_hardened.json`。")
+    A("")
+
+    if p_cpu:
+        op = p_cpu.get("options_probe", {})
+        bl = op.get("baseline", {})
+        ov = op.get("overrides_range", {})
+        A("### CPU 推理参数排查（阴性结果，生产配置不变）")
+        A("")
+        A(f"目的：{p_cpu.get('purpose')}")
+        A("")
+        A("**单块受控探针**（固定生产 hybrid 提示词，choice 5 题 tuple 分支 + text 5 题标准 JSON 分支，每配置重复 2 次）：")
+        A("")
+        A(f"- 基线（默认线程/批大小、`num_ctx=2048`）：choice 墙钟 {bl.get('choice_wall_ms')} ms，其中 `prompt_eval` 仅 {bl.get('choice_prompt_ms')} ms、`eval` {bl.get('choice_eval_ms')} ms；"
+          f"text 墙钟 {bl.get('text_wall_ms')} ms（`prompt_eval` {bl.get('text_prompt_ms')} ms）。")
+        A(f"- 显式覆盖 `num_thread` / `num_batch` / `num_ctx` 后：choice 墙钟 {ov.get('choice_wall_ms')} ms、`prompt_eval` {ov.get('choice_prompt_ms')} ms；"
+          f"text 墙钟 {ov.get('text_wall_ms')} ms。**根因是改动 options 指纹破坏了 Ollama 跨请求的 KV 前缀缓存复用**，"
+          "而 `eval_duration` 各变体差异有限，说明不存在可挖的线程/批大小最优解。保持默认值为最优。")
+        A("")
+        A("**整卷对照**（`POST /speed/verify`，全部落盘完整响应）：")
+        A("")
+        A("| 变体 | overrides | 结论 | 用时 | 正确率 | 缺答 | 块数 |")
+        A("|---|---|---|---|---|---|---|")
+        for r in p_cpu.get("runs", []):
+            A(f"| 基线 #{r['name'].split('#')[-1]} | 无（默认 hybrid） | {r['verdict']} | {r['measured_s']}s | {r['accuracy_percent']}% | {r['missing_answers']} | 13 |")
+        for r in p_cpu.get("param_probes", []):
+            A(f"| {r['variant']} | `{json.dumps(r['overrides'])}` | {r['verdict']} | {r['measured_s']}s | {r['accuracy_percent']}% | {r['missing_answers']} | {r['chunks']} |")
+        A("")
+        A(f"- **对照判定**：{p_cpu.get('control_conclusion')}")
+        A(f"- **累计口径**：{p_cpu.get('cumulative_note')}")
+        A(f"- **边界**：{p_cpu.get('boundary')}")
+        A("")
+        A("证据：`reports/probe_cpu_options.json`、`reports/verification_summary_cpu_options.json` 与 "
+          "`reports/verifications/param_*.json`。")
     A("")
 
     # 对比表只用「最终代码状态」的有效数据，避免把已修复的 bug 与已回退的
@@ -378,7 +418,7 @@ def main():
     A("| 整卷 226 秒 | Ollama 偶发 `500`，错误块被上层拆半重试级联成 1+2+4 个请求 | `ai_service._one_chunk` 对 5xx/网络抖动做**同块立即重试 1 次**，成功则零额外请求 | MockTransport 三场景：500→成功仅 2 请求、正常路径 1 请求、持续故障正确报错 |")
     A("| 紧凑格式正确率虚低到 75% | 3B 模型对多选/判断输出嵌套数组 `[\"q\",[\"A\",\"D\"]]`，旧解析 `str()` 成 `\"['A', 'D']\"` 一个字符串 | `_expand_answer` 递归展开 + `ast.literal_eval` 字符串字面量兜底，并保留标准格式回退 | 5 种形态单元验证 PASS；整卷正确率 75% → 86.67% |")
     A("| 紧凑格式速度只快 6 秒 | 解析失败触发大量拆半重试 | 同上，解析成功后不再级联重试 | 整卷 107.69s → 66.82~79.73s |")
-    A("| 速度与正确率各差一口气 | `slim` 快但正确率 86.67%，`balanced` 准但用时 126–129s | 新增 `hybrid`：按题型分流，选择题用紧凑格式、文本题用标准格式 | 44/16 分流隔离 PASS；整卷双门槛多次 PASS，但累计 16 次中 3 次超时（158.13s / 125.02s 冷态首跑，202.0s 加固后热态长尾） |")
+    A(f"| 速度与正确率各差一口气 | `slim` 快但正确率 86.67%，`balanced` 准但用时 126–129s | 新增 `hybrid`：按题型分流，选择题用紧凑格式、文本题用标准格式 | 44/16 分流隔离 PASS；整卷双门槛多次 PASS，但累计 {hyb_n} 次中 {hyb_n - hyb_pass} 次超时（158.13s / 125.02s 冷态首跑，202.0s 加固后热态长尾） |")
     A("")
     A("> 边界如实保留：加固**没有**消除标准格式的正常波动，也**没有**把紧凑格式的正确率推过 90%；"
       "最终达标靠的是「按题型选格式」的结构性组合，而非任何单一参数的魔法调优。")
@@ -458,7 +498,7 @@ def main():
     A("- 计时隔离冷启动（warmup 单独计时并排除）；验收只跑一次推理，正确率用纯函数 `evaluator.score` 判分，不重复计时。")
     A("- 简答题按关键词判分，答得过短或表述不同可能判错；报告如实列出全部错题，不做人工回改。")
     A("- 矩阵为 25 题快速卷，仅用于筛参数；**达标判定只认 60 题整卷，且认重复验收的 PASS 率**。")
-    A("- **累计样本口径**：`hybrid` 的全部整卷验收（CLI 串行套件 + 真实 HTTP 回归 + 冷启动加固后 3 次）合并统计 PASS 率与最差值；"
+    A("- **累计样本口径**：`hybrid` 的全部整卷验收（CLI 串行套件 + 真实 HTTP 回归 + 冷启动加固后 3 次 + CPU 参数排查的同配置基线对照 2 次）合并统计 PASS 率与最差值；"
       "早期「3 次全 PASS = 稳定达标」与「双分支 warmup 后 4/4 PASS」先后被 158.13 秒、125.02 秒、202.0 秒三次 FAIL 推翻，"
       "并按 warmup 时长拆出冷/热态分层、按加固前后拆出配置分层，修正后的结论见第六节。")
     A("- 纯 CPU 环境受系统负载影响，计时存在测量噪声；自编卷是**可复现的工程验收基准**，不等价于标准化能力认证。")

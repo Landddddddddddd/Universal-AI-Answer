@@ -337,6 +337,11 @@ async def speed_history():
     d_hard = load("verification_summary_hardened.json")
     if d_hard:
         hyb_runs += d_hard.get("runs", [])
+    # 参数对照中逐字段等于 hybrid 默认配置的基线验收并入累计口径；
+    # 自定义 overrides 的 chunk8/chunk10/fixedtok 不计入。
+    d_cpu = load("verification_summary_cpu_options.json")
+    if d_cpu:
+        hyb_runs += d_cpu.get("runs", [])
     hybrid_overall = None
     if hyb_runs:
         secs = [r["measured_s"] for r in hyb_runs]
@@ -356,7 +361,7 @@ async def speed_history():
         "stability": stability,
         "hybrid_overall": hybrid_overall,
         "recommended_preset": "hybrid",
-        "recommended_note": "hybrid 是当前最优档位（累计 16 次整卷验收 13 PASS / 3 FAIL，PASS 率 81.2%，57.48–202.0s；加固前 13 次 11 PASS/2 FAIL，加固后 keep_alive=60m + 启动预热 3 次 2 PASS/1 FAIL）。启动预热消除了模型卸载导致的冷态首跑，但 202.0s 长尾 FAIL 出现在已预热热态，属纯 CPU 计时噪声；仍以累计口径判定、暂不宣称稳定达标；请勿只引用早期全 PASS 的子集结论。",
+        "recommended_note": "hybrid 是当前最优档位（累计 18 次整卷验收 15 PASS / 3 FAIL，PASS 率 83.3%，53.41–202.0s；加固前 13 次 11 PASS/2 FAIL，加固后 keep_alive=60m + 启动预热 3 次 2 PASS/1 FAIL，参数排查同配置基线对照 2 次 2 PASS）。启动预热消除了模型卸载导致的冷态首跑，但 202.0s 长尾 FAIL 出现在已预热热态，属纯 CPU 计时噪声；推理参数调优经对照判定为阴性结果、生产配置不变；仍以累计口径判定、暂不宣称稳定达标；请勿只引用早期全 PASS 的子集结论。",
         "report_md": "docs/speed/REPORT.md",
     }
 

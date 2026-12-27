@@ -1,0 +1,630 @@
+{
+  "model": "qwen2.5:3b",
+  "keep_alive": "60m",
+  "repeats": 2,
+  "baseline_options": {
+    "temperature": 0.0,
+    "num_predict": 208,
+    "num_ctx": 2048
+  },
+  "results": [
+    {
+      "variant": "baseline",
+      "override": {},
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 2308.9,
+          "eval_ms_mean": 2187.4,
+          "prompt_ms_mean": 95.8,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 2218.3,
+              "total_ms": 2217.1,
+              "prompt_ms": 104.3,
+              "eval_ms": 2086.1,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2399.4,
+              "total_ms": 2398.3,
+              "prompt_ms": 87.4,
+              "eval_ms": 2288.8,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 5784.7,
+          "eval_ms_mean": 5110.4,
+          "prompt_ms_mean": 643.2,
+          "eval_count": 76,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 6477.5,
+              "total_ms": 6475.6,
+              "prompt_ms": 1195.2,
+              "eval_ms": 5243.6,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            },
+            {
+              "wall_ms": 5091.9,
+              "total_ms": 5090.6,
+              "prompt_ms": 91.3,
+              "eval_ms": 4977.2,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "thread=4",
+      "override": {
+        "num_thread": 4
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 6082.1,
+          "eval_ms_mean": 2311.6,
+          "prompt_ms_mean": 2722.9,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 9772.5,
+              "total_ms": 9771.0,
+              "prompt_ms": 5335.7,
+              "eval_ms": 2363.0,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2391.6,
+              "total_ms": 2390.2,
+              "prompt_ms": 110.1,
+              "eval_ms": 2260.2,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 6771.4,
+          "eval_ms_mean": 5480.2,
+          "prompt_ms_mean": 1248.8,
+          "eval_count": 76,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 8075.8,
+              "total_ms": 8074.8,
+              "prompt_ms": 2409.5,
+              "eval_ms": 5642.1,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            },
+            {
+              "wall_ms": 5466.9,
+              "total_ms": 5465.6,
+              "prompt_ms": 88.2,
+              "eval_ms": 5318.3,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "thread=8",
+      "override": {
+        "num_thread": 8
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5528.3,
+          "eval_ms_mean": 2240.1,
+          "prompt_ms_mean": 2109.1,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 8753.0,
+              "total_ms": 8752.1,
+              "prompt_ms": 4115.5,
+              "eval_ms": 2306.3,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2303.6,
+              "total_ms": 2302.2,
+              "prompt_ms": 102.6,
+              "eval_ms": 2173.9,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 6609.5,
+          "eval_ms_mean": 5533.6,
+          "prompt_ms_mean": 1042.3,
+          "eval_count": 76,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 7873.9,
+              "total_ms": 7872.5,
+              "prompt_ms": 1992.7,
+              "eval_ms": 5839.1,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            },
+            {
+              "wall_ms": 5345.2,
+              "total_ms": 5343.9,
+              "prompt_ms": 92.0,
+              "eval_ms": 5228.2,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "thread=12",
+      "override": {
+        "num_thread": 12
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5336.5,
+          "eval_ms_mean": 2308.0,
+          "prompt_ms_mean": 1981.3,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 8224.4,
+              "total_ms": 8222.3,
+              "prompt_ms": 3842.5,
+              "eval_ms": 2303.5,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2448.7,
+              "total_ms": 2448.1,
+              "prompt_ms": 120.1,
+              "eval_ms": 2312.5,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 6600.9,
+          "eval_ms_mean": 5590.5,
+          "prompt_ms_mean": 986.0,
+          "eval_count": 76,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 7444.2,
+              "total_ms": 7441.3,
+              "prompt_ms": 1863.2,
+              "eval_ms": 5554.8,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            },
+            {
+              "wall_ms": 5757.5,
+              "total_ms": 5754.3,
+              "prompt_ms": 108.7,
+              "eval_ms": 5626.1,
+              "eval_count": 73,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "thread=16",
+      "override": {
+        "num_thread": 16
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5335.9,
+          "eval_ms_mean": 2432.4,
+          "prompt_ms_mean": 1853.5,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 8157.3,
+              "total_ms": 8155.6,
+              "prompt_ms": 3584.7,
+              "eval_ms": 2494.4,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2514.6,
+              "total_ms": 2511.3,
+              "prompt_ms": 122.4,
+              "eval_ms": 2370.5,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 6910.3,
+          "eval_ms_mean": 5883.2,
+          "prompt_ms_mean": 945.2,
+          "eval_count": 72,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 7552.9,
+              "total_ms": 7551.7,
+              "prompt_ms": 1776.2,
+              "eval_ms": 5730.8,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            },
+            {
+              "wall_ms": 6267.7,
+              "total_ms": 6257.5,
+              "prompt_ms": 114.2,
+              "eval_ms": 6035.7,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "batch=128",
+      "override": {
+        "num_batch": 128
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5654.8,
+          "eval_ms_mean": 2276.4,
+          "prompt_ms_mean": 2256.8,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 8692.4,
+              "total_ms": 8686.7,
+              "prompt_ms": 4404.3,
+              "eval_ms": 2226.1,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2617.1,
+              "total_ms": 2611.0,
+              "prompt_ms": 109.2,
+              "eval_ms": 2326.8,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 7143.2,
+          "eval_ms_mean": 6090.4,
+          "prompt_ms_mean": 1006.1,
+          "eval_count": 92,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 8727.0,
+              "total_ms": 8724.8,
+              "prompt_ms": 1936.1,
+              "eval_ms": 6731.0,
+              "eval_count": 92,
+              "prompt_count": 311,
+              "sample": "{\"answers\": [{\"question_id\": \"q45\", \"answer\": [\"北京\"]}, {\"question_id\": \"q46\", \"answer\": [\"1024\"]}, {\"question_id\": \"q47\""
+            },
+            {
+              "wall_ms": 5559.5,
+              "total_ms": 5558.2,
+              "prompt_ms": 76.2,
+              "eval_ms": 5449.7,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "batch=256",
+      "override": {
+        "num_batch": 256
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5726.6,
+          "eval_ms_mean": 2336.8,
+          "prompt_ms_mean": 2341.8,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 9068.1,
+              "total_ms": 9066.1,
+              "prompt_ms": 4562.7,
+              "eval_ms": 2439.2,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2385.2,
+              "total_ms": 2384.3,
+              "prompt_ms": 121.0,
+              "eval_ms": 2234.4,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 7041.5,
+          "eval_ms_mean": 5962.9,
+          "prompt_ms_mean": 1051.9,
+          "eval_count": 92,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 8725.4,
+              "total_ms": 8724.7,
+              "prompt_ms": 2031.5,
+              "eval_ms": 6659.9,
+              "eval_count": 92,
+              "prompt_count": 311,
+              "sample": "{\"answers\": [{\"question_id\": \"q45\", \"answer\": [\"北京\"]}, {\"question_id\": \"q46\", \"answer\": [\"1024\"]}, {\"question_id\": \"q47\""
+            },
+            {
+              "wall_ms": 5357.6,
+              "total_ms": 5356.1,
+              "prompt_ms": 72.3,
+              "eval_ms": 5265.8,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "batch=512",
+      "override": {
+        "num_batch": 512
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5662.6,
+          "eval_ms_mean": 2332.1,
+          "prompt_ms_mean": 2294.1,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 8867.1,
+              "total_ms": 8865.4,
+              "prompt_ms": 4482.8,
+              "eval_ms": 2344.7,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2458.2,
+              "total_ms": 2456.7,
+              "prompt_ms": 105.4,
+              "eval_ms": 2319.6,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 6233.8,
+          "eval_ms_mean": 5090.2,
+          "prompt_ms_mean": 1034.5,
+          "eval_count": 76,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 7434.6,
+              "total_ms": 7426.9,
+              "prompt_ms": 1962.1,
+              "eval_ms": 5271.8,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            },
+            {
+              "wall_ms": 5032.9,
+              "total_ms": 5032.0,
+              "prompt_ms": 107.0,
+              "eval_ms": 4908.6,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "ctx=1024",
+      "override": {
+        "num_ctx": 1024
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5239.6,
+          "eval_ms_mean": 2104.3,
+          "prompt_ms_mean": 2233.8,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 8210.7,
+              "total_ms": 8209.5,
+              "prompt_ms": 4384.0,
+              "eval_ms": 2051.6,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2268.4,
+              "total_ms": 2267.3,
+              "prompt_ms": 83.7,
+              "eval_ms": 2157.0,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 6197.8,
+          "eval_ms_mean": 5129.1,
+          "prompt_ms_mean": 1024.2,
+          "eval_count": 76,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 7408.5,
+              "total_ms": 7407.0,
+              "prompt_ms": 1958.7,
+              "eval_ms": 5384.3,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            },
+            {
+              "wall_ms": 4987.1,
+              "total_ms": 4986.1,
+              "prompt_ms": 89.6,
+              "eval_ms": 4873.8,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "variant": "ctx=1536",
+      "override": {
+        "num_ctx": 1536
+      },
+      "branches": {
+        "choice": {
+          "wall_ms_mean": 5707.5,
+          "eval_ms_mean": 2461.4,
+          "prompt_ms_mean": 2227.2,
+          "eval_count": 31,
+          "prompt_count": 629,
+          "runs": [
+            {
+              "wall_ms": 8733.7,
+              "total_ms": 8732.6,
+              "prompt_ms": 4350.5,
+              "eval_ms": 2366.2,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            },
+            {
+              "wall_ms": 2681.3,
+              "total_ms": 2679.6,
+              "prompt_ms": 103.8,
+              "eval_ms": 2556.7,
+              "eval_count": 31,
+              "prompt_count": 629,
+              "sample": "{\"a\":[[\"q1\",\"B\"],[\"q2\",\"C\"],[\"q3\",\"B\"],[\"q4\",\"B\"],[\"q5\",\"B\"]]}"
+            }
+          ]
+        },
+        "text": {
+          "wall_ms_mean": 6771.0,
+          "eval_ms_mean": 5602.9,
+          "prompt_ms_mean": 1140.9,
+          "eval_count": 76,
+          "prompt_count": 311,
+          "runs": [
+            {
+              "wall_ms": 7988.2,
+              "total_ms": 7986.2,
+              "prompt_ms": 2175.2,
+              "eval_ms": 5782.7,
+              "eval_count": 76,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[ {\"question_id\":\"q45\",\"answer\":[\"北京\"]}, {\"question_id\":\"q46\",\"answer\":[\"1024\"]}, {\"question_id\":\"q47\",\"answe"
+            },
+            {
+              "wall_ms": 5553.9,
+              "total_ms": 5552.0,
+              "prompt_ms": 106.6,
+              "eval_ms": 5423.1,
+              "eval_count": 72,
+              "prompt_count": 311,
+              "sample": "{\"answers\":[{\"question_id\":\"q45\",\"answer\":[\"北京\"]},{\"question_id\":\"q46\",\"answer\":[\"1024\"]},{\"question_id\":\"q47\",\"answer\":"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

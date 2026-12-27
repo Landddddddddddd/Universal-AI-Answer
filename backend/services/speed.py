@@ -28,10 +28,11 @@ BASELINE_QPM = 12.7
 # 五档速度方案：全部可切换、全部可实测，不是纸面方案。
 # 依据 tools/probe_ollama.py 与 tools/probe2_ollama.py 的实测：
 #   输出 token 数是最主要成本；纯 CPU 上多流并发相互争抢核心，属负收益。
-# 最终结论见 docs/speed/REPORT.md：hybrid 为当前最优档位，累计 16 次整卷验收
-# 13 PASS / 3 FAIL（PASS 率 81.2%，57.48–202.0s；按加固前后分层：
-# 加固前 13 次 11 PASS/2 FAIL，加固后 keep_alive=60m + 启动预热 3 次 2 PASS/1 FAIL），
-# 加固消除冷态触发条件但未消除纯 CPU 长尾噪声，暂不宣称稳定达标；
+# 最终结论见 docs/speed/REPORT.md：hybrid 为当前最优档位，累计 18 次整卷验收
+# 15 PASS / 3 FAIL（PASS 率 83.3%，53.41–202.0s；按加固前后分层：
+# 加固前 13 次 11 PASS/2 FAIL，加固后 keep_alive=60m + 启动预热 3 次 2 PASS/1 FAIL，
+# 参数排查同配置基线对照 2 次 2 PASS/0 FAIL），
+# 加固消除冷态触发条件但未消除纯 CPU 长尾噪声，CPU 参数调优判定为阴性结果，暂不宣称稳定达标；
 # 其余档位均保留为对照/实验档，结论如实写入各自 description。
 PRESETS: dict[str, dict] = {
     "quality": {
@@ -63,7 +64,7 @@ PRESETS: dict[str, dict] = {
         "ollama_num_parallel": 1,
     },
     "hybrid": {
-        "description": "推荐默认（当前最优）：按题型分流，44 道选择题走紧凑 tuple、16 道填空/简答走标准格式；累计 16 次 60 题整卷 13 PASS / 3 FAIL（PASS 率 81.2%，57.48–202.0s，最低正确率 91.67% 距门槛仅 1 题；加固前 13 次 11 PASS/2 FAIL，加固后 keep_alive=60m + 启动预热 3 次 2 PASS/1 FAIL，202.0s 长尾 FAIL 出现在已预热热态）",
+        "description": "推荐默认（当前最优）：按题型分流，44 道选择题走紧凑 tuple、16 道填空/简答走标准格式；累计 18 次 60 题整卷 15 PASS / 3 FAIL（PASS 率 83.3%，53.41–202.0s，最低正确率 91.67% 距门槛仅 1 题；加固前 13 次 11 PASS/2 FAIL，加固后 keep_alive=60m + 启动预热 3 次 2 PASS/1 FAIL，参数排查同配置基线对照 2 次全 PASS；202.0s 长尾 FAIL 出现在已预热热态）",
         "compact_prompt": True, "compact_answer_format": False,
         "hybrid_answer_format": True,
         "use_json_format": True, "use_native_api": True,
@@ -83,7 +84,7 @@ def preset_list() -> dict:
             {"name": k, **v} for k, v in PRESETS.items()
         ],
         "current": load_config().speed_preset,
-        "note": "五档均为可运行的真实配置，切换后立即生效；默认 hybrid 为当前最优档位：累计 16 次整卷验收 13 PASS / 3 FAIL（PASS 率 81.2%，57.48–202.0s）；加固前 13 次 11 PASS/2 FAIL（158.13s / 125.02s 为冷态首跑），加固后 keep_alive=60m + 后端启动预热 3 次 2 PASS/1 FAIL（202.0s 长尾发生在已预热热态）。启动预热消除了模型卸载导致的冷态首跑，但未消除纯 CPU 计时长尾噪声，暂不宣称稳定达标；其余为对照/实验档。判定以 docs/speed/REPORT.md 为准，勿只引用早期全 PASS 的子集。",
+        "note": "五档均为可运行的真实配置，切换后立即生效；默认 hybrid 为当前最优档位：累计 18 次整卷验收 15 PASS / 3 FAIL（PASS 率 83.3%，53.41–202.0s）；加固前 13 次 11 PASS/2 FAIL（158.13s / 125.02s 为冷态首跑），加固后 keep_alive=60m + 后端启动预热 3 次 2 PASS/1 FAIL（202.0s 长尾发生在已预热热态），参数排查同配置基线对照 2 次 2 PASS。启动预热消除了模型卸载导致的冷态首跑，但未消除纯 CPU 计时长尾噪声；num_thread / num_batch / num_ctx / chunk_size / max_tokens 调优经对照判定为阴性结果，生产配置保持默认，暂不宣称稳定达标；其余为对照/实验档。判定以 docs/speed/REPORT.md 为准，勿只引用早期全 PASS 的子集。",
     }
 
 

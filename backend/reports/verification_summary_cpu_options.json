@@ -1,0 +1,52 @@
+{
+  "measured_at": "2026-12-27",
+  "model": "qwen2.5:3b",
+  "preset": "hybrid",
+  "purpose": "在不更换模型、不引入外部服务的前提下，排查 CPU 推理参数（num_thread / num_batch / num_ctx / chunk_size / max_tokens）能否压住纯 CPU 计时长尾。",
+  "options_probe": {
+    "file": "reports/probe_cpu_options.json",
+    "method": "固定生产 hybrid 提示词与题目块（choice 5 题 tuple 分支、text 5 题标准 JSON 分支），每配置重复 2 次，读取 Ollama /api/chat 的 wall_ms / prompt_eval_duration / eval_duration。",
+    "baseline": {"choice_wall_ms": 2308.9, "choice_prompt_ms": 95.8, "choice_eval_ms": 2187.4, "text_wall_ms": 5784.7, "text_prompt_ms": 643.2, "text_eval_ms": 5110.4},
+    "overrides_range": {"choice_wall_ms": "5239.6–6082.1", "choice_prompt_ms": "1853.5–2722.9", "text_wall_ms": "6197.8–7143.2", "text_prompt_ms": "945.2–1248.8"},
+    "finding": "任何显式覆盖 num_thread / num_batch / num_ctx 都会使 prompt_eval 从 95.8ms 涨到 1.85–2.72s（choice 分支），表明改动 options 指纹会破坏 Ollama 跨请求的 KV 前缀缓存复用；eval_duration 各变体差异不大（2187–2432ms），说明 CPU 算力本身无最优线程/批参数可挖。保持默认值为最优。"
+  },
+  "runs": [
+    {
+      "file": "reports/verifications/param_baseline_1.json",
+      "name": "基线同配置对照 #1（chunk_size=5, max_tokens=0）",
+      "verdict": "PASS",
+      "measured_s": 84.04,
+      "margin_s": 35.96,
+      "warmup_ms_excluded": 11251.5,
+      "accuracy_percent": 91.67,
+      "correct": 55,
+      "total": 60,
+      "missing_answers": 0,
+      "errors": 0,
+      "fail_reason": "—"
+    },
+    {
+      "file": "reports/verifications/param_baseline_2.json",
+      "name": "基线同配置对照 #2（chunk_size=5, max_tokens=0）",
+      "verdict": "PASS",
+      "measured_s": 53.41,
+      "margin_s": 66.59,
+      "warmup_ms_excluded": 2663.3,
+      "accuracy_percent": 93.33,
+      "correct": 56,
+      "total": 60,
+      "missing_answers": 0,
+      "errors": 0,
+      "fail_reason": "—"
+    }
+  ],
+  "param_probes": [
+    {"variant": "chunk8", "overrides": {"chunk_size": 8}, "verdict": "FAIL", "measured_s": 85.73, "accuracy_percent": 78.33, "missing_answers": 7, "chunks": 8, "note": "缺答 7 题导致正确率不达标；分块增大未带来速度收益"},
+    {"variant": "chunk10", "overrides": {"chunk_size": 10}, "verdict": "PASS", "measured_s": 84.2, "accuracy_percent": 93.33, "missing_answers": 2, "chunks": 7, "note": "与基线 #1 的 84.04s 基本持平，缺答 2 题，无速度收益"},
+    {"variant": "fixedtok", "overrides": {"max_tokens": 256}, "verdict": "PASS", "measured_s": 58.66, "accuracy_percent": 93.33, "missing_answers": 0, "chunks": 13, "note": "首次快于基线 #1，但随后基线 #2 为 53.41s，证明该差异来自系统负载/缓存状态而非固定 num_predict"},
+    {"variant": "fixedtok", "overrides": {"max_tokens": 256}, "verdict": "PASS", "measured_s": 50.79, "accuracy_percent": 93.33, "missing_answers": 0, "chunks": 13, "note": "同上"}
+  ],
+  "control_conclusion": "阴性结果：基线在同时间段回测得 53.41s PASS，与 fixedtok 的 58.66 / 50.79s 同区间，故固定 max_tokens 的加速不成立。chunk_size 增大既不提速又引入缺答风险；num_thread / num_batch / num_ctx 显式覆盖反而破坏 KV 前缀缓存。生产配置保持默认，不引入任何参数改动。",
+  "cumulative_note": "仅 runs 中两次逐字段等于 hybrid 默认配置的基线验收并入 hybrid 累计口径；param_probes 中自定义 overrides 的验收不计入。",
+  "boundary": "每配置仅 2 次重复的单块探针，只能证明当前选项组合下无明显可调收益；无法排除特定系统负载下某一线程数的偶发优势，亦未测量 Ollama 服务端 OLLAMA_NUM_PARALLEL 重启后的多并发效果。"
+}
