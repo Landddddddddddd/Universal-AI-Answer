@@ -5,6 +5,7 @@
     python tools/verify_faster_model.py qwen2.5:1.5b warm      # 热态复跑
     python tools/verify_faster_model.py qwen2.5:1.5b cold 2    # 冷态第 2 次
     python tools/verify_faster_model.py qwen2.5:1.5b cold 1 standard  # 标准 JSON 全卷（balanced 等价配置）
+    python tools/verify_faster_model.py qwen2.5:3b warm 1 short       # hybrid_short 关键词化全卷
 
 冷/热判定：调用前查 /api/ps，模型未驻留=冷态；驻留=热态。
 脚本只负责发请求 + 落盘，不改任何配置（模型通过后端 UAA_MODEL 环境变量指定）。
@@ -49,8 +50,10 @@ def main() -> None:
             "use_native_api": True, "num_ctx": 2048, "max_tokens": 0,
             "concurrency": 1, "chunk_size": 5,
         }
+    elif fmt == "short":
+        overrides = {"short_text_answer": True}
     elif fmt != "hybrid":
-        print(f"[abort] 未知格式 {fmt}，可选 hybrid / standard")
+        print(f"[abort] 未知格式 {fmt}，可选 hybrid / standard / short")
         sys.exit(2)
 
     before = ps_models()
@@ -89,6 +92,8 @@ def main() -> None:
     REPORTS.mkdir(parents=True, exist_ok=True)
     safe = model.replace(":", "_").replace(".", "_")
     name = f"faster_{safe}_{tag}" + (f"_{seq}" if seq else "") + (f"_{fmt}" if fmt != "hybrid" else "")
+    if fmt == "short":
+        name = "hybrid_short_" + (seq or tag)
     out = REPORTS / f"{name}.json"
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 

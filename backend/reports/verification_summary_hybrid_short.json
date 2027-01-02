@@ -1,0 +1,303 @@
+{
+  "created_at": "2027-01-02 09:11:26",
+  "purpose": "逐块归因长尾来源 + 验证可选档位 hybrid_short（简答关键词化）的收益与边界",
+  "environment": {
+    "ollama_before": "0.40.14",
+    "ollama_after": "0.40.26",
+    "upgrade_at": "2027-01-02 08:41"
+  },
+  "tail_diagnosis": {
+    "warmup_ms": 21204.8,
+    "rounds": [
+      {
+        "label": "default_round1",
+        "wall_ms_sum": 163004.3,
+        "prompt_eval_ms_sum": 62606.9,
+        "eval_ms_sum": 98210.2,
+        "load_ms_sum": 1343.8,
+        "eval_count_sum": 700,
+        "max_prefill_block": 0,
+        "max_decode_block": 11,
+        "max_decode_block_tokens": 152
+      },
+      {
+        "label": "default_round2",
+        "wall_ms_sum": 104124.9,
+        "prompt_eval_ms_sum": 2279.4,
+        "eval_ms_sum": 100123.7,
+        "load_ms_sum": 864.0,
+        "eval_count_sum": 686,
+        "max_prefill_block": 6,
+        "max_decode_block": 11,
+        "max_decode_block_tokens": 157
+      },
+      {
+        "label": "default_round3",
+        "wall_ms_sum": 103663.7,
+        "prompt_eval_ms_sum": 2290.6,
+        "eval_ms_sum": 99903.1,
+        "load_ms_sum": 590.3,
+        "eval_count_sum": 686,
+        "max_prefill_block": 0,
+        "max_decode_block": 11,
+        "max_decode_block_tokens": 157
+      },
+      {
+        "label": "fixed256_round1",
+        "wall_ms_sum": 103228.6,
+        "prompt_eval_ms_sum": 6044.6,
+        "eval_ms_sum": 96274.0,
+        "load_ms_sum": 318.8,
+        "eval_count_sum": 687,
+        "max_prefill_block": 7,
+        "max_decode_block": 11,
+        "max_decode_block_tokens": 157
+      },
+      {
+        "label": "fixed256_round2",
+        "wall_ms_sum": 88699.3,
+        "prompt_eval_ms_sum": 2140.3,
+        "eval_ms_sum": 85675.7,
+        "load_ms_sum": 301.1,
+        "eval_count_sum": 683,
+        "max_prefill_block": 5,
+        "max_decode_block": 11,
+        "max_decode_block_tokens": 157
+      }
+    ]
+  },
+  "short_text_probe": {
+    "rounds": [
+      {
+        "label": "default_r1",
+        "short_text": false,
+        "wall_s": 90.47,
+        "decode_s": 87.12,
+        "prefill_s": 2.65,
+        "eval_tokens": 687,
+        "accuracy": 93.33,
+        "correct": 56,
+        "wrong_questions": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ]
+      },
+      {
+        "label": "short_r1",
+        "short_text": true,
+        "wall_s": 86.82,
+        "decode_s": 78.53,
+        "prefill_s": 7.44,
+        "eval_tokens": 651,
+        "accuracy": 93.33,
+        "correct": 56,
+        "wrong_questions": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ]
+      },
+      {
+        "label": "default_r2",
+        "short_text": false,
+        "wall_s": 85.84,
+        "decode_s": 83.0,
+        "prefill_s": 2.01,
+        "eval_tokens": 686,
+        "accuracy": 93.33,
+        "correct": 56,
+        "wrong_questions": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ]
+      },
+      {
+        "label": "short_r2",
+        "short_text": true,
+        "wall_s": 79.12,
+        "decode_s": 76.2,
+        "prefill_s": 2.06,
+        "eval_tokens": 617,
+        "accuracy": 93.33,
+        "correct": 56,
+        "wrong_questions": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ]
+      }
+    ]
+  },
+  "http_acceptance": {
+    "baseline": [
+      {
+        "file": "faster_qwen2_5_3b_warm_base1.json",
+        "name": "faster_qwen2_5_3b_warm_base1",
+        "verdict": "PASS",
+        "measured_s": 91.03,
+        "margin_s": 28.97,
+        "accuracy_percent": 93.33,
+        "correct": 56,
+        "warmup_ms_excluded": 4466.4,
+        "missing_answers": 0,
+        "errors": 0,
+        "chunks": 13,
+        "config": {
+          "speed_preset": "hybrid",
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "compact_prompt": true,
+          "compact_answer_format": false,
+          "hybrid_answer_format": true,
+          "short_text_answer": false,
+          "use_json_format": true,
+          "use_native_api": true,
+          "num_ctx": 2048,
+          "max_tokens": 0,
+          "ollama_keep_alive": "60m",
+          "concurrency": 1,
+          "chunk_size": 5
+        },
+        "wrong": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ],
+        "state": "warm"
+      },
+      {
+        "file": "faster_qwen2_5_3b_warm_base2.json",
+        "name": "faster_qwen2_5_3b_warm_base2",
+        "verdict": "PASS",
+        "measured_s": 89.84,
+        "margin_s": 30.16,
+        "accuracy_percent": 93.33,
+        "correct": 56,
+        "warmup_ms_excluded": 4396.2,
+        "missing_answers": 0,
+        "errors": 0,
+        "chunks": 13,
+        "config": {
+          "speed_preset": "hybrid",
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "compact_prompt": true,
+          "compact_answer_format": false,
+          "hybrid_answer_format": true,
+          "short_text_answer": false,
+          "use_json_format": true,
+          "use_native_api": true,
+          "num_ctx": 2048,
+          "max_tokens": 0,
+          "ollama_keep_alive": "60m",
+          "concurrency": 1,
+          "chunk_size": 5
+        },
+        "wrong": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ],
+        "state": "warm"
+      }
+    ],
+    "hybrid_short": [
+      {
+        "file": "hybrid_short_1.json",
+        "name": "hybrid_short_1",
+        "verdict": "PASS",
+        "measured_s": 81.04,
+        "margin_s": 38.96,
+        "accuracy_percent": 93.33,
+        "correct": 56,
+        "warmup_ms_excluded": 4283.4,
+        "missing_answers": 0,
+        "errors": 0,
+        "chunks": 13,
+        "config": {
+          "speed_preset": "custom",
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "compact_prompt": true,
+          "compact_answer_format": false,
+          "hybrid_answer_format": true,
+          "short_text_answer": true,
+          "use_json_format": true,
+          "use_native_api": true,
+          "num_ctx": 2048,
+          "max_tokens": 0,
+          "ollama_keep_alive": "60m",
+          "concurrency": 1,
+          "chunk_size": 5
+        },
+        "wrong": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ],
+        "state": "warm"
+      },
+      {
+        "file": "hybrid_short_2.json",
+        "name": "hybrid_short_2",
+        "verdict": "PASS",
+        "measured_s": 80.65,
+        "margin_s": 39.35,
+        "accuracy_percent": 93.33,
+        "correct": 56,
+        "warmup_ms_excluded": 4424.6,
+        "missing_answers": 0,
+        "errors": 0,
+        "chunks": 13,
+        "config": {
+          "speed_preset": "custom",
+          "provider": "ollama",
+          "model": "qwen2.5:3b",
+          "compact_prompt": true,
+          "compact_answer_format": false,
+          "hybrid_answer_format": true,
+          "short_text_answer": true,
+          "use_json_format": true,
+          "use_native_api": true,
+          "num_ctx": 2048,
+          "max_tokens": 0,
+          "ollama_keep_alive": "60m",
+          "concurrency": 1,
+          "chunk_size": 5
+        },
+        "wrong": [
+          "q13",
+          "q23",
+          "q31",
+          "q38"
+        ],
+        "state": "warm"
+      }
+    ],
+    "delta_s": [
+      9.99,
+      9.19
+    ],
+    "delta_percent": [
+      11.0,
+      10.2
+    ]
+  },
+  "conclusion": "逐块诊断证伪 num_predict 指纹破坏 KV 缓存的假设：np=176 的第 9 块 prefill 与 np=208 块同为 150–220ms；长尾可来自 prefill 冷失效（一次 62.6s），稳态主成本是 decode，其中 q55–q59 简答题块占约 23%。简答关键词化使 decode token 降 5%–10%、HTTP 整卷稳定快 9–10s（-10%），正确率两轮均 93.33% 且错题集合不变；作为可选第六档落地，默认 hybrid 不变。",
+  "boundary": "hybrid_short 的 2 次验收不计入 hybrid 累计口径（配置不同）；提速来自缩短自编卷简答输出，对 prefill 冷失效与系统负载长尾无效；Ollama 于 2027-01-02 由 0.40.14 升级至 0.40.26，本节所有对照均在 0.40.26 同环境下完成。",
+  "evidence": [
+    "reports/diag_tail_latency.json",
+    "reports/probe_short_text.json",
+    "reports/verifications/faster_qwen2_5_3b_warm_base{1,2}.json",
+    "reports/verifications/hybrid_short_{1,2}.json"
+  ]
+}

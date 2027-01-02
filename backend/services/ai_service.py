@@ -183,6 +183,7 @@ async def _one_chunk(client: httpx.AsyncClient, cfg: Config,
     messages = build_messages(
         chunk, mode, profile, compact=cfg.compact_prompt,
         compact_answer_format=cfg.compact_answer_format,
+        short_text=getattr(cfg, "short_text_answer", False),
     )
     if native:
         url = _native_base(cfg) + "/api/chat"

@@ -1,8 +1,8 @@
 # UAA 速度达标实测报告
 
-- 生成时间：2026-12-27 12:16:50（由 `tools/build_report.py` 汇总实测 JSON，无手写数字）
+- 生成时间：2027-01-02 09:12:14（由 `tools/build_report.py` 汇总实测 JSON，无手写数字）
 - 实测环境：Windows-11-10.0.26200-SP0 / Intel64 Family 6 Model 186 Stepping 2, GenuineIntel / 16 逻辑核 / **无 NVIDIA GPU（纯 CPU 推理）**
-- 模型：qwen2.5:3b ｜ 后端：ollama ｜ Ollama 0.40.14
+- 模型：qwen2.5:3b ｜ 后端：ollama ｜ Ollama 0.40.14（2027-01-02 升级至 0.40.26；本节新增对照均在 0.40.26 同环境下完成）
 - 题源：矩阵 `benchmark.json`（25 题快速卷）；验收 `volume60.json`（**60 题整卷**：单选 24 / 多选 10 / 判断 10 / 填空 10 / 简答 6，项目自主编写，非题库非搜索）
 
 ## 一、目标换算（判定门槛）
@@ -143,7 +143,7 @@
 **单块受控探针**（固定生产 hybrid 提示词，choice 5 题 tuple 分支 + text 5 题标准 JSON 分支，每配置重复 2 次）：
 
 - 基线（默认线程/批大小、`num_ctx=2048`）：choice 墙钟 2308.9 ms，其中 `prompt_eval` 仅 95.8 ms、`eval` 2187.4 ms；text 墙钟 5784.7 ms（`prompt_eval` 643.2 ms）。
-- 显式覆盖 `num_thread` / `num_batch` / `num_ctx` 后：choice 墙钟 5239.6–6082.1 ms、`prompt_eval` 1853.5–2722.9 ms；text 墙钟 6197.8–7143.2 ms。**根因是改动 options 指纹破坏了 Ollama 跨请求的 KV 前缀缓存复用**，而 `eval_duration` 各变体差异有限，说明不存在可挖的线程/批大小最优解。保持默认值为最优。
+- 显式覆盖 `num_thread` / `num_batch` / `num_ctx` 后：choice 墙钟 5239.6–6082.1 ms、`prompt_eval` 1853.5–2722.9 ms；text 墙钟 6197.8–7143.2 ms。**根因是改动 options 指纹（num_ctx / num_thread / num_batch）触发模型重载或上下文重分配**，而 `eval_duration` 各变体差异有限，说明不存在可挖的线程/批大小最优解。保持默认值为最优；下文逐块诊断进一步证伪了「仅 `num_predict` 变化就会破坏缓存」的推论。
 
 **整卷对照**（`POST /speed/verify`，全部落盘完整响应）：
 
@@ -161,6 +161,48 @@
 - **边界**：每配置仅 2 次重复的单块探针，只能证明当前选项组合下无明显可调收益；无法排除特定系统负载下某一线程数的偶发优势，亦未测量 Ollama 服务端 OLLAMA_NUM_PARALLEL 重启后的多并发效果。
 
 证据：`reports/probe_cpu_options.json`、`reports/verification_summary_cpu_options.json` 与 `reports/verifications/param_*.json`。
+
+### 逐块耗时归因与 `hybrid_short` 可选档位
+
+目的：逐块归因长尾来源 + 验证可选档位 hybrid_short（简答关键词化）的收益与边界（Ollama 0.40.14 → 0.40.26，2027-01-02 08:41）。
+
+**逐块归因**（直接读取 Ollama 原生 `total_duration / load_duration / prompt_eval_duration / eval_duration`，生产 13 块计划，双分支 warmup 21204.8 ms）：
+
+| 轮次 | 墙钟 | prefill | decode | load | eval tokens | 最大 prefill 块 | 最大 decode 块（tokens） |
+|---|---|---|---|---|---|---|---|
+| `default_round1` | 163.0s | 62.61s | 98.21s | 1.34s | 700 | #0 | #11（152） |
+| `default_round2` | 104.12s | 2.28s | 100.12s | 0.86s | 686 | #6 | #11（157） |
+| `default_round3` | 103.66s | 2.29s | 99.9s | 0.59s | 686 | #0 | #11（157） |
+| `fixed256_round1` | 103.23s | 6.04s | 96.27s | 0.32s | 687 | #7 | #11（157） |
+| `fixed256_round2` | 88.7s | 2.14s | 85.68s | 0.3s | 683 | #5 | #11（157） |
+
+- **证伪 `num_predict` 指纹假设**：第 9 块（`num_predict=176`）的 prefill 与前 8 块（208）同为 150–220ms，固定 `max_tokens=256` 并未稳定优于默认配置。此前「动态 `num_predict` 破坏 KV 缓存」的推论不成立。
+- **长尾可来自 prefill 冷失效**：`default_round1` 前 5 块 prefill 约 7.9–8.5s/块（合计 62.6s），而随后两轮仅 2.28–2.29s/轮，差异约 27 倍；load_duration 全程 <1.4s，说明不是模型重载，而是 KV 前缀缓存失效或 CPU 资源争抢。
+- **稳态主成本是 decode，且集中在简答题块**：#11（q55–q59，5 道简答）单块输出 157 tokens、decode 21.8–24.4s，占全卷约 23%；填空题块约 71 tokens / 10s。判分按关键词命中，故可安全压缩简答输出。
+
+**简答关键词化交替探针**（`short_text=True`，填空/简答只输出 ≤8 汉字核心短语，不改生产代码的对照）：
+
+| 轮次 | 变体 | 墙钟 | decode | prefill | eval tokens | 正确率 | 错题 |
+|---|---|---|---|---|---|---|---|
+| `default_r1` | default | 90.47s | 87.12s | 2.65s | 687 | 93.33% | q13, q23, q31, q38 |
+| `short_r1` | short | 86.82s | 78.53s | 7.44s | 651 | 93.33% | q13, q23, q31, q38 |
+| `default_r2` | default | 85.84s | 83.0s | 2.01s | 686 | 93.33% | q13, q23, q31, q38 |
+| `short_r2` | short | 79.12s | 76.2s | 2.06s | 617 | 93.33% | q13, q23, q31, q38 |
+
+**真实 HTTP 整卷交替验收**（`POST /speed/verify`，60 题，完整响应全部落盘）：
+
+| 轮次 | 结论 | 用时 | 余量 | 正确率 | 缺答/错误 | 错题 |
+|---|---|---|---|---|---|---|
+| hybrid 基线 #base1 | PASS | 91.03s | +28.97s | 93.33% | 0/0 | q13, q23, q31, q38 |
+| hybrid 基线 #base2 | PASS | 89.84s | +30.16s | 93.33% | 0/0 | q13, q23, q31, q38 |
+| `hybrid_short` #1 | PASS | 81.04s | +38.96s | 93.33% | 0/0 | q13, q23, q31, q38 |
+| `hybrid_short` #2 | PASS | 80.65s | +39.35s | 93.33% | 0/0 | q13, q23, q31, q38 |
+
+- **实测收益**：同时间段交替对照，`hybrid_short` 比基线快 9.99, 9.19 秒（11.0%, 10.2%）；两轮正确率均 93.33%，错题集合、缺答与错误数与基线完全一致。已作为可选第六档落地，默认 `hybrid` 不变。
+- **结论**：逐块诊断证伪 num_predict 指纹破坏 KV 缓存的假设：np=176 的第 9 块 prefill 与 np=208 块同为 150–220ms；长尾可来自 prefill 冷失效（一次 62.6s），稳态主成本是 decode，其中 q55–q59 简答题块占约 23%。简答关键词化使 decode token 降 5%–10%、HTTP 整卷稳定快 9–10s（-10%），正确率两轮均 93.33% 且错题集合不变；作为可选第六档落地，默认 hybrid 不变。
+- **累计口径与边界**：hybrid_short 的 2 次验收不计入 hybrid 累计口径（配置不同）；提速来自缩短自编卷简答输出，对 prefill 冷失效与系统负载长尾无效；Ollama 于 2027-01-02 由 0.40.14 升级至 0.40.26，本节所有对照均在 0.40.26 同环境下完成。
+
+证据：`reports/diag_tail_latency.json`、`reports/probe_short_text.json`、`reports/verifications/faster_qwen2_5_3b_warm_base{1,2}.json`、`reports/verifications/hybrid_short_{1,2}.json`。
 
 ### 各档位实测对比（全部为 60 题整卷数据，非推测）
 

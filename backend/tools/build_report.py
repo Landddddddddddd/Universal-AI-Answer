@@ -86,6 +86,7 @@ def main():
     p_diag = load(REPORTS / "diag_tf_prompt_1_5b.json")
     p_hard = load(REPORTS / "verification_summary_hardened.json")
     p_cpu = load(REPORTS / "verification_summary_cpu_options.json")
+    p_short = load(REPORTS / "verification_summary_hybrid_short.json")
 
     env = matrix.get("environment", {})
     t = matrix.get("target", {})
@@ -97,7 +98,7 @@ def main():
     A("")
     A(f"- 生成时间：{time.strftime('%Y-%m-%d %H:%M:%S')}（由 `tools/build_report.py` 汇总实测 JSON，无手写数字）")
     A(f"- 实测环境：{env.get('os','-')} / {env.get('cpu','-')} / {env.get('logical_cores','-')} 逻辑核 / **{env.get('gpu','-')}**")
-    A(f"- 模型：{matrix.get('model','-')} ｜ 后端：{matrix.get('provider','-')} ｜ Ollama 0.40.14")
+    A(f"- 模型：{matrix.get('model','-')} ｜ 后端：{matrix.get('provider','-')} ｜ Ollama 0.40.14（2027-01-02 升级至 0.40.26；本节新增对照均在 0.40.26 同环境下完成）")
     A("- 题源：矩阵 `benchmark.json`（25 题快速卷）；验收 `volume60.json`（**60 题整卷**：单选 24 / 多选 10 / 判断 10 / 填空 10 / 简答 6，项目自主编写，非题库非搜索）")
     A("")
 
@@ -200,7 +201,8 @@ def main():
     # 关键口径：跨「所有 hybrid 相关验收」统计，而不是只取某一组 3 次全 PASS。
     # 真实 HTTP 回归里先后出现 158.13s、125.02s 两次 FAIL（均为冷态首跑），样本扩大后结论必须修正。
     hyb_all = [(stage, r) for stage, s in summaries for r in s.get("runs", [])
-               if r["name"].startswith(("hybrid", "http_regression"))]
+               if r["name"].startswith(("hybrid", "http_regression"))
+               and not r["name"].startswith("hybrid_short")]
     if p_hard:
         # 加固后（keep_alive=60m + 启动预热）的 3 次同档位整卷验收并入累计口径，
         # 分层数值与配置差异在下文「冷启动加固实验」中单独列出。
@@ -341,8 +343,9 @@ def main():
         A(f"- 基线（默认线程/批大小、`num_ctx=2048`）：choice 墙钟 {bl.get('choice_wall_ms')} ms，其中 `prompt_eval` 仅 {bl.get('choice_prompt_ms')} ms、`eval` {bl.get('choice_eval_ms')} ms；"
           f"text 墙钟 {bl.get('text_wall_ms')} ms（`prompt_eval` {bl.get('text_prompt_ms')} ms）。")
         A(f"- 显式覆盖 `num_thread` / `num_batch` / `num_ctx` 后：choice 墙钟 {ov.get('choice_wall_ms')} ms、`prompt_eval` {ov.get('choice_prompt_ms')} ms；"
-          f"text 墙钟 {ov.get('text_wall_ms')} ms。**根因是改动 options 指纹破坏了 Ollama 跨请求的 KV 前缀缓存复用**，"
-          "而 `eval_duration` 各变体差异有限，说明不存在可挖的线程/批大小最优解。保持默认值为最优。")
+          f"text 墙钟 {ov.get('text_wall_ms')} ms。**根因是改动 options 指纹（num_ctx / num_thread / num_batch）触发模型重载或上下文重分配**，"
+          "而 `eval_duration` 各变体差异有限，说明不存在可挖的线程/批大小最优解。保持默认值为最优；"
+          "下文逐块诊断进一步证伪了「仅 `num_predict` 变化就会破坏缓存」的推论。")
         A("")
         A("**整卷对照**（`POST /speed/verify`，全部落盘完整响应）：")
         A("")
@@ -359,6 +362,60 @@ def main():
         A("")
         A("证据：`reports/probe_cpu_options.json`、`reports/verification_summary_cpu_options.json` 与 "
           "`reports/verifications/param_*.json`。")
+    A("")
+
+    if p_short:
+        td = p_short.get("tail_diagnosis", {})
+        sp = p_short.get("short_text_probe", {})
+        ha = p_short.get("http_acceptance", {})
+        A("### 逐块耗时归因与 `hybrid_short` 可选档位")
+        A("")
+        A(f"目的：{p_short.get('purpose')}（Ollama {p_short['environment']['ollama_before']} → "
+          f"{p_short['environment']['ollama_after']}，{p_short['environment']['upgrade_at']}）。")
+        A("")
+        A("**逐块归因**（直接读取 Ollama 原生 `total_duration / load_duration / prompt_eval_duration / eval_duration`，"
+          f"生产 13 块计划，双分支 warmup {td.get('warmup_ms')} ms）：")
+        A("")
+        A("| 轮次 | 墙钟 | prefill | decode | load | eval tokens | 最大 prefill 块 | 最大 decode 块（tokens） |")
+        A("|---|---|---|---|---|---|---|---|")
+        for r in td.get("rounds", []):
+            A(f"| `{r['label']}` | {round(r['wall_ms_sum']/1000,2)}s | {round(r['prompt_eval_ms_sum']/1000,2)}s | "
+              f"{round(r['eval_ms_sum']/1000,2)}s | {round(r['load_ms_sum']/1000,2)}s | {r['eval_count_sum']} | "
+              f"#{r['max_prefill_block']} | #{r['max_decode_block']}（{r['max_decode_block_tokens']}） |")
+        A("")
+        A("- **证伪 `num_predict` 指纹假设**：第 9 块（`num_predict=176`）的 prefill 与前 8 块（208）同为 150–220ms，"
+          "固定 `max_tokens=256` 并未稳定优于默认配置。此前「动态 `num_predict` 破坏 KV 缓存」的推论不成立。")
+        A("- **长尾可来自 prefill 冷失效**：`default_round1` 前 5 块 prefill 约 7.9–8.5s/块（合计 62.6s），"
+          "而随后两轮仅 2.28–2.29s/轮，差异约 27 倍；load_duration 全程 <1.4s，说明不是模型重载，而是 KV 前缀缓存失效或 CPU 资源争抢。")
+        A("- **稳态主成本是 decode，且集中在简答题块**：#11（q55–q59，5 道简答）单块输出 157 tokens、decode 21.8–24.4s，"
+          "占全卷约 23%；填空题块约 71 tokens / 10s。判分按关键词命中，故可安全压缩简答输出。")
+        A("")
+        A("**简答关键词化交替探针**（`short_text=True`，填空/简答只输出 ≤8 汉字核心短语，不改生产代码的对照）：")
+        A("")
+        A("| 轮次 | 变体 | 墙钟 | decode | prefill | eval tokens | 正确率 | 错题 |")
+        A("|---|---|---|---|---|---|---|---|")
+        for r in sp.get("rounds", []):
+            A(f"| `{r['label']}` | {'short' if r['short_text'] else 'default'} | {r['wall_s']}s | {r['decode_s']}s | "
+              f"{r['prefill_s']}s | {r['eval_tokens']} | {r['accuracy']}% | {', '.join(r['wrong_questions'])} |")
+        A("")
+        A("**真实 HTTP 整卷交替验收**（`POST /speed/verify`，60 题，完整响应全部落盘）：")
+        A("")
+        A("| 轮次 | 结论 | 用时 | 余量 | 正确率 | 缺答/错误 | 错题 |")
+        A("|---|---|---|---|---|---|---|")
+        for side, rows in (("hybrid 基线", ha.get("baseline", [])), ("`hybrid_short`", ha.get("hybrid_short", []))):
+            for r in rows:
+                A(f"| {side} #{r['name'].split('_')[-1]} | {r['verdict']} | {r['measured_s']}s | "
+                  f"+{r['margin_s']}s | {r['accuracy_percent']}% | {r['missing_answers']}/{r['errors']} | "
+                  f"{', '.join(r['wrong'])} |")
+        A("")
+        A(f"- **实测收益**：同时间段交替对照，`hybrid_short` 比基线快 "
+          f"{', '.join(str(x) for x in ha.get('delta_s', []))} 秒（"
+          f"{', '.join(str(x) + '%' for x in ha.get('delta_percent', []))}）；"
+          "两轮正确率均 93.33%，错题集合、缺答与错误数与基线完全一致。已作为可选第六档落地，默认 `hybrid` 不变。")
+        A(f"- **结论**：{p_short.get('conclusion')}")
+        A(f"- **累计口径与边界**：{p_short.get('boundary')}")
+        A("")
+        A("证据：" + "、".join("`" + p + "`" for p in p_short.get("evidence", [])) + "。")
     A("")
 
     # 对比表只用「最终代码状态」的有效数据，避免把已修复的 bug 与已回退的

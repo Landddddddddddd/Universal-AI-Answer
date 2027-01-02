@@ -197,8 +197,8 @@
 
   <!-- 6. 速度达标方案 -->
   <div class="card">
-    <h2>6. 速度达标方案 <span class="tag both">五档全做 · 可实测验收</span></h2>
-    <div class="desc">目标：一小时限时题量的卷子在 2 分钟内高质量做完。五档均为可运行的真实配置，切换后立即生效；达标与否只认 60 题整卷实测 + 重复验收 PASS 率，不用小样本外推。正确率门槛 90% 是硬门槛，快但不准一律判 FAIL。</div>
+    <h2>6. 速度达标方案 <span class="tag both">六档全做 · 可实测验收</span></h2>
+    <div class="desc">目标：一小时限时题量的卷子在 2 分钟内高质量做完。六档均为可运行的真实配置，切换后立即生效；达标与否只认 60 题整卷实测 + 重复验收 PASS 率，不用小样本外推。正确率门槛 90% 是硬门槛，快但不准一律判 FAIL。</div>
     <div class="row">
       <label class="lbl">速度档位</label>
       <div class="opts" id="speedPresetOpts">
@@ -207,6 +207,7 @@
         <div class="opt" data-v="turbo">大分块<small>整卷实测 FAIL：122.3s / 88.33% · 反例对照</small></div>
         <div class="opt" data-v="slim">紧凑极速<small>66–80s 很快 · 但正确率 86.67% 不达标</small></div>
         <div class="opt" data-v="hybrid">按题型分流（推荐默认 · 当前最优）<small>累计 18 次 15 PASS（83.3%）：53–202s / 最低 91.67%，加固后仍有 CPU 长尾噪声，未稳定达标</small></div>
+        <div class="opt" data-v="hybrid_short">分流 + 简答关键词化（可选）<small>在 hybrid 上压缩填空/简答输出：decode -8% 左右、正确率不变；对 CPU 长尾无效</small></div>
       </div>
     </div>
     <div class="row">

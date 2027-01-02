@@ -1,0 +1,242 @@
+{
+  "measured_at": "2027-01-02 08:54:52",
+  "purpose": "受控探针：简答关键词化对 decode token 与正确率的影响（交替对照）",
+  "rounds": [
+    {
+      "label": "default_r1",
+      "short_text": false,
+      "wall_s": 90.47,
+      "decode_s": 87.12,
+      "prefill_s": 2.65,
+      "eval_tokens": 687,
+      "prompt_tokens": 6210,
+      "accuracy": 93.33,
+      "correct": 56,
+      "by_type": {
+        "single_choice": {
+          "total": 24,
+          "correct": 22,
+          "accuracy": 91.7
+        },
+        "multiple_choice": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "true_false": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "fill_blank": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 100.0
+        }
+      },
+      "wrong_questions": [
+        "q13",
+        "q23",
+        "q31",
+        "q38"
+      ],
+      "missing": [],
+      "text_answers": {
+        "q55": [
+          "物体在不受外力作用时，将保持静止状态或匀速直线运动状态。"
+        ],
+        "q56": [
+          "光合作用是植物利用阳光将二氧化碳和水转化为氧气和葡萄糖的过程。"
+        ],
+        "q59": [
+          "重力是地球或其他天体吸引其他物体至其中心的力。"
+        ],
+        "q60": [
+          "深色衣服吸收太阳辐射的能力比浅色衣服强，因为深色衣服反射的太阳辐射较少，而将更多的能量转化为热能。"
+        ]
+      }
+    },
+    {
+      "label": "short_r1",
+      "short_text": true,
+      "wall_s": 86.82,
+      "decode_s": 78.53,
+      "prefill_s": 7.44,
+      "eval_tokens": 651,
+      "prompt_tokens": 6270,
+      "accuracy": 93.33,
+      "correct": 56,
+      "by_type": {
+        "single_choice": {
+          "total": 24,
+          "correct": 22,
+          "accuracy": 91.7
+        },
+        "multiple_choice": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "true_false": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "fill_blank": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 100.0
+        }
+      },
+      "wrong_questions": [
+        "q13",
+        "q23",
+        "q31",
+        "q38"
+      ],
+      "missing": [],
+      "text_answers": {
+        "q55": [
+          "一切物体在不受外力作用时都保持匀速直线运动状态或静止状态。"
+        ],
+        "q56": [
+          "绿色植物通过光合作用将二氧化碳和水转化为葡萄糖和氧气。"
+        ],
+        "q59": [
+          "地球对物体的吸引力。"
+        ],
+        "q60": [
+          "深色衣服吸收更多太阳光"
+        ]
+      }
+    },
+    {
+      "label": "default_r2",
+      "short_text": false,
+      "wall_s": 85.84,
+      "decode_s": 83.0,
+      "prefill_s": 2.01,
+      "eval_tokens": 686,
+      "prompt_tokens": 6210,
+      "accuracy": 93.33,
+      "correct": 56,
+      "by_type": {
+        "single_choice": {
+          "total": 24,
+          "correct": 22,
+          "accuracy": 91.7
+        },
+        "multiple_choice": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "true_false": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "fill_blank": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 100.0
+        }
+      },
+      "wrong_questions": [
+        "q13",
+        "q23",
+        "q31",
+        "q38"
+      ],
+      "missing": [],
+      "text_answers": {
+        "q55": [
+          "物体在不受外力作用时，将保持静止状态或匀速直线运动状态。"
+        ],
+        "q56": [
+          "光合作用是植物利用阳光将二氧化碳和水转化为氧气和葡萄糖的过程。"
+        ],
+        "q59": [
+          "重力是地球或其他天体吸引其他物体至其中心的力。"
+        ],
+        "q60": [
+          "深色衣服吸收太阳辐射的能力比浅色衣服强，因为深色衣服反射的太阳辐射较少，而吸收的太阳辐射较多。"
+        ]
+      }
+    },
+    {
+      "label": "short_r2",
+      "short_text": true,
+      "wall_s": 79.12,
+      "decode_s": 76.2,
+      "prefill_s": 2.06,
+      "eval_tokens": 617,
+      "prompt_tokens": 6270,
+      "accuracy": 93.33,
+      "correct": 56,
+      "by_type": {
+        "single_choice": {
+          "total": 24,
+          "correct": 22,
+          "accuracy": 91.7
+        },
+        "multiple_choice": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "true_false": {
+          "total": 10,
+          "correct": 9,
+          "accuracy": 90.0
+        },
+        "fill_blank": {
+          "total": 10,
+          "correct": 10,
+          "accuracy": 100.0
+        },
+        "short_answer": {
+          "total": 6,
+          "correct": 6,
+          "accuracy": 100.0
+        }
+      },
+      "wrong_questions": [
+        "q13",
+        "q23",
+        "q31",
+        "q38"
+      ],
+      "missing": [],
+      "text_answers": {
+        "q55": [
+          "物体在不受外力时静止或匀速直线运动。"
+        ],
+        "q56": [
+          "绿色植物通过光合作用制造食物。"
+        ],
+        "q59": [
+          "地球对物体的吸引力。"
+        ],
+        "q60": [
+          "深色衣服吸收更多太阳光"
+        ]
+      }
+    }
+  ]
+}

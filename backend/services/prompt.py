@@ -47,6 +47,19 @@ EXAM_TUPLE_SYSTEM = """答题引擎。只凭自身知识推理，禁止联网搜
 格式：{"a":[["q1","B"],["q2","A","C"],["q3","北京"]]}
 """
 
+# 测试类·文本题关键词版：在 compact 基础上要求填空/简答只给核心关键词短语。
+# 实测依据（tools/probe_short_text.py，交替对照 2 轮，同 hybrid 分块）：
+# decode token 686/687 -> 617/651（-5%~-10%），decode 耗时降 6.8~8.6 秒，
+# 正确率两轮均为 93.33% 且错题集合完全一致（关键词命中判分）。
+# 收益有限且对 prefill/系统负载导致的长尾无效，故做成可选档位而非改动 hybrid 默认。
+EXAM_SHORT_TEXT_SYSTEM = """答题引擎。只凭自身知识推理，禁止联网搜索、禁止查询题库。
+严格输出 JSON，顶层键必须是 answers，值为数组；每一项只含 question_id 与 answer，禁止输出 confidence、explanation 或任何额外文字。
+单选/判断：answer 只含 1 个 option_id；多选：含全部正确 option_id；
+填空/简答：只输出最核心的关键词或短语，不超过 8 个汉字，不要写完整句子、不要解释。
+不确定的题目也要给出最可能的答案，不要留空、不要写「不知道」。
+格式：{"answers":[{"question_id":"q1","answer":["B"]}]}
+"""
+
 # 问卷类：自由发挥
 SURVEY_FREE_SYSTEM = """你是一个协助填写问卷的助手。请根据题目给出合理、连贯、自然的作答。
 
@@ -97,11 +110,13 @@ def _coerce_options(raw) -> list[dict]:
 def build_messages(questions: list[dict], mode: str, profile: dict,
                    image_hint: str | None = None,
                    compact: bool = False,
-                   compact_answer_format: bool = False) -> list[dict]:
+                   compact_answer_format: bool = False,
+                   short_text: bool = False) -> list[dict]:
     """构造 chat messages。questions 为解析后的题目对象列表。
 
     compact=True              -> 只输出答案，显著减少 decode token。
     compact_answer_format=True -> 进一步改用 tuple 数组，去掉 JSON 键名（仅测试类）。
+    short_text=True            -> 填空/简答只输出核心关键词短语（仅测试类、需 compact）。
     无论哪种模式，禁止联网搜题的约束都保留。
     """
     if mode == "survey":
@@ -116,6 +131,8 @@ def build_messages(questions: list[dict], mode: str, profile: dict,
     else:
         if compact and compact_answer_format:
             system = EXAM_TUPLE_SYSTEM
+        elif compact and short_text:
+            system = EXAM_SHORT_TEXT_SYSTEM
         else:
             system = EXAM_COMPACT_SYSTEM if compact else EXAM_SYSTEM
 

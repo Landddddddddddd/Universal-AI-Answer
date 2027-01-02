@@ -48,6 +48,7 @@ class Config:
     compact_prompt: bool = True      # 精简输出：只要答案，不输出解析/置信度
     compact_answer_format: bool = False  # 极速：答案用 tuple 数组（省去键名，decode token -59%）
     hybrid_answer_format: bool = False   # 按题型分流：选择题用 tuple、填空/简答用标准格式
+    short_text_answer: bool = False      # 填空/简答只输出核心关键词短语（可选档位 hybrid_short）
     use_json_format: bool = True     # Ollama 原生 format=json 结构化输出
     max_tokens: int = 0              # 0 = 按 chunk_size 动态计算 num_predict
     num_ctx: int = 2048              # 缩短上下文，减少 KV cache 与 prefill 开销

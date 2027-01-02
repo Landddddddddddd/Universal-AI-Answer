@@ -230,14 +230,15 @@
 
       <div class="card">
         <h2>速度达标验收 <span class="pill">可复现实测</span></h2>
-        <div class="desc">目标：一小时卷量在 2 分钟内完成且正确率 ≥90%。五档方案均可切换；判定只认真实 60 题整卷实测 + 重复验收 PASS 率，不做外推，快但不准一律 FAIL。</div>
+        <div class="desc">目标：一小时卷量在 2 分钟内完成且正确率 ≥90%。六档方案均可切换；判定只认真实 60 题整卷实测 + 重复验收 PASS 率，不做外推，快但不准一律 FAIL。</div>
         <label class="f"><b>速度档位</b>
           <select id="speedPreset">
             <option value="quality">质量优先（基线对照）</option>
             <option value="balanced">均衡（正确率稳定 93.33% · 偏慢）</option>
             <option value="turbo">大分块（整卷 FAIL · 反例）</option>
             <option value="slim">紧凑极速（66–80s · 正确率不达标）</option>
-            <option value="hybrid" selected>按题型分流（推荐默认 · 累计 4/5 PASS，未稳定达标）</option>
+            <option value="hybrid" selected>按题型分流（推荐默认 · 累计 15/18 PASS，未稳定达标）</option>
+            <option value="hybrid_short">分流 + 简答关键词化（可选 · decode -8% 左右）</option>
           </select>
         </label>
         <div class="btns">

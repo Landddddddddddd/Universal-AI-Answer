@@ -1,0 +1,1377 @@
+{
+  "measured_at": "2027-01-02 08:43:49",
+  "purpose": "逐块归因：定位长尾来源、验证 num_predict 指纹对 KV cache 的影响",
+  "rounds": [
+    {
+      "label": "default_round1",
+      "config": {
+        "model": "qwen2.5:3b",
+        "max_tokens": 0,
+        "chunk_size": 5,
+        "num_ctx": 2048,
+        "hybrid_answer_format": true,
+        "ollama_keep_alive": "60m"
+      },
+      "chunks": 13,
+      "wall_ms_sum": 163004.3,
+      "prompt_eval_ms_sum": 62606.9,
+      "eval_ms_sum": 98210.2,
+      "load_ms_sum": 1343.8,
+      "eval_count_sum": 700,
+      "rows": [
+        {
+          "idx": 0,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q1",
+            "q2",
+            "q3",
+            "q4",
+            "q5"
+          ],
+          "num_predict": 208,
+          "wall_ms": 12661.5,
+          "total_ms": 12652.5,
+          "load_ms": 44.2,
+          "prompt_eval_ms": 8518.8,
+          "eval_ms": 4034.2,
+          "prompt_eval_count": 629,
+          "eval_count": 31
+        },
+        {
+          "idx": 1,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q6",
+            "q7",
+            "q8",
+            "q9",
+            "q10"
+          ],
+          "num_predict": 208,
+          "wall_ms": 12469.9,
+          "total_ms": 12465.3,
+          "load_ms": 133.5,
+          "prompt_eval_ms": 7965.6,
+          "eval_ms": 4293.0,
+          "prompt_eval_count": 604,
+          "eval_count": 32
+        },
+        {
+          "idx": 2,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q11",
+            "q12",
+            "q13",
+            "q14",
+            "q15"
+          ],
+          "num_predict": 208,
+          "wall_ms": 12725.5,
+          "total_ms": 12712.7,
+          "load_ms": 70.4,
+          "prompt_eval_ms": 7874.5,
+          "eval_ms": 4685.3,
+          "prompt_eval_count": 600,
+          "eval_count": 36
+        },
+        {
+          "idx": 3,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q16",
+            "q17",
+            "q18",
+            "q19",
+            "q20"
+          ],
+          "num_predict": 208,
+          "wall_ms": 12710.9,
+          "total_ms": 12699.7,
+          "load_ms": 275.0,
+          "prompt_eval_ms": 7861.7,
+          "eval_ms": 4406.1,
+          "prompt_eval_count": 601,
+          "eval_count": 36
+        },
+        {
+          "idx": 4,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q21",
+            "q22",
+            "q23",
+            "q24",
+            "q25"
+          ],
+          "num_predict": 208,
+          "wall_ms": 14148.7,
+          "total_ms": 14138.1,
+          "load_ms": 238.4,
+          "prompt_eval_ms": 8022.1,
+          "eval_ms": 5810.7,
+          "prompt_eval_count": 604,
+          "eval_count": 38
+        },
+        {
+          "idx": 5,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q26",
+            "q27",
+            "q28",
+            "q29",
+            "q30"
+          ],
+          "num_predict": 208,
+          "wall_ms": 11231.3,
+          "total_ms": 11228.0,
+          "load_ms": 130.9,
+          "prompt_eval_ms": 4952.2,
+          "eval_ms": 6091.2,
+          "prompt_eval_count": 595,
+          "eval_count": 44
+        },
+        {
+          "idx": 6,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q31",
+            "q32",
+            "q33",
+            "q34",
+            "q35"
+          ],
+          "num_predict": 208,
+          "wall_ms": 13777.0,
+          "total_ms": 13774.3,
+          "load_ms": 175.6,
+          "prompt_eval_ms": 4716.9,
+          "eval_ms": 8827.7,
+          "prompt_eval_count": 580,
+          "eval_count": 56
+        },
+        {
+          "idx": 7,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q36",
+            "q37",
+            "q38",
+            "q39",
+            "q40"
+          ],
+          "num_predict": 208,
+          "wall_ms": 9045.3,
+          "total_ms": 9042.7,
+          "load_ms": 16.4,
+          "prompt_eval_ms": 3887.1,
+          "eval_ms": 5101.3,
+          "prompt_eval_count": 479,
+          "eval_count": 36
+        },
+        {
+          "idx": 8,
+          "branch": "choice",
+          "n_q": 4,
+          "q_ids": [
+            "q41",
+            "q42",
+            "q43",
+            "q44"
+          ],
+          "num_predict": 176,
+          "wall_ms": 7311.1,
+          "total_ms": 7307.9,
+          "load_ms": 46.7,
+          "prompt_eval_ms": 2810.9,
+          "eval_ms": 4399.0,
+          "prompt_eval_count": 390,
+          "eval_count": 30
+        },
+        {
+          "idx": 9,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q45",
+            "q46",
+            "q47",
+            "q48",
+            "q49"
+          ],
+          "num_predict": 208,
+          "wall_ms": 12555.4,
+          "total_ms": 12551.3,
+          "load_ms": 89.6,
+          "prompt_eval_ms": 1893.0,
+          "eval_ms": 10529.2,
+          "prompt_eval_count": 311,
+          "eval_count": 76
+        },
+        {
+          "idx": 10,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q50",
+            "q51",
+            "q52",
+            "q53",
+            "q54"
+          ],
+          "num_predict": 208,
+          "wall_ms": 13766.7,
+          "total_ms": 13764.1,
+          "load_ms": 33.6,
+          "prompt_eval_ms": 1707.0,
+          "eval_ms": 11988.9,
+          "prompt_eval_count": 305,
+          "eval_count": 87
+        },
+        {
+          "idx": 11,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q55",
+            "q56",
+            "q57",
+            "q58",
+            "q59"
+          ],
+          "num_predict": 208,
+          "wall_ms": 23702.3,
+          "total_ms": 23699.6,
+          "load_ms": 67.4,
+          "prompt_eval_ms": 1781.9,
+          "eval_ms": 21809.1,
+          "prompt_eval_count": 315,
+          "eval_count": 152
+        },
+        {
+          "idx": 12,
+          "branch": "text",
+          "n_q": 1,
+          "q_ids": [
+            "q60"
+          ],
+          "num_predict": 80,
+          "wall_ms": 6898.7,
+          "total_ms": 6896.4,
+          "load_ms": 22.1,
+          "prompt_eval_ms": 615.2,
+          "eval_ms": 6234.5,
+          "prompt_eval_count": 197,
+          "eval_count": 46
+        }
+      ]
+    },
+    {
+      "label": "default_round2",
+      "config": {
+        "model": "qwen2.5:3b",
+        "max_tokens": 0,
+        "chunk_size": 5,
+        "num_ctx": 2048,
+        "hybrid_answer_format": true,
+        "ollama_keep_alive": "60m"
+      },
+      "chunks": 13,
+      "wall_ms_sum": 104124.9,
+      "prompt_eval_ms_sum": 2279.4,
+      "eval_ms_sum": 100123.7,
+      "load_ms_sum": 864.0,
+      "eval_count_sum": 686,
+      "rows": [
+        {
+          "idx": 0,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q1",
+            "q2",
+            "q3",
+            "q4",
+            "q5"
+          ],
+          "num_predict": 208,
+          "wall_ms": 4558.4,
+          "total_ms": 4553.4,
+          "load_ms": 54.8,
+          "prompt_eval_ms": 157.8,
+          "eval_ms": 4287.8,
+          "prompt_eval_count": 629,
+          "eval_count": 31
+        },
+        {
+          "idx": 1,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q6",
+            "q7",
+            "q8",
+            "q9",
+            "q10"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5233.3,
+          "total_ms": 5229.9,
+          "load_ms": 32.0,
+          "prompt_eval_ms": 170.6,
+          "eval_ms": 4973.5,
+          "prompt_eval_count": 604,
+          "eval_count": 32
+        },
+        {
+          "idx": 2,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q11",
+            "q12",
+            "q13",
+            "q14",
+            "q15"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5961.3,
+          "total_ms": 5957.5,
+          "load_ms": 118.6,
+          "prompt_eval_ms": 193.2,
+          "eval_ms": 5544.2,
+          "prompt_eval_count": 600,
+          "eval_count": 36
+        },
+        {
+          "idx": 3,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q16",
+            "q17",
+            "q18",
+            "q19",
+            "q20"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5194.2,
+          "total_ms": 5192.7,
+          "load_ms": 26.2,
+          "prompt_eval_ms": 184.4,
+          "eval_ms": 4928.2,
+          "prompt_eval_count": 601,
+          "eval_count": 36
+        },
+        {
+          "idx": 4,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q21",
+            "q22",
+            "q23",
+            "q24",
+            "q25"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5650.2,
+          "total_ms": 5648.2,
+          "load_ms": 26.0,
+          "prompt_eval_ms": 142.3,
+          "eval_ms": 5427.6,
+          "prompt_eval_count": 604,
+          "eval_count": 38
+        },
+        {
+          "idx": 5,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q26",
+            "q27",
+            "q28",
+            "q29",
+            "q30"
+          ],
+          "num_predict": 208,
+          "wall_ms": 7248.5,
+          "total_ms": 7247.3,
+          "load_ms": 22.5,
+          "prompt_eval_ms": 178.3,
+          "eval_ms": 6984.2,
+          "prompt_eval_count": 595,
+          "eval_count": 46
+        },
+        {
+          "idx": 6,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q31",
+            "q32",
+            "q33",
+            "q34",
+            "q35"
+          ],
+          "num_predict": 208,
+          "wall_ms": 8609.7,
+          "total_ms": 8606.4,
+          "load_ms": 55.1,
+          "prompt_eval_ms": 223.9,
+          "eval_ms": 8259.1,
+          "prompt_eval_count": 580,
+          "eval_count": 56
+        },
+        {
+          "idx": 7,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q36",
+            "q37",
+            "q38",
+            "q39",
+            "q40"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5353.5,
+          "total_ms": 5351.2,
+          "load_ms": 28.0,
+          "prompt_eval_ms": 195.2,
+          "eval_ms": 5078.4,
+          "prompt_eval_count": 479,
+          "eval_count": 36
+        },
+        {
+          "idx": 8,
+          "branch": "choice",
+          "n_q": 4,
+          "q_ids": [
+            "q41",
+            "q42",
+            "q43",
+            "q44"
+          ],
+          "num_predict": 176,
+          "wall_ms": 4409.8,
+          "total_ms": 4399.0,
+          "load_ms": 284.1,
+          "prompt_eval_ms": 212.5,
+          "eval_ms": 3824.2,
+          "prompt_eval_count": 390,
+          "eval_count": 30
+        },
+        {
+          "idx": 9,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q45",
+            "q46",
+            "q47",
+            "q48",
+            "q49"
+          ],
+          "num_predict": 208,
+          "wall_ms": 10033.1,
+          "total_ms": 10026.8,
+          "load_ms": 103.2,
+          "prompt_eval_ms": 163.3,
+          "eval_ms": 9671.8,
+          "prompt_eval_count": 311,
+          "eval_count": 72
+        },
+        {
+          "idx": 10,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q50",
+            "q51",
+            "q52",
+            "q53",
+            "q54"
+          ],
+          "num_predict": 208,
+          "wall_ms": 10771.6,
+          "total_ms": 10769.7,
+          "load_ms": 26.1,
+          "prompt_eval_ms": 173.4,
+          "eval_ms": 10528.9,
+          "prompt_eval_count": 305,
+          "eval_count": 71
+        },
+        {
+          "idx": 11,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q55",
+            "q56",
+            "q57",
+            "q58",
+            "q59"
+          ],
+          "num_predict": 208,
+          "wall_ms": 24037.5,
+          "total_ms": 24034.8,
+          "load_ms": 18.5,
+          "prompt_eval_ms": 150.9,
+          "eval_ms": 23816.6,
+          "prompt_eval_count": 315,
+          "eval_count": 157
+        },
+        {
+          "idx": 12,
+          "branch": "text",
+          "n_q": 1,
+          "q_ids": [
+            "q60"
+          ],
+          "num_predict": 80,
+          "wall_ms": 7063.8,
+          "total_ms": 7054.9,
+          "load_ms": 68.9,
+          "prompt_eval_ms": 133.6,
+          "eval_ms": 6799.2,
+          "prompt_eval_count": 197,
+          "eval_count": 45
+        }
+      ]
+    },
+    {
+      "label": "default_round3",
+      "config": {
+        "model": "qwen2.5:3b",
+        "max_tokens": 0,
+        "chunk_size": 5,
+        "num_ctx": 2048,
+        "hybrid_answer_format": true,
+        "ollama_keep_alive": "60m"
+      },
+      "chunks": 13,
+      "wall_ms_sum": 103663.7,
+      "prompt_eval_ms_sum": 2290.6,
+      "eval_ms_sum": 99903.1,
+      "load_ms_sum": 590.3,
+      "eval_count_sum": 686,
+      "rows": [
+        {
+          "idx": 0,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q1",
+            "q2",
+            "q3",
+            "q4",
+            "q5"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5122.0,
+          "total_ms": 5107.2,
+          "load_ms": 219.8,
+          "prompt_eval_ms": 214.8,
+          "eval_ms": 4511.4,
+          "prompt_eval_count": 629,
+          "eval_count": 31
+        },
+        {
+          "idx": 1,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q6",
+            "q7",
+            "q8",
+            "q9",
+            "q10"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5215.3,
+          "total_ms": 5209.2,
+          "load_ms": 69.1,
+          "prompt_eval_ms": 191.6,
+          "eval_ms": 4839.4,
+          "prompt_eval_count": 604,
+          "eval_count": 32
+        },
+        {
+          "idx": 2,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q11",
+            "q12",
+            "q13",
+            "q14",
+            "q15"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5422.8,
+          "total_ms": 5420.0,
+          "load_ms": 26.8,
+          "prompt_eval_ms": 188.3,
+          "eval_ms": 5155.7,
+          "prompt_eval_count": 600,
+          "eval_count": 36
+        },
+        {
+          "idx": 3,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q16",
+            "q17",
+            "q18",
+            "q19",
+            "q20"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5685.0,
+          "total_ms": 5683.0,
+          "load_ms": 29.1,
+          "prompt_eval_ms": 194.6,
+          "eval_ms": 5406.6,
+          "prompt_eval_count": 601,
+          "eval_count": 36
+        },
+        {
+          "idx": 4,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q21",
+            "q22",
+            "q23",
+            "q24",
+            "q25"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5836.8,
+          "total_ms": 5835.0,
+          "load_ms": 31.5,
+          "prompt_eval_ms": 147.2,
+          "eval_ms": 5602.4,
+          "prompt_eval_count": 604,
+          "eval_count": 38
+        },
+        {
+          "idx": 5,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q26",
+            "q27",
+            "q28",
+            "q29",
+            "q30"
+          ],
+          "num_predict": 208,
+          "wall_ms": 7096.0,
+          "total_ms": 7092.9,
+          "load_ms": 59.3,
+          "prompt_eval_ms": 166.9,
+          "eval_ms": 6734.9,
+          "prompt_eval_count": 595,
+          "eval_count": 46
+        },
+        {
+          "idx": 6,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q31",
+            "q32",
+            "q33",
+            "q34",
+            "q35"
+          ],
+          "num_predict": 208,
+          "wall_ms": 7975.0,
+          "total_ms": 7971.8,
+          "load_ms": 21.8,
+          "prompt_eval_ms": 192.5,
+          "eval_ms": 7712.1,
+          "prompt_eval_count": 580,
+          "eval_count": 56
+        },
+        {
+          "idx": 7,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q36",
+            "q37",
+            "q38",
+            "q39",
+            "q40"
+          ],
+          "num_predict": 208,
+          "wall_ms": 5239.4,
+          "total_ms": 5237.1,
+          "load_ms": 27.8,
+          "prompt_eval_ms": 168.4,
+          "eval_ms": 5000.5,
+          "prompt_eval_count": 479,
+          "eval_count": 36
+        },
+        {
+          "idx": 8,
+          "branch": "choice",
+          "n_q": 4,
+          "q_ids": [
+            "q41",
+            "q42",
+            "q43",
+            "q44"
+          ],
+          "num_predict": 176,
+          "wall_ms": 4156.7,
+          "total_ms": 4153.5,
+          "load_ms": 22.6,
+          "prompt_eval_ms": 154.7,
+          "eval_ms": 3946.9,
+          "prompt_eval_count": 390,
+          "eval_count": 30
+        },
+        {
+          "idx": 9,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q45",
+            "q46",
+            "q47",
+            "q48",
+            "q49"
+          ],
+          "num_predict": 208,
+          "wall_ms": 9835.3,
+          "total_ms": 9832.9,
+          "load_ms": 30.2,
+          "prompt_eval_ms": 185.3,
+          "eval_ms": 9571.3,
+          "prompt_eval_count": 311,
+          "eval_count": 72
+        },
+        {
+          "idx": 10,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q50",
+            "q51",
+            "q52",
+            "q53",
+            "q54"
+          ],
+          "num_predict": 208,
+          "wall_ms": 10262.6,
+          "total_ms": 10259.6,
+          "load_ms": 10.9,
+          "prompt_eval_ms": 192.9,
+          "eval_ms": 10017.5,
+          "prompt_eval_count": 305,
+          "eval_count": 71
+        },
+        {
+          "idx": 11,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q55",
+            "q56",
+            "q57",
+            "q58",
+            "q59"
+          ],
+          "num_predict": 208,
+          "wall_ms": 24448.5,
+          "total_ms": 24445.2,
+          "load_ms": 18.7,
+          "prompt_eval_ms": 144.6,
+          "eval_ms": 24247.8,
+          "prompt_eval_count": 315,
+          "eval_count": 157
+        },
+        {
+          "idx": 12,
+          "branch": "text",
+          "n_q": 1,
+          "q_ids": [
+            "q60"
+          ],
+          "num_predict": 80,
+          "wall_ms": 7368.3,
+          "total_ms": 7365.5,
+          "load_ms": 22.7,
+          "prompt_eval_ms": 148.8,
+          "eval_ms": 7156.6,
+          "prompt_eval_count": 197,
+          "eval_count": 45
+        }
+      ]
+    },
+    {
+      "label": "fixed256_round1",
+      "config": {
+        "model": "qwen2.5:3b",
+        "max_tokens": 256,
+        "chunk_size": 5,
+        "num_ctx": 2048,
+        "hybrid_answer_format": true,
+        "ollama_keep_alive": "60m"
+      },
+      "chunks": 13,
+      "wall_ms_sum": 103228.6,
+      "prompt_eval_ms_sum": 6044.6,
+      "eval_ms_sum": 96274.0,
+      "load_ms_sum": 318.8,
+      "eval_count_sum": 687,
+      "rows": [
+        {
+          "idx": 0,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q1",
+            "q2",
+            "q3",
+            "q4",
+            "q5"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4460.7,
+          "total_ms": 4457.7,
+          "load_ms": 22.0,
+          "prompt_eval_ms": 165.6,
+          "eval_ms": 4240.4,
+          "prompt_eval_count": 629,
+          "eval_count": 31
+        },
+        {
+          "idx": 1,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q6",
+            "q7",
+            "q8",
+            "q9",
+            "q10"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4782.3,
+          "total_ms": 4780.9,
+          "load_ms": 15.4,
+          "prompt_eval_ms": 185.1,
+          "eval_ms": 4537.8,
+          "prompt_eval_count": 604,
+          "eval_count": 32
+        },
+        {
+          "idx": 2,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q11",
+            "q12",
+            "q13",
+            "q14",
+            "q15"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4982.9,
+          "total_ms": 4979.8,
+          "load_ms": 23.1,
+          "prompt_eval_ms": 195.4,
+          "eval_ms": 4714.6,
+          "prompt_eval_count": 600,
+          "eval_count": 36
+        },
+        {
+          "idx": 3,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q16",
+            "q17",
+            "q18",
+            "q19",
+            "q20"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4812.7,
+          "total_ms": 4809.7,
+          "load_ms": 20.4,
+          "prompt_eval_ms": 204.5,
+          "eval_ms": 4539.3,
+          "prompt_eval_count": 601,
+          "eval_count": 36
+        },
+        {
+          "idx": 4,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q21",
+            "q22",
+            "q23",
+            "q24",
+            "q25"
+          ],
+          "num_predict": 256,
+          "wall_ms": 5177.5,
+          "total_ms": 5175.3,
+          "load_ms": 11.1,
+          "prompt_eval_ms": 141.0,
+          "eval_ms": 4984.6,
+          "prompt_eval_count": 604,
+          "eval_count": 38
+        },
+        {
+          "idx": 5,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q26",
+            "q27",
+            "q28",
+            "q29",
+            "q30"
+          ],
+          "num_predict": 256,
+          "wall_ms": 6675.8,
+          "total_ms": 6674.1,
+          "load_ms": 25.4,
+          "prompt_eval_ms": 200.0,
+          "eval_ms": 6398.8,
+          "prompt_eval_count": 595,
+          "eval_count": 46
+        },
+        {
+          "idx": 6,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q31",
+            "q32",
+            "q33",
+            "q34",
+            "q35"
+          ],
+          "num_predict": 256,
+          "wall_ms": 7898.8,
+          "total_ms": 7897.1,
+          "load_ms": 22.6,
+          "prompt_eval_ms": 175.4,
+          "eval_ms": 7641.1,
+          "prompt_eval_count": 580,
+          "eval_count": 56
+        },
+        {
+          "idx": 7,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q36",
+            "q37",
+            "q38",
+            "q39",
+            "q40"
+          ],
+          "num_predict": 256,
+          "wall_ms": 8568.8,
+          "total_ms": 8566.8,
+          "load_ms": 29.2,
+          "prompt_eval_ms": 3568.9,
+          "eval_ms": 4941.3,
+          "prompt_eval_count": 479,
+          "eval_count": 36
+        },
+        {
+          "idx": 8,
+          "branch": "choice",
+          "n_q": 4,
+          "q_ids": [
+            "q41",
+            "q42",
+            "q43",
+            "q44"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4700.4,
+          "total_ms": 4698.1,
+          "load_ms": 50.3,
+          "prompt_eval_ms": 184.1,
+          "eval_ms": 4415.8,
+          "prompt_eval_count": 390,
+          "eval_count": 30
+        },
+        {
+          "idx": 9,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q45",
+            "q46",
+            "q47",
+            "q48",
+            "q49"
+          ],
+          "num_predict": 256,
+          "wall_ms": 10862.2,
+          "total_ms": 10859.9,
+          "load_ms": 50.1,
+          "prompt_eval_ms": 177.7,
+          "eval_ms": 10569.7,
+          "prompt_eval_count": 311,
+          "eval_count": 72
+        },
+        {
+          "idx": 10,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q50",
+            "q51",
+            "q52",
+            "q53",
+            "q54"
+          ],
+          "num_predict": 256,
+          "wall_ms": 10667.1,
+          "total_ms": 10664.9,
+          "load_ms": 16.4,
+          "prompt_eval_ms": 221.1,
+          "eval_ms": 10386.8,
+          "prompt_eval_count": 305,
+          "eval_count": 71
+        },
+        {
+          "idx": 11,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q55",
+            "q56",
+            "q57",
+            "q58",
+            "q59"
+          ],
+          "num_predict": 256,
+          "wall_ms": 22994.9,
+          "total_ms": 22993.4,
+          "load_ms": 13.9,
+          "prompt_eval_ms": 151.8,
+          "eval_ms": 22791.4,
+          "prompt_eval_count": 315,
+          "eval_count": 157
+        },
+        {
+          "idx": 12,
+          "branch": "text",
+          "n_q": 1,
+          "q_ids": [
+            "q60"
+          ],
+          "num_predict": 256,
+          "wall_ms": 6644.5,
+          "total_ms": 6642.6,
+          "load_ms": 18.9,
+          "prompt_eval_ms": 474.0,
+          "eval_ms": 6112.4,
+          "prompt_eval_count": 197,
+          "eval_count": 46
+        }
+      ]
+    },
+    {
+      "label": "fixed256_round2",
+      "config": {
+        "model": "qwen2.5:3b",
+        "max_tokens": 256,
+        "chunk_size": 5,
+        "num_ctx": 2048,
+        "hybrid_answer_format": true,
+        "ollama_keep_alive": "60m"
+      },
+      "chunks": 13,
+      "wall_ms_sum": 88699.3,
+      "prompt_eval_ms_sum": 2140.3,
+      "eval_ms_sum": 85675.7,
+      "load_ms_sum": 301.1,
+      "eval_count_sum": 683,
+      "rows": [
+        {
+          "idx": 0,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q1",
+            "q2",
+            "q3",
+            "q4",
+            "q5"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4598.8,
+          "total_ms": 4596.1,
+          "load_ms": 23.8,
+          "prompt_eval_ms": 169.5,
+          "eval_ms": 4361.0,
+          "prompt_eval_count": 629,
+          "eval_count": 31
+        },
+        {
+          "idx": 1,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q6",
+            "q7",
+            "q8",
+            "q9",
+            "q10"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4874.0,
+          "total_ms": 4869.3,
+          "load_ms": 60.9,
+          "prompt_eval_ms": 205.2,
+          "eval_ms": 4527.3,
+          "prompt_eval_count": 604,
+          "eval_count": 32
+        },
+        {
+          "idx": 2,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q11",
+            "q12",
+            "q13",
+            "q14",
+            "q15"
+          ],
+          "num_predict": 256,
+          "wall_ms": 5401.3,
+          "total_ms": 5397.4,
+          "load_ms": 18.5,
+          "prompt_eval_ms": 201.3,
+          "eval_ms": 5124.0,
+          "prompt_eval_count": 600,
+          "eval_count": 36
+        },
+        {
+          "idx": 3,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q16",
+            "q17",
+            "q18",
+            "q19",
+            "q20"
+          ],
+          "num_predict": 256,
+          "wall_ms": 5393.9,
+          "total_ms": 5391.2,
+          "load_ms": 45.6,
+          "prompt_eval_ms": 200.0,
+          "eval_ms": 5067.2,
+          "prompt_eval_count": 601,
+          "eval_count": 36
+        },
+        {
+          "idx": 4,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q21",
+            "q22",
+            "q23",
+            "q24",
+            "q25"
+          ],
+          "num_predict": 256,
+          "wall_ms": 5438.4,
+          "total_ms": 5435.8,
+          "load_ms": 23.7,
+          "prompt_eval_ms": 150.8,
+          "eval_ms": 5213.3,
+          "prompt_eval_count": 604,
+          "eval_count": 38
+        },
+        {
+          "idx": 5,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q26",
+            "q27",
+            "q28",
+            "q29",
+            "q30"
+          ],
+          "num_predict": 256,
+          "wall_ms": 6660.3,
+          "total_ms": 6655.7,
+          "load_ms": 18.6,
+          "prompt_eval_ms": 224.2,
+          "eval_ms": 6359.4,
+          "prompt_eval_count": 595,
+          "eval_count": 46
+        },
+        {
+          "idx": 6,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q31",
+            "q32",
+            "q33",
+            "q34",
+            "q35"
+          ],
+          "num_predict": 256,
+          "wall_ms": 7656.1,
+          "total_ms": 7654.5,
+          "load_ms": 20.6,
+          "prompt_eval_ms": 161.0,
+          "eval_ms": 7430.3,
+          "prompt_eval_count": 580,
+          "eval_count": 56
+        },
+        {
+          "idx": 7,
+          "branch": "choice",
+          "n_q": 5,
+          "q_ids": [
+            "q36",
+            "q37",
+            "q38",
+            "q39",
+            "q40"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4622.5,
+          "total_ms": 4620.7,
+          "load_ms": 20.9,
+          "prompt_eval_ms": 132.6,
+          "eval_ms": 4436.2,
+          "prompt_eval_count": 479,
+          "eval_count": 36
+        },
+        {
+          "idx": 8,
+          "branch": "choice",
+          "n_q": 4,
+          "q_ids": [
+            "q41",
+            "q42",
+            "q43",
+            "q44"
+          ],
+          "num_predict": 256,
+          "wall_ms": 3813.4,
+          "total_ms": 3811.9,
+          "load_ms": 12.5,
+          "prompt_eval_ms": 146.1,
+          "eval_ms": 3630.6,
+          "prompt_eval_count": 390,
+          "eval_count": 30
+        },
+        {
+          "idx": 9,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q45",
+            "q46",
+            "q47",
+            "q48",
+            "q49"
+          ],
+          "num_predict": 256,
+          "wall_ms": 8166.9,
+          "total_ms": 8164.6,
+          "load_ms": 19.1,
+          "prompt_eval_ms": 161.8,
+          "eval_ms": 7955.6,
+          "prompt_eval_count": 311,
+          "eval_count": 72
+        },
+        {
+          "idx": 10,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q50",
+            "q51",
+            "q52",
+            "q53",
+            "q54"
+          ],
+          "num_predict": 256,
+          "wall_ms": 8573.2,
+          "total_ms": 8571.3,
+          "load_ms": 12.3,
+          "prompt_eval_ms": 149.8,
+          "eval_ms": 8386.1,
+          "prompt_eval_count": 305,
+          "eval_count": 71
+        },
+        {
+          "idx": 11,
+          "branch": "text",
+          "n_q": 5,
+          "q_ids": [
+            "q55",
+            "q56",
+            "q57",
+            "q58",
+            "q59"
+          ],
+          "num_predict": 256,
+          "wall_ms": 18827.3,
+          "total_ms": 18825.1,
+          "load_ms": 9.7,
+          "prompt_eval_ms": 129.0,
+          "eval_ms": 18658.7,
+          "prompt_eval_count": 315,
+          "eval_count": 157
+        },
+        {
+          "idx": 12,
+          "branch": "text",
+          "n_q": 1,
+          "q_ids": [
+            "q60"
+          ],
+          "num_predict": 256,
+          "wall_ms": 4673.2,
+          "total_ms": 4672.0,
+          "load_ms": 14.9,
+          "prompt_eval_ms": 109.0,
+          "eval_ms": 4526.0,
+          "prompt_eval_count": 197,
+          "eval_count": 42
+        }
+      ]
+    }
+  ],
+  "warmup_ms": 21204.8
+}

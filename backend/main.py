@@ -8,7 +8,7 @@
   POST /evaluate               用自带标注卷实测正确率
   GET  /benchmark              返回自带题集
   GET  /speed/target           目标换算：题量/用时 -> 所需吞吐门槛
-  GET  /speed/presets          五档可切换速度方案
+  GET  /speed/presets          六档可切换速度方案
   POST /speed/preset           一键应用某档位
   POST /speed/benchmark        可复现吞吐基准（冷启动隔离、可覆盖配置）
   POST /speed/verify           整卷验收：一次推理同时判定用时与正确率
@@ -99,6 +99,7 @@ class ConfigPatch(BaseModel):
     compact_prompt: bool | None = None
     compact_answer_format: bool | None = None
     hybrid_answer_format: bool | None = None
+    short_text_answer: bool | None = None
     use_json_format: bool | None = None
     use_native_api: bool | None = None
     max_tokens: int | None = None
@@ -333,7 +334,8 @@ async def speed_history():
         d = load(fn)
         if d:
             hyb_runs += [r for r in d.get("runs", [])
-                        if str(r.get("name", "")).startswith(("hybrid", "http_regression"))]
+                        if str(r.get("name", "")).startswith(("hybrid", "http_regression"))
+                        and not str(r.get("name", "")).startswith("hybrid_short")]
     d_hard = load("verification_summary_hardened.json")
     if d_hard:
         hyb_runs += d_hard.get("runs", [])

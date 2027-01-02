@@ -25,7 +25,7 @@ SAMPLE_PATH = DATA_DIR / "benchmark.json"
 # 来源：本会话 /evaluate 实测 25 题 117.7s => 12.7 题/分
 BASELINE_QPM = 12.7
 
-# 五档速度方案：全部可切换、全部可实测，不是纸面方案。
+# 六档速度方案：全部可切换、全部可实测，不是纸面方案。
 # 依据 tools/probe_ollama.py 与 tools/probe2_ollama.py 的实测：
 #   输出 token 数是最主要成本；纯 CPU 上多流并发相互争抢核心，属负收益。
 # 最终结论见 docs/speed/REPORT.md：hybrid 为当前最优档位，累计 18 次整卷验收
@@ -71,11 +71,20 @@ PRESETS: dict[str, dict] = {
         "num_ctx": 2048, "max_tokens": 0, "concurrency": 1, "chunk_size": 5,
         "ollama_num_parallel": 1,
     },
+    "hybrid_short": {
+        "description": "在 hybrid 基础上要求填空/简答只输出核心关键词短语；交替对照 2 轮实测 decode token -5%~-10%、decode 时间 -6.8~8.6s、正确率两轮均 93.33% 且错题集合不变；收益有限、对 prefill/系统负载长尾无效，作为可选档位保留",
+        "compact_prompt": True, "compact_answer_format": False,
+        "hybrid_answer_format": True, "short_text_answer": True,
+        "use_json_format": True, "use_native_api": True,
+        "num_ctx": 2048, "max_tokens": 0, "concurrency": 1, "chunk_size": 5,
+        "ollama_num_parallel": 1,
+    },
 }
 
-# 未显式声明的档位一律关闭分流，避免 save_config 合并残留导致档位串味。
+# 未显式声明的档位一律关闭分流与关键词化，避免 save_config 合并残留导致档位串味。
 for _preset in PRESETS.values():
     _preset.setdefault("hybrid_answer_format", False)
+    _preset.setdefault("short_text_answer", False)
 
 
 def preset_list() -> dict:
@@ -84,7 +93,7 @@ def preset_list() -> dict:
             {"name": k, **v} for k, v in PRESETS.items()
         ],
         "current": load_config().speed_preset,
-        "note": "五档均为可运行的真实配置，切换后立即生效；默认 hybrid 为当前最优档位：累计 18 次整卷验收 15 PASS / 3 FAIL（PASS 率 83.3%，53.41–202.0s）；加固前 13 次 11 PASS/2 FAIL（158.13s / 125.02s 为冷态首跑），加固后 keep_alive=60m + 后端启动预热 3 次 2 PASS/1 FAIL（202.0s 长尾发生在已预热热态），参数排查同配置基线对照 2 次 2 PASS。启动预热消除了模型卸载导致的冷态首跑，但未消除纯 CPU 计时长尾噪声；num_thread / num_batch / num_ctx / chunk_size / max_tokens 调优经对照判定为阴性结果，生产配置保持默认，暂不宣称稳定达标；其余为对照/实验档。判定以 docs/speed/REPORT.md 为准，勿只引用早期全 PASS 的子集。",
+        "note": "六档均为可运行的真实配置，切换后立即生效；hybrid_short 为 hybrid 的可选关键词化变体（decode -8% 左右、正确率不变，对长尾无效）；默认 hybrid 为当前最优档位：累计 18 次整卷验收 15 PASS / 3 FAIL（PASS 率 83.3%，53.41–202.0s）；加固前 13 次 11 PASS/2 FAIL（158.13s / 125.02s 为冷态首跑），加固后 keep_alive=60m + 后端启动预热 3 次 2 PASS/1 FAIL（202.0s 长尾发生在已预热热态），参数排查同配置基线对照 2 次 2 PASS。启动预热消除了模型卸载导致的冷态首跑，但未消除纯 CPU 计时长尾噪声；num_thread / num_batch / num_ctx / chunk_size / max_tokens 调优经对照判定为阴性结果，生产配置保持默认，暂不宣称稳定达标；其余为对照/实验档。判定以 docs/speed/REPORT.md 为准，勿只引用早期全 PASS 的子集。",
     }
 
 
@@ -149,6 +158,7 @@ def config_fingerprint(cfg: Config) -> dict:
         "compact_prompt": cfg.compact_prompt,
         "compact_answer_format": cfg.compact_answer_format,
         "hybrid_answer_format": getattr(cfg, "hybrid_answer_format", False),
+        "short_text_answer": getattr(cfg, "short_text_answer", False),
         "use_json_format": cfg.use_json_format,
         "use_native_api": cfg.use_native_api,
         "num_ctx": cfg.num_ctx, "max_tokens": cfg.max_tokens,
